@@ -1,25 +1,21 @@
-import { Geist } from "next/font/google";
+import { Noto_Sans_Devanagari } from "next/font/google";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import "./globals.css";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
 
-const geist = Geist({ subsets: ["latin"] });
+const notoDevanagari = Noto_Sans_Devanagari({
+  subsets: ["devanagari", "latin"],
+});
 
 export const metadata = {
-  title: "Nishant Softwares — College & School Management Software",
+  title: "निशांत सॉफ्टवेयर्स — हिंदी में गणित और एक्सेल",
   description:
-    "Affordable SaaS for Indian schools, colleges and clinics. Built in Varanasi.",
+    "कक्षा 10 तक का गणित, DSA और डेटा साइंस का गणित, और एक्सेल — सब कुछ हिंदी में।",
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={geist.className}>
-      <body className="bg-white text-gray-900 min-h-screen flex flex-col">
-        <Navbar />
-        <main className="flex-1">{children}</main>
-        <Footer />
-      </body>
+    <html lang="hi" className={notoDevanagari.className}>
+      <body className="bg-white text-gray-900 min-h-screen">{children}</body>
       <GoogleAnalytics gaId="G-FKX0BH3EQ5" />
     </html>
   );
