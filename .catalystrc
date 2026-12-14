@@ -1,0 +1,36 @@
+{
+  "defaults": {
+    "project": 1,
+    "env": 1
+  },
+  "actives": {
+    "project": 1,
+    "env": 1
+  },
+  "projects": [
+    {
+      "idx": 1,
+      "id": "97424000000013023",
+      "name": "Project-Rainfall",
+      "domain": {
+        "id": "50047650111",
+        "name": "project-rainfall-60096109025.development"
+      },
+      "timezone": "Asia/Kolkata",
+      "env": [
+        {
+          "idx": 1,
+          "id": "60096109025",
+          "name": "Development",
+          "type": 3
+        },
+        {
+          "idx": 2,
+          "id": "50047650991",
+          "name": "Production",
+          "type": 1
+        }
+      ]
+    }
+  ]
+}

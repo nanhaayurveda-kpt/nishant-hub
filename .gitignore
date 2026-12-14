@@ -39,3 +39,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# catalyst function: password file and dependencies
+functions/nishant_api/catalyst-config.json
+functions/nishant_api/node_modules
