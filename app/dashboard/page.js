@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { EditorContent, useEditor } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
 import Youtube from "@tiptap/extension-youtube";
+import Image from "@tiptap/extension-image";
 import ReactMarkdown from "react-markdown";
 import remarkMath from "remark-math";
 import rehypeKatex from "rehype-katex";
@@ -12,6 +13,10 @@ import "katex/dist/katex.min.css";
 import { findCategory, getChapterOptions } from "../../lib/categories";
 
 const API = "/server/nishant_api";
+
+const CLOUD_NAME = "dwtvzrmz1";
+const UPLOAD_PRESET = "ayurveda";
+const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
 
 const options = getChapterOptions();
 const defaultSubject = "misc";
@@ -79,6 +84,8 @@ export default function DashboardPage() {
   const [mode, setMode] = useState("rich");
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
+  const [uploading, setUploading] = useState(false);
+  const imageInputRef = useRef(null);
 
   const editor = useEditor({
     extensions: [
@@ -87,6 +94,7 @@ export default function DashboardPage() {
         link: { openOnClick: false },
       }),
       Youtube.configure({ nocookie: true }),
+      Image,
     ],
     content: "",
     immediatelyRender: false,
@@ -204,6 +212,45 @@ export default function DashboardPage() {
       return;
     }
     editor.chain().focus().setLink({ href: url }).run();
+  }
+
+  // Uploads the chosen picture to Cloudinary and inserts it at the cursor
+  async function handleImageFile(e) {
+    const file = e.target.files && e.target.files[0];
+    e.target.value = "";
+    if (!file) {
+      return;
+    }
+    if (!file.type.startsWith("image/")) {
+      setMessage("सिर्फ़ तस्वीर की फ़ाइल चुनो");
+      return;
+    }
+    if (file.size > MAX_IMAGE_BYTES) {
+      setMessage("तस्वीर 5 MB से छोटी होनी चाहिए");
+      return;
+    }
+    setMessage("");
+    setUploading(true);
+    try {
+      const data = new FormData();
+      data.append("file", file);
+      data.append("upload_preset", UPLOAD_PRESET);
+      const res = await fetch(
+        `https://api.cloudinary.com/v1_1/${CLOUD_NAME}/image/upload`,
+        { method: "POST", body: data },
+      );
+      const result = await res.json();
+      if (res.ok && result.secure_url) {
+        editor.chain().focus().setImage({ src: result.secure_url }).run();
+      } else {
+        const reason =
+          result.error && result.error.message ? result.error.message : "";
+        setMessage(`तस्वीर अपलोड नहीं हुई. ${reason}`);
+      }
+    } catch (err) {
+      setMessage("तस्वीर अपलोड नहीं हुई (नेटवर्क की गड़बड़)");
+    }
+    setUploading(false);
   }
 
   async function sendChapter(isEdit, slug, content) {
@@ -455,6 +502,22 @@ export default function DashboardPage() {
             </button>
             <button
               className={toolButton}
+              onClick={() =>
+                imageInputRef.current && imageInputRef.current.click()
+              }
+              disabled={uploading}
+            >
+              {uploading ? "Uploading..." : "Image"}
+            </button>
+            <input
+              ref={imageInputRef}
+              type="file"
+              accept="image/*"
+              className="hidden"
+              onChange={handleImageFile}
+            />
+            <button
+              className={toolButton}
               onClick={() => editor.chain().focus().undo().run()}
             >
               Undo
@@ -509,7 +572,7 @@ export default function DashboardPage() {
       <div className="mb-4 flex gap-3">
         <button
           onClick={handleSave}
-          disabled={busy}
+          disabled={busy || uploading}
           className="rounded bg-blue-700 px-5 py-2 font-semibold text-white disabled:opacity-50"
         >
           {busy ? "सेव हो रहा है..." : "सेव करो"}
