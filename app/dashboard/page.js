@@ -1,15 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { EditorContent, useEditor } from "@tiptap/react";
-import StarterKit from "@tiptap/starter-kit";
-import Youtube from "@tiptap/extension-youtube";
-import Image from "@tiptap/extension-image";
-import ReactMarkdown from "react-markdown";
-import remarkMath from "remark-math";
-import rehypeKatex from "rehype-katex";
 import Sanscript from "@indic-transliteration/sanscript";
-import "katex/dist/katex.min.css";
 import { findCategory, getChapterOptions } from "../../lib/categories";
 
 const API = "/server/nishant_api";
@@ -23,24 +15,8 @@ const defaultSubject = "misc";
 
 const emptyForm = { title: "", subject: defaultSubject, content: "" };
 
-const previewComponents = {
-  h2: ({ children }) => (
-    <h2 className="mt-8 text-2xl font-bold text-blue-700">{children}</h2>
-  ),
-  h3: ({ children }) => (
-    <h3 className="mt-6 text-xl font-bold text-gray-900">{children}</h3>
-  ),
-  ul: ({ children }) => (
-    <ul className="list-disc space-y-1 pl-6">{children}</ul>
-  ),
-  ol: ({ children }) => (
-    <ol className="list-decimal space-y-1 pl-6">{children}</ol>
-  ),
-};
-
-function isHtml(text) {
-  return text.trim().startsWith("<");
-}
+const PREVIEW_HEAD =
+  '<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><base target="_blank">';
 
 function pad(n) {
   return String(n).padStart(2, "0");
@@ -75,39 +51,31 @@ function categoryLabel(id) {
   return found ? found.label : id;
 }
 
+function buildPreview(content) {
+  let doc = content;
+  if (!/<html[\s>]/i.test(doc)) {
+    doc = `<!DOCTYPE html><html lang="hi"><head></head><body>${doc}</body></html>`;
+  }
+  if (/<head[^>]*>/i.test(doc)) {
+    return doc.replace(/<head[^>]*>/i, (m) => m + PREVIEW_HEAD);
+  }
+  return doc.replace(
+    /<html[^>]*>/i,
+    (m) => m + "<head>" + PREVIEW_HEAD + "</head>",
+  );
+}
+
 export default function DashboardPage() {
   const [password, setPassword] = useState("");
   const [loggedIn, setLoggedIn] = useState(false);
   const [chapters, setChapters] = useState([]);
   const [form, setForm] = useState(emptyForm);
   const [editingSlug, setEditingSlug] = useState("");
-  const [mode, setMode] = useState("rich");
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
   const [uploading, setUploading] = useState(false);
+  const [imageUrl, setImageUrl] = useState("");
   const imageInputRef = useRef(null);
-
-  const editor = useEditor({
-    extensions: [
-      StarterKit.configure({
-        heading: { levels: [2, 3] },
-        link: { openOnClick: false },
-      }),
-      Youtube.configure({ nocookie: true }),
-      Image,
-    ],
-    content: "",
-    immediatelyRender: false,
-    editorProps: {
-      attributes: {
-        class:
-          "rich-content min-h-72 rounded-b border border-gray-300 p-4 focus:outline-none",
-      },
-    },
-    onUpdate: ({ editor: ed }) => {
-      setForm((prev) => ({ ...prev, content: ed.getHTML() }));
-    },
-  });
 
   async function loadChapters() {
     try {
@@ -165,25 +133,12 @@ export default function DashboardPage() {
   function resetForm() {
     setForm(emptyForm);
     setEditingSlug("");
-    setMode("rich");
-    if (editor) {
-      editor.commands.clearContent();
-    }
   }
 
-  function changeMode(next) {
-    if (editingSlug || next === mode) {
-      return;
-    }
-    setMode(next);
-    setForm((prev) => ({ ...prev, content: "" }));
-    if (editor) {
-      editor.commands.clearContent();
-    }
-  }
-
-  function handleFile(e) {
+  // Reads a chosen .html file into the big box
+  function handleHtmlFile(e) {
     const file = e.target.files && e.target.files[0];
+    e.target.value = "";
     if (!file) {
       return;
     }
@@ -192,29 +147,9 @@ export default function DashboardPage() {
       setForm((prev) => ({ ...prev, content: String(reader.result) }));
     };
     reader.readAsText(file);
-    e.target.value = "";
   }
 
-  function handleYoutube() {
-    const url = window.prompt("YouTube लिंक चिपकाओ");
-    if (url) {
-      editor.chain().focus().setYoutubeVideo({ src: url }).run();
-    }
-  }
-
-  function handleLink() {
-    const url = window.prompt("लिंक का पता (हटाने के लिए ख़ाली छोड़ो)");
-    if (url === null) {
-      return;
-    }
-    if (url === "") {
-      editor.chain().focus().unsetLink().run();
-      return;
-    }
-    editor.chain().focus().setLink({ href: url }).run();
-  }
-
-  // Uploads the chosen picture to Cloudinary and inserts it at the cursor
+  // Uploads a picture to Cloudinary and shows its link to copy
   async function handleImageFile(e) {
     const file = e.target.files && e.target.files[0];
     e.target.value = "";
@@ -230,6 +165,7 @@ export default function DashboardPage() {
       return;
     }
     setMessage("");
+    setImageUrl("");
     setUploading(true);
     try {
       const data = new FormData();
@@ -241,7 +177,7 @@ export default function DashboardPage() {
       );
       const result = await res.json();
       if (res.ok && result.secure_url) {
-        editor.chain().focus().setImage({ src: result.secure_url }).run();
+        setImageUrl(result.secure_url);
       } else {
         const reason =
           result.error && result.error.message ? result.error.message : "";
@@ -253,7 +189,16 @@ export default function DashboardPage() {
     setUploading(false);
   }
 
-  async function sendChapter(isEdit, slug, content) {
+  async function copyImageUrl() {
+    try {
+      await navigator.clipboard.writeText(imageUrl);
+      setMessage("तस्वीर का लिंक कॉपी हो गया");
+    } catch (e) {
+      setMessage("कॉपी नहीं हुआ, लिंक को हाथ से चुनकर कॉपी करो");
+    }
+  }
+
+  async function sendChapter(isEdit, slug) {
     const url = isEdit
       ? `${API}/chapters?slug=${encodeURIComponent(editingSlug)}`
       : `${API}/chapters`;
@@ -267,7 +212,7 @@ export default function DashboardPage() {
         title: form.title,
         slug: slug,
         subject: form.subject,
-        content: content,
+        content: form.content,
       }),
     });
   }
@@ -275,22 +220,19 @@ export default function DashboardPage() {
   async function handleSave() {
     setMessage("");
     const isEdit = editingSlug !== "";
-    const content = mode === "rich" && editor ? editor.getHTML() : form.content;
-    const isEmpty =
-      mode === "rich" && editor ? editor.isEmpty : form.content.trim() === "";
 
-    if (!form.title || isEmpty) {
-      setMessage("शीर्षक और मैटर दोनों भरो");
+    if (!form.title.trim() || !form.content.trim()) {
+      setMessage("शीर्षक और पन्ना दोनों भरो");
       return;
     }
 
     setBusy(true);
     try {
       let slug = isEdit ? editingSlug : makeSlug(form.title);
-      let res = await sendChapter(isEdit, slug, content);
+      let res = await sendChapter(isEdit, slug);
       if (!isEdit && res.status === 409) {
         slug = slug + "-" + Math.random().toString(36).slice(2, 5);
-        res = await sendChapter(isEdit, slug, content);
+        res = await sendChapter(isEdit, slug);
       }
       const data = await res.json();
       if (res.ok) {
@@ -318,21 +260,12 @@ export default function DashboardPage() {
       setMessage("चैप्टर लोड नहीं हुआ");
       return;
     }
-    const html = isHtml(data.content);
-    setMode(html ? "rich" : "markdown");
     setForm({
       title: data.title,
       subject: findCategory(data.subject) ? data.subject : defaultSubject,
       content: data.content,
     });
     setEditingSlug(slug);
-    if (editor) {
-      if (html) {
-        editor.commands.setContent(data.content);
-      } else {
-        editor.commands.clearContent();
-      }
-    }
     window.scrollTo(0, 0);
   }
 
@@ -358,13 +291,6 @@ export default function DashboardPage() {
     }
   }
 
-  const toolButton =
-    "rounded border border-gray-300 bg-white px-3 py-1 text-sm font-semibold text-gray-800 hover:bg-gray-100";
-  const tabButton = (active) =>
-    `rounded px-4 py-2 text-sm font-semibold ${
-      active ? "bg-blue-700 text-white" : "bg-gray-100 text-gray-800"
-    }`;
-
   if (!loggedIn) {
     return (
       <main className="mx-auto max-w-sm px-6 py-20">
@@ -387,8 +313,10 @@ export default function DashboardPage() {
     );
   }
 
+  const sizeKb = Math.round(new Blob([form.content]).size / 1024);
+
   return (
-    <main className="mx-auto max-w-5xl px-6 py-10">
+    <main className="mx-auto max-w-6xl px-6 py-10">
       <div className="mb-6 flex items-center justify-between">
         <h1 className="text-2xl font-bold">डैशबोर्ड</h1>
         <button
@@ -421,155 +349,75 @@ export default function DashboardPage() {
         ))}
       </select>
 
-      <div className="mb-2 flex items-center gap-2">
+      <div className="mb-4 rounded border border-gray-200 bg-gray-50 p-3 text-sm">
+        <p className="mb-2 font-semibold text-gray-700">
+          तस्वीर का लिंक चाहिए?
+        </p>
         <button
-          className={tabButton(mode === "rich")}
-          onClick={() => changeMode("rich")}
+          onClick={() => imageInputRef.current && imageInputRef.current.click()}
+          disabled={uploading}
+          className="rounded border border-gray-300 bg-white px-3 py-1 font-semibold disabled:opacity-50"
         >
-          सामान्य (Word जैसा)
+          {uploading ? "अपलोड हो रहा है..." : "तस्वीर चुनो"}
         </button>
-        <button
-          className={tabButton(mode === "markdown")}
-          onClick={() => changeMode("markdown")}
-        >
-          Markdown
-        </button>
-        <span className="text-xs text-gray-500">
-          मोड बदलने पर मैटर साफ़ हो जाता है
-        </span>
+        <input
+          ref={imageInputRef}
+          type="file"
+          accept="image/*"
+          className="hidden"
+          onChange={handleImageFile}
+        />
+        {imageUrl && (
+          <div className="mt-2 flex gap-2">
+            <input
+              readOnly
+              value={imageUrl}
+              onFocus={(e) => e.target.select()}
+              className="w-full rounded border border-gray-300 bg-white px-2 py-1"
+            />
+            <button
+              onClick={copyImageUrl}
+              className="rounded bg-blue-700 px-3 py-1 font-semibold text-white"
+            >
+              कॉपी
+            </button>
+          </div>
+        )}
       </div>
 
-      {mode === "rich" && editor && (
-        <div className="mb-3">
-          <div className="flex flex-wrap gap-2 rounded-t border border-b-0 border-gray-300 bg-gray-50 p-2">
-            <button
-              className={toolButton}
-              onClick={() =>
-                editor.chain().focus().toggleHeading({ level: 2 }).run()
-              }
-            >
-              Heading 1
-            </button>
-            <button
-              className={toolButton}
-              onClick={() =>
-                editor.chain().focus().toggleHeading({ level: 3 }).run()
-              }
-            >
-              Heading 2
-            </button>
-            <button
-              className={toolButton}
-              onClick={() => editor.chain().focus().toggleBold().run()}
-            >
-              <b>B</b>
-            </button>
-            <button
-              className={toolButton}
-              onClick={() => editor.chain().focus().toggleItalic().run()}
-            >
-              <i>I</i>
-            </button>
-            <button
-              className={toolButton}
-              onClick={() => editor.chain().focus().toggleUnderline().run()}
-            >
-              <u>U</u>
-            </button>
-            <button
-              className={toolButton}
-              onClick={() => editor.chain().focus().toggleBulletList().run()}
-            >
-              • Bullets
-            </button>
-            <button
-              className={toolButton}
-              onClick={() => editor.chain().focus().toggleOrderedList().run()}
-            >
-              1. Numbered
-            </button>
-            <button
-              className={toolButton}
-              onClick={() => editor.chain().focus().toggleBlockquote().run()}
-            >
-              Quote
-            </button>
-            <button className={toolButton} onClick={handleLink}>
-              Link
-            </button>
-            <button className={toolButton} onClick={handleYoutube}>
-              YouTube
-            </button>
-            <button
-              className={toolButton}
-              onClick={() =>
-                imageInputRef.current && imageInputRef.current.click()
-              }
-              disabled={uploading}
-            >
-              {uploading ? "Uploading..." : "Image"}
-            </button>
-            <input
-              ref={imageInputRef}
-              type="file"
-              accept="image/*"
-              className="hidden"
-              onChange={handleImageFile}
-            />
-            <button
-              className={toolButton}
-              onClick={() => editor.chain().focus().undo().run()}
-            >
-              Undo
-            </button>
-            <button
-              className={toolButton}
-              onClick={() => editor.chain().focus().redo().run()}
-            >
-              Redo
-            </button>
+      <div className="grid gap-6 md:grid-cols-2">
+        <div>
+          <div className="mb-2 flex items-center justify-between text-sm">
+            <span className="font-semibold text-gray-700">
+              तैयार पन्ना (HTML) चिपकाओ
+            </span>
+            <span className="text-gray-500">{sizeKb} KB</span>
           </div>
-          <EditorContent editor={editor} />
+          <textarea
+            value={form.content}
+            onChange={(e) => updateField("content", e.target.value)}
+            placeholder="यहाँ HTML पन्ना चिपकाओ"
+            rows={24}
+            className="mb-3 w-full rounded border border-gray-300 px-3 py-2 font-mono text-xs"
+          />
+          <label className="block text-sm text-gray-700">
+            या .html फ़ाइल चुनो:{" "}
+            <input type="file" accept=".html,.htm" onChange={handleHtmlFile} />
+          </label>
         </div>
-      )}
-
-      {mode === "markdown" && (
-        <div className="mb-3 grid gap-6 md:grid-cols-2">
-          <div>
-            <textarea
-              value={form.content}
-              onChange={(e) => updateField("content", e.target.value)}
-              placeholder="मैटर (Markdown)"
-              rows={20}
-              className="mb-3 w-full rounded border border-gray-300 px-3 py-2 font-mono text-sm"
-            />
-            <label className="block text-sm text-gray-700">
-              .md या .txt फ़ाइल से मैटर भरो:{" "}
-              <input
-                type="file"
-                accept=".md,.markdown,.txt"
-                onChange={handleFile}
-              />
-            </label>
-          </div>
-          <div>
-            <p className="mb-2 text-sm font-semibold text-gray-500">प्रिव्यू</p>
-            <div className="min-h-64 rounded border border-gray-200 bg-white p-5">
-              <article className="space-y-4 leading-8 text-gray-800">
-                <ReactMarkdown
-                  remarkPlugins={[remarkMath]}
-                  rehypePlugins={[rehypeKatex]}
-                  components={previewComponents}
-                >
-                  {form.content}
-                </ReactMarkdown>
-              </article>
-            </div>
-          </div>
+        <div>
+          <p className="mb-2 text-sm font-semibold text-gray-700">प्रिव्यू</p>
+          <iframe
+            title="प्रिव्यू"
+            srcDoc={buildPreview(form.content)}
+            sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"
+            className="w-full rounded border border-gray-200 bg-white"
+            style={{ height: 560 }}
+          />
         </div>
-      )}
+      </div>
 
-      <div className="mb-4 flex gap-3">
+      <div className="mb-4 mt-4 flex gap-3">
         <button
           onClick={handleSave}
           disabled={busy || uploading}
@@ -630,4 +478,3 @@ export default function DashboardPage() {
       </ul>
     </main>
   );
-}

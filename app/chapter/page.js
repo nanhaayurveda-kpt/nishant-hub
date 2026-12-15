@@ -1,16 +1,64 @@
 "use client";
 
-import { Suspense, useEffect, useState } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import ReactMarkdown from "react-markdown";
-import remarkMath from "remark-math";
-import rehypeKatex from "rehype-katex";
-import "katex/dist/katex.min.css";
+import { getCategoryPath } from "../../lib/categories";
 
 const API = "/server/nishant_api";
 
+// Added inside every chapter page: mobile viewport, links open in a new tab
+const HEAD_EXTRA =
+  '<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><base target="_blank">';
+
+// Added at the end of every chapter page: tells the parent how tall the page is
+const HEIGHT_SCRIPT =
+  "<script>(function(){var last=0;function send(){var h=document.documentElement.scrollHeight;if(h!==last){last=h;parent.postMessage({type:'chapter-height',height:h},'*');}}window.addEventListener('load',send);window.addEventListener('resize',send);if(window.ResizeObserver){new ResizeObserver(send).observe(document.body);}setTimeout(send,300);setTimeout(send,1200);})();<\/script>";
+
 function isHtml(text) {
   return text.trim().startsWith("<");
+}
+
+function buildDocument(content) {
+  let doc = content;
+  if (!/<html[\s>]/i.test(doc)) {
+    doc = `<!DOCTYPE html><html lang="hi"><head></head><body>${doc}</body></html>`;
+  }
+  if (/<head[^>]*>/i.test(doc)) {
+    doc = doc.replace(/<head[^>]*>/i, (m) => m + HEAD_EXTRA);
+  } else {
+    doc = doc.replace(
+      /<html[^>]*>/i,
+      (m) => m + "<head>" + HEAD_EXTRA + "</head>",
+    );
+  }
+  if (/<\/body>/i.test(doc)) {
+    doc = doc.replace(/<\/body>/i, HEIGHT_SCRIPT + "</body>");
+  } else {
+    doc = doc + HEIGHT_SCRIPT;
+  }
+  return doc;
+}
+
+// Tries up to 3 times; a 404 means the chapter really does not exist
+async function fetchChapter(slug) {
+  let lastError = new Error("failed");
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try {
+      const res = await fetch(
+        `${API}/chapter?slug=${encodeURIComponent(slug)}`,
+      );
+      if (res.status === 404) {
+        return { missing: true };
+      }
+      if (res.ok) {
+        return { chapter: await res.json() };
+      }
+    } catch (e) {
+      lastError = e;
+    }
+    await new Promise((resolve) => setTimeout(resolve, 600));
+  }
+  throw lastError;
 }
 
 function ChapterView() {
@@ -18,29 +66,63 @@ function ChapterView() {
   const slug = params.get("slug") || "";
   const [chapter, setChapter] = useState(null);
   const [status, setStatus] = useState("loading");
+  const [attempt, setAttempt] = useState(0);
+  const [frameHeight, setFrameHeight] = useState(600);
+  const frameRef = useRef(null);
 
   useEffect(() => {
     if (!slug) {
       setStatus("missing");
       return;
     }
-    fetch(`${API}/chapter?slug=${encodeURIComponent(slug)}`)
-      .then((res) => {
-        if (!res.ok) {
-          throw new Error("not found");
+    setStatus("loading");
+    fetchChapter(slug)
+      .then((result) => {
+        if (result.missing) {
+          setStatus("missing");
+          return;
         }
-        return res.json();
-      })
-      .then((data) => {
-        setChapter(data);
+        setChapter(result.chapter);
         setStatus("ready");
+        document.title = `${result.chapter.title} — निशांत सॉफ्टवेयर्स`;
       })
-      .catch(() => setStatus("missing"));
-  }, [slug]);
+      .catch(() => setStatus("error"));
+  }, [slug, attempt]);
+
+  useEffect(() => {
+    function onMessage(e) {
+      const frame = frameRef.current;
+      if (!frame || e.source !== frame.contentWindow) {
+        return;
+      }
+      if (e.data && e.data.type === "chapter-height") {
+        const h = Number(e.data.height);
+        if (h > 0) {
+          setFrameHeight(Math.ceil(h));
+        }
+      }
+    }
+    window.addEventListener("message", onMessage);
+    return () => window.removeEventListener("message", onMessage);
+  }, []);
 
   if (status === "loading") {
     return (
       <p className="px-6 py-20 text-center text-gray-500">लोड हो रहा है...</p>
+    );
+  }
+
+  if (status === "error") {
+    return (
+      <div className="px-6 py-20 text-center text-gray-700">
+        <p className="mb-4">चैप्टर लोड नहीं हुआ।</p>
+        <button
+          onClick={() => setAttempt(attempt + 1)}
+          className="rounded bg-blue-700 px-5 py-2 font-semibold text-white"
+        >
+          फिर कोशिश करें
+        </button>
+      </div>
     );
   }
 
@@ -55,27 +137,33 @@ function ChapterView() {
     );
   }
 
+  const path = getCategoryPath(chapter.subject);
+
   return (
-    <main className="mx-auto max-w-3xl px-6 py-10">
-      <a href="/" className="text-sm text-blue-700 underline">
-        ← निशांत सॉफ्टवेयर्स
-      </a>
-      <h1 className="mb-6 mt-4 text-3xl font-bold text-gray-900">
-        {chapter.title}
-      </h1>
+    <main className="mx-auto max-w-5xl px-3 py-6">
+      <p className="mb-3 px-2 text-sm text-gray-500">
+        <a href="/" className="text-blue-700 underline">
+          होम
+        </a>
+        {path.map((p) => (
+          <span key={p.id}> › {p.label}</span>
+        ))}
+      </p>
+
       {isHtml(chapter.content) ? (
-        <article
-          className="rich-content text-gray-800"
-          dangerouslySetInnerHTML={{ __html: chapter.content }}
+        <iframe
+          ref={frameRef}
+          title={chapter.title}
+          srcDoc={buildDocument(chapter.content)}
+          sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"
+          style={{ width: "100%", height: frameHeight, border: 0 }}
         />
       ) : (
-        <article className="rich-content text-gray-800">
-          <ReactMarkdown
-            remarkPlugins={[remarkMath]}
-            rehypePlugins={[rehypeKatex]}
-          >
-            {chapter.content}
-          </ReactMarkdown>
+        <article className="whitespace-pre-wrap px-2 leading-8 text-gray-800">
+          <h1 className="mb-4 text-3xl font-bold text-gray-900">
+            {chapter.title}
+          </h1>
+          {chapter.content}
         </article>
       )}
     </main>
