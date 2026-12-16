@@ -15,7 +15,7 @@ export default function SiteMenu() {
       {/* Line 1 and 2: site name and tagline, scroll away with the page */}
       <div className="border-b border-gray-100 bg-white px-4 py-4 text-center">
         <a href="/" className="text-3xl font-bold text-blue-700">
-          निशांत सॉफ्टवेयर्स
+          निशांत कोचिंग सेंटर
         </a>
         <p className="mt-1 text-sm text-gray-600">
           हम सॉफ्टवेयर और वेबसाइट भी बनाते हैं
