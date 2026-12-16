@@ -149,6 +149,12 @@ function ChapterView() {
           <span key={p.id}> › {p.label}</span>
         ))}
       </p>
+      <a
+        href={`/dashboard.html?slug=${encodeURIComponent(slug)}`}
+        className="ml-4 text-blue-700 underline"
+      >
+        Edit
+      </a>
 
       {isHtml(chapter.content) ? (
         <iframe

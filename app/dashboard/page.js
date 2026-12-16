@@ -108,6 +108,16 @@ export default function DashboardPage() {
     }
   }, []);
 
+  // Opens the chapter named in the URL once the admin is logged in
+  useEffect(() => {
+    if (!loggedIn) {
+      return;
+    }
+    const slug = new URLSearchParams(window.location.search).get("slug");
+    if (slug) {
+      handleEdit(slug);
+    }
+  }, [loggedIn]);
   async function handleLogin() {
     setMessage("");
     const ok = await checkPassword(password);
@@ -478,3 +488,4 @@ export default function DashboardPage() {
       </ul>
     </main>
   );
+}

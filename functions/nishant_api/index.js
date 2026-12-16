@@ -129,6 +129,28 @@ module.exports = async (req, res) => {
     const chaptersTable = datastore.table("chapters");
     const partsTable = datastore.table("chapter_parts");
 
+    // ---- Public: chapter as a readable HTML page ----
+    if (path === "/read" && req.method === "GET") {
+      const slug = query.get("slug") || "";
+      const chapter = await findChapterBySlug(chaptersTable, slug);
+      if (!chapter) {
+        res.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" });
+        return res.end("Chapter not found");
+      }
+      const allParts = await getAllRows(partsTable);
+      const content = allParts
+        .filter((p) => String(p.chapter_id) === String(chapter.ROWID))
+        .sort((a, b) => Number(a.part_no) - Number(b.part_no))
+        .map((p) => p.content)
+        .join("");
+      res.writeHead(200, {
+        "Content-Type": "text/html; charset=utf-8",
+        "Content-Security-Policy":
+          "sandbox allow-scripts allow-popups allow-popups-to-escape-sandbox",
+      });
+      return res.end(content);
+    }
+
     // ---- Public: list of chapters ----
     if (path === "/chapters" && req.method === "GET") {
       const rows = await getAllRows(chaptersTable);
