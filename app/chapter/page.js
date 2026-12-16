@@ -8,7 +8,7 @@ const API = "/server/nishant_api";
 
 // Added inside every chapter page: mobile viewport, links open in a new tab
 const HEAD_EXTRA =
-  '<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><base target="_blank">';
+  '<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><base target="_blank"><style>body{max-width:46rem!important;margin-left:auto!important;margin-right:auto!important;padding-left:1rem!important;padding-right:1rem!important}p,li{line-height:1.9!important}</style>';
 
 // Added at the end of every chapter page: tells the parent how tall the page is
 const HEIGHT_SCRIPT =
