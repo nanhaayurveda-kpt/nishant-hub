@@ -155,6 +155,17 @@ function ChapterView() {
       >
         Edit
       </a>
+      <button
+        onClick={() => {
+          navigator.clipboard.writeText(
+            `${window.location.origin}${API}/chapter?slug=${encodeURIComponent(slug)}`,
+          );
+          alert("लिंक कॉपी हो गया");
+        }}
+        className="ml-4 text-blue-700 underline"
+      >
+        पढ़ाने का लिंक कॉपी करें
+      </button>
 
       {isHtml(chapter.content) ? (
         <iframe
