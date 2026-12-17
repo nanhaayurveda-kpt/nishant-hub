@@ -182,6 +182,17 @@ module.exports = async (req, res) => {
         content: content,
       });
     }
+    // ---- Public: full links of all chapters ----
+    if (path === "/links" && req.method === "GET") {
+      const rows = await getAllRows(chaptersTable);
+      const base =
+        "https://www.nishantsoftwares.in/server/nishant_api/chapter?slug=";
+      const text = rows
+        .map((row) => base + encodeURIComponent(row.slug))
+        .join("\n");
+      res.writeHead(200, { "Content-Type": "text/plain; charset=utf-8" });
+      return res.end(text);
+    }
 
     // ---- Admin routes ----
     if (path === "/admin/login" && req.method === "POST") {
