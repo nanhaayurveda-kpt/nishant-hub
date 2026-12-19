@@ -75,6 +75,7 @@ export default function DashboardPage() {
   const [busy, setBusy] = useState(false);
   const [uploading, setUploading] = useState(false);
   const [imageUrl, setImageUrl] = useState("");
+  const [pendingComments, setPendingComments] = useState([]);
   const imageInputRef = useRef(null);
 
   async function loadChapters() {
@@ -118,6 +119,53 @@ export default function DashboardPage() {
       handleEdit(slug);
     }
   }, [loggedIn]);
+  async function loadComments() {
+    try {
+      const res = await fetch(`${API}/admin/comments`, {
+        headers: { "x-admin-password": password },
+      });
+      const data = await res.json();
+      setPendingComments(data.comments || []);
+    } catch (e) {
+      setMessage("Comments did not load");
+    }
+  }
+
+  useEffect(() => {
+    if (loggedIn) {
+      loadComments();
+    }
+  }, [loggedIn]);
+
+  async function approveComment(id) {
+    const res = await fetch(
+      `${API}/admin/comments?id=${encodeURIComponent(id)}`,
+      {
+        method: "PUT",
+        headers: { "x-admin-password": password },
+      },
+    );
+    if (res.ok) {
+      loadComments();
+    }
+  }
+
+  async function deleteComment(id) {
+    if (!window.confirm("Delete this comment?")) {
+      return;
+    }
+    const res = await fetch(
+      `${API}/admin/comments?id=${encodeURIComponent(id)}`,
+      {
+        method: "DELETE",
+        headers: { "x-admin-password": password },
+      },
+    );
+    if (res.ok) {
+      loadComments();
+    }
+  }
+
   async function handleLogin() {
     setMessage("");
     const ok = await checkPassword(password);
@@ -484,6 +532,35 @@ export default function DashboardPage() {
         ))}
         {chapters.length === 0 && (
           <li className="text-gray-500">कोई चैप्टर नहीं</li>
+        )}
+      </ul>
+
+      <h2 className="mb-3 mt-10 text-lg font-bold">Waiting comments</h2>
+      <ul className="space-y-2">
+        {pendingComments.map((c) => (
+          <li key={c.id} className="rounded border border-gray-200 px-4 py-2">
+            <p className="text-sm text-gray-500">
+              {c.name} on {c.slug}
+            </p>
+            <p className="mb-2 whitespace-pre-wrap">{c.text}</p>
+            <span className="flex gap-3 text-sm">
+              <button
+                onClick={() => approveComment(c.id)}
+                className="text-blue-700"
+              >
+                Approve
+              </button>
+              <button
+                onClick={() => deleteComment(c.id)}
+                className="text-red-600"
+              >
+                Delete
+              </button>
+            </span>
+          </li>
+        ))}
+        {pendingComments.length === 0 && (
+          <li className="text-gray-500">No waiting comments</li>
         )}
       </ul>
     </main>

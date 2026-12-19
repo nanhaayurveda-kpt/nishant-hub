@@ -1,7 +1,7 @@
 "use strict";
 
 const crypto = require("crypto");
-const { zcAuth } = require("@zcatalyst/auth");
+const { zcAuth, UserManagement } = require("@zcatalyst/auth");
 const { Datastore } = require("@zcatalyst/datastore");
 
 const PART_SIZE = 8000;
@@ -104,6 +104,25 @@ async function findChapterBySlug(chaptersTable, slug) {
   return rows.find((row) => row.slug === slug) || null;
 }
 
+function isApproved(row) {
+  return String(row.approved) === "true";
+}
+
+async function getLoggedInUser() {
+  try {
+    const userManagement = new UserManagement();
+    const user = await userManagement.getCurrentUser();
+    if (!user || !user.user_id) {
+      return null;
+    }
+    const full = [user.first_name, user.last_name].filter(Boolean).join(" ");
+    const name = full || String(user.email_id || "").split("@")[0];
+    return { id: String(user.user_id), name: name };
+  } catch (e) {
+    return null;
+  }
+}
+
 module.exports = async (req, res) => {
   try {
     await zcAuth.init(req);
@@ -192,6 +211,99 @@ module.exports = async (req, res) => {
         .join("\n");
       res.writeHead(200, { "Content-Type": "text/plain; charset=utf-8" });
       return res.end(text);
+    }
+
+    const commentsTable = datastore.table("comments");
+
+    // ---- Logged-in user ----
+    if (path === "/me" && req.method === "GET") {
+      const user = await getLoggedInUser();
+      if (!user) {
+        return sendJson(res, 401, { error: "Not logged in" });
+      }
+      return sendJson(res, 200, user);
+    }
+
+    // ---- Public: approved comments of a chapter ----
+    if (path === "/comments" && req.method === "GET") {
+      const slug = query.get("slug") || "";
+      const rows = await getAllRows(commentsTable);
+      const list = rows
+        .filter((r) => r.chapter_slug === slug && isApproved(r))
+        .map((r) => ({ name: r.name, text: r.text, time: r.CREATEDTIME }));
+      return sendJson(res, 200, { comments: list });
+    }
+
+    // ---- Logged-in: send a comment, it waits for approval ----
+    if (path === "/comments" && req.method === "POST") {
+      const user = await getLoggedInUser();
+      if (!user) {
+        return sendJson(res, 401, { error: "Not logged in" });
+      }
+      const slug = query.get("slug") || "";
+      const chapter = await findChapterBySlug(chaptersTable, slug);
+      if (!chapter) {
+        return sendJson(res, 404, { error: "Chapter not found" });
+      }
+      const body = await readBody(req);
+      const text = String(body.text || "").trim();
+      if (!text || text.length > 1000) {
+        return sendJson(res, 400, {
+          error: "Text must be 1 to 1000 characters",
+        });
+      }
+      const rows = await getAllRows(commentsTable);
+      const waiting = rows.filter(
+        (r) => r.user_id === user.id && !isApproved(r),
+      ).length;
+      if (waiting >= 5) {
+        return sendJson(res, 429, { error: "Too many comments waiting" });
+      }
+      await commentsTable.insertRow({
+        chapter_slug: slug,
+        user_id: user.id,
+        name: user.name.slice(0, 60),
+        text: text,
+        approved: false,
+      });
+      return sendJson(res, 200, { ok: true });
+    }
+
+    // ---- Admin: waiting comments ----
+    if (path === "/admin/comments" && req.method === "GET") {
+      if (!isAdmin(req)) {
+        return sendJson(res, 401, { error: "Wrong password" });
+      }
+      const rows = await getAllRows(commentsTable);
+      const list = rows
+        .filter((r) => !isApproved(r))
+        .map((r) => ({
+          id: String(r.ROWID),
+          slug: r.chapter_slug,
+          name: r.name,
+          text: r.text,
+        }));
+      return sendJson(res, 200, { comments: list });
+    }
+
+    // ---- Admin: approve a comment ----
+    if (path === "/admin/comments" && req.method === "PUT") {
+      if (!isAdmin(req)) {
+        return sendJson(res, 401, { error: "Wrong password" });
+      }
+      const id = query.get("id") || "";
+      await commentsTable.updateRow({ ROWID: id, approved: true });
+      return sendJson(res, 200, { ok: true });
+    }
+
+    // ---- Admin: delete a comment ----
+    if (path === "/admin/comments" && req.method === "DELETE") {
+      if (!isAdmin(req)) {
+        return sendJson(res, 401, { error: "Wrong password" });
+      }
+      const id = query.get("id") || "";
+      await commentsTable.deleteRow(id);
+      return sendJson(res, 200, { ok: true });
     }
 
     // ---- Admin routes ----
