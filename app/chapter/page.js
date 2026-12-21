@@ -1,6 +1,7 @@
 "use client";
 
 import { Suspense, useEffect, useRef, useState } from "react";
+import CommentBox from "../../components/CommentBox";
 import { useSearchParams } from "next/navigation";
 import { getCategoryPath } from "../../lib/categories";
 
@@ -186,109 +187,6 @@ function ChapterView() {
 
       <CommentBox slug={slug} />
     </main>
-  );
-}
-
-function CommentBox({ slug }) {
-  const [comments, setComments] = useState([]);
-  const [user, setUser] = useState(null);
-  const [text, setText] = useState("");
-  const [message, setMessage] = useState("");
-  const [busy, setBusy] = useState(false);
-
-  useEffect(() => {
-    fetch(`${API}/comments?slug=${encodeURIComponent(slug)}`)
-      .then((r) => r.json())
-      .then((d) => setComments(d.comments || []))
-      .catch(() => {});
-    fetch(`${API}/me`)
-      .then((r) => (r.ok ? r.json() : null))
-      .then((d) => setUser(d))
-      .catch(() => {});
-  }, [slug]);
-
-  function goLogin() {
-    const next = window.location.pathname + window.location.search;
-    window.location.href = `/login.html?next=${encodeURIComponent(next)}`;
-  }
-
-  async function handleSend() {
-    if (!text.trim()) {
-      return;
-    }
-    setBusy(true);
-    setMessage("");
-    try {
-      const res = await fetch(
-        `${API}/comments?slug=${encodeURIComponent(slug)}`,
-        {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ text: text }),
-        },
-      );
-      if (res.ok) {
-        setText("");
-        setMessage("Sent. It will show after approval.");
-      } else if (res.status === 401) {
-        setUser(null);
-        setMessage("Please login again.");
-      } else {
-        const data = await res.json();
-        setMessage(data.error || "Something went wrong");
-      }
-    } catch (e) {
-      setMessage("Network problem");
-    }
-    setBusy(false);
-  }
-
-  return (
-    <section className="mt-8 px-2">
-      <h2 className="mb-3 text-lg font-bold">Comments</h2>
-      <ul className="mb-6 space-y-3">
-        {comments.map((c, i) => (
-          <li key={i} className="rounded border border-gray-200 px-4 py-2">
-            <p className="text-sm font-semibold text-gray-700">{c.name}</p>
-            <p className="whitespace-pre-wrap text-gray-800">{c.text}</p>
-          </li>
-        ))}
-        {comments.length === 0 && (
-          <li className="text-gray-500">No comments yet</li>
-        )}
-      </ul>
-      {user ? (
-        <div>
-          <p className="mb-2 text-sm text-gray-600">
-            Commenting as {user.name}
-          </p>
-          <textarea
-            value={text}
-            onChange={(e) => setText(e.target.value)}
-            maxLength={1000}
-            rows={4}
-            className="mb-3 w-full rounded border border-gray-300 px-3 py-2"
-          />
-          <button
-            onClick={handleSend}
-            disabled={busy}
-            className="rounded bg-blue-700 px-5 py-2 font-semibold text-white disabled:opacity-50"
-          >
-            {busy ? "Sending..." : "Send"}
-          </button>
-        </div>
-      ) : (
-        <button
-          onClick={goLogin}
-          className="rounded bg-blue-700 px-5 py-2 font-semibold text-white"
-        >
-          Login with Google to comment
-        </button>
-      )}
-      {message && (
-        <p className="mt-3 font-semibold text-green-700">{message}</p>
-      )}
-    </section>
   );
 }
 
