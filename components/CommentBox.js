@@ -42,7 +42,7 @@ export default function CommentBox({ slug }) {
         );
         setComments(list);
       },
-      () => setMessage("कमेंट लोड नहीं हो सके"),
+      (e) => setMessage("कमेंट लोड नहीं हो सके: " + e.code),
     );
   }, [slug, isAdmin]);
 
@@ -132,7 +132,7 @@ export default function CommentBox({ slug }) {
       {user ? (
         <div>
           <p className="mb-2 text-sm text-gray-600">
-            {user.displayName}{" "}
+            {user.email}{" "}
             <button onClick={() => signOut(auth)} className="underline">
               लॉगआउट
             </button>
