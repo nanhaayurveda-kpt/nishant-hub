@@ -51,7 +51,7 @@ export default function CommentBox({ slug }) {
     try {
       await signInWithPopup(auth, googleProvider);
     } catch (e) {
-      setMessage("लॉगिन नहीं हो सका");
+      setMessage("लॉगिन नहीं हो सका: " + e.code);
     }
   }
 
