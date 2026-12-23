@@ -1,0 +1,114 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import CommentBox from "./CommentBox";
+import { getCategoryPath } from "../lib/categories";
+
+const API = "/server/nishant_api";
+
+// Added inside every chapter page: mobile viewport, links open in a new tab
+const HEAD_EXTRA =
+  '<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><base target="_blank"><style>body{max-width:46rem!important;margin-left:auto!important;margin-right:auto!important;padding-left:1rem!important;padding-right:1rem!important}p,li{line-height:1.9!important}</style>';
+
+// Added at the end of every chapter page: keeps telling the parent how tall the page is
+const HEIGHT_SCRIPT =
+  "<script>(function(){function send(){parent.postMessage({type:'chapter-height',height:document.documentElement.scrollHeight},'*');}window.addEventListener('load',send);window.addEventListener('resize',send);if(window.ResizeObserver){new ResizeObserver(send).observe(document.body);}setInterval(send,500);})();<\/script>";
+
+function isHtml(text) {
+  return text.trim().startsWith("<");
+}
+
+function buildDocument(content) {
+  let doc = content;
+  if (!/<html[\s>]/i.test(doc)) {
+    doc = `<!DOCTYPE html><html lang="hi"><head></head><body>${doc}</body></html>`;
+  }
+  if (/<head[^>]*>/i.test(doc)) {
+    doc = doc.replace(/<head[^>]*>/i, (m) => m + HEAD_EXTRA);
+  } else {
+    doc = doc.replace(
+      /<html[^>]*>/i,
+      (m) => m + "<head>" + HEAD_EXTRA + "</head>",
+    );
+  }
+  if (/<\/body>/i.test(doc)) {
+    doc = doc.replace(/<\/body>/i, HEIGHT_SCRIPT + "</body>");
+  } else {
+    doc = doc + HEIGHT_SCRIPT;
+  }
+  return doc;
+}
+
+export default function ChapterReader({ chapter }) {
+  const slug = chapter.slug;
+  const [frameHeight, setFrameHeight] = useState(600);
+  const frameRef = useRef(null);
+
+  useEffect(() => {
+    function onMessage(e) {
+      const frame = frameRef.current;
+      if (!frame || e.source !== frame.contentWindow) {
+        return;
+      }
+      if (e.data && e.data.type === "chapter-height") {
+        const h = Number(e.data.height);
+        if (h > 0) {
+          setFrameHeight(Math.ceil(h));
+        }
+      }
+    }
+    window.addEventListener("message", onMessage);
+    return () => window.removeEventListener("message", onMessage);
+  }, []);
+
+  const path = getCategoryPath(chapter.subject);
+
+  return (
+    <main className="mx-auto max-w-5xl px-3 py-6">
+      <p className="mb-3 px-2 text-sm text-gray-500">
+        <a href="/" className="text-blue-700 underline">
+          होम
+        </a>
+        {path.map((p) => (
+          <span key={p.id}> › {p.label}</span>
+        ))}
+      </p>
+      <a
+        href={`/dashboard.html?slug=${encodeURIComponent(slug)}`}
+        className="ml-4 text-blue-700 underline"
+      >
+        Edit
+      </a>
+      <button
+        onClick={() => {
+          navigator.clipboard.writeText(
+            `${window.location.origin}${API}/chapter?slug=${encodeURIComponent(slug)}`,
+          );
+          alert("लिंक कॉपी हो गया");
+        }}
+        className="ml-4 text-blue-700 underline"
+      >
+        पढ़ाने का लिंक कॉपी करें
+      </button>
+
+      {isHtml(chapter.content) ? (
+        <iframe
+          ref={frameRef}
+          title={chapter.title}
+          srcDoc={buildDocument(chapter.content)}
+          sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"
+          style={{ width: "100%", height: frameHeight, border: 0 }}
+        />
+      ) : (
+        <article className="whitespace-pre-wrap px-2 leading-8 text-gray-800">
+          <h1 className="mb-4 text-3xl font-bold text-gray-900">
+            {chapter.title}
+          </h1>
+          {chapter.content}
+        </article>
+      )}
+
+      <CommentBox slug={slug} />
+    </main>
+  );
+}

@@ -1,0 +1,314 @@
+<!DOCTYPE html><html lang="hi" class="x2d0LG_className"><head><meta charSet="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><link rel="preload" href="/_next/static/media/896f877212e69066-s.p.1rzgyqoc5r_1p.woff2" as="font" crossorigin="" type="font/woff2"/><link rel="preload" href="/_next/static/media/a582cd8757547b1f-s.p.2oqonvbxcl6a7.woff2" as="font" crossorigin="" type="font/woff2"/><link rel="stylesheet" href="/_next/static/chunks/18ol4zjto7ugx.css" data-precedence="next"/><link rel="preload" as="script" fetchPriority="low" href="/_next/static/chunks/0uk63h0tuavo5.js"/><script src="/_next/static/chunks/3udjzrxbvyztg.js" async=""></script><script src="/_next/static/chunks/3lbm-r_1xmrrq.js" async=""></script><script src="/_next/static/chunks/2qqsz3buwhjsm.js" async=""></script><script src="/_next/static/chunks/turbopack-2u1d16houkiyo.js" async=""></script><script src="/_next/static/chunks/2vv8g_cw36x22.js" async=""></script><script src="/_next/static/chunks/2rj8j0b4m1rtv.js" async=""></script><script src="/_next/static/chunks/3-65535pun1c4.js" async=""></script><link rel="preload" href="https://www.googletagmanager.com/gtag/js?id=G-FKX0BH3EQ5" as="script"/><title>पायथन में DSA · 12 में से अध्याय 10 · ← अध्याय 9  Graph: नेटवर्क की दुनिया — निशांत सॉफ्टवेयर्स</title><meta name="description" content="कक्षा 10 तक का गणित, DSA और डेटा साइंस का गणित, और एक्सेल — सब कुछ हिंदी में।"/><meta name="next-size-adjust" content=""/><script src="/_next/static/chunks/0cz1d0mv5g_q7.js" noModule=""></script></head><body class="bg-white text-gray-900 min-h-screen"><div hidden=""><!--$--><!--/$--></div><div class="border-b border-gray-100 bg-white px-4 py-4 text-center"><a href="/" class="text-3xl font-bold text-blue-700">निशांत कोचिंग सेंटर</a><p class="mt-1 text-sm text-gray-600">हम सॉफ्टवेयर और वेबसाइट भी बनाते हैं</p></div><nav class="sticky top-0 z-50 border-b border-gray-200 bg-white"><div class="mx-auto hidden max-w-6xl items-center justify-center gap-1 px-4 py-1 md:flex"><a href="/" class="rounded px-3 py-2 text-sm font-semibold text-gray-800 hover:bg-gray-100">होम</a><div class="group relative"><a href="/category/excel.html" class="block rounded px-3 py-2 text-sm font-semibold text-gray-800 hover:bg-gray-100">एक्सेल सीखें</a></div><div class="group relative"><a href="/category/cs.html" class="block rounded px-3 py-2 text-sm font-semibold text-gray-800 hover:bg-gray-100">कंप्यूटर साइंस<!-- --> ▾</a><div class="absolute left-0 top-full hidden min-w-44 rounded border border-gray-200 bg-white py-1 shadow-lg group-hover:block"><a href="/category/cs-hardware.html" class="block px-4 py-2 text-sm text-gray-800 hover:bg-gray-100">हार्डवेयर</a><a href="/category/cs-software.html" class="block px-4 py-2 text-sm text-gray-800 hover:bg-gray-100">सॉफ़्टवेयर</a><a href="/category/cs-network.html" class="block px-4 py-2 text-sm text-gray-800 hover:bg-gray-100">नेटवर्क और सुरक्षा</a></div></div><div class="group relative"><a href="/category/number-system.html" class="block rounded px-3 py-2 text-sm font-semibold text-gray-800 hover:bg-gray-100">कंप्यूटर में नंबर सिस्टम</a></div><div class="group relative"><a href="/category/database.html" class="block rounded px-3 py-2 text-sm font-semibold text-gray-800 hover:bg-gray-100">डेटाबेस</a></div><div class="group relative"><a href="/category/lang.html" class="block rounded px-3 py-2 text-sm font-semibold text-gray-800 hover:bg-gray-100">कंप्यूटर भाषाएं<!-- --> ▾</a><div class="absolute left-0 top-full hidden min-w-44 rounded border border-gray-200 bg-white py-1 shadow-lg group-hover:block"><a href="/category/lang-c.html" class="block px-4 py-2 text-sm text-gray-800 hover:bg-gray-100">सी</a><a href="/category/lang-python.html" class="block px-4 py-2 text-sm text-gray-800 hover:bg-gray-100">पायथन</a><a href="/category/lang-js.html" class="block px-4 py-2 text-sm text-gray-800 hover:bg-gray-100">जावास्क्रिप्ट</a><a href="/category/lang-go.html" class="block px-4 py-2 text-sm text-gray-800 hover:bg-gray-100">गो</a></div></div><div class="group relative"><a href="/category/dsa.html" class="block rounded px-3 py-2 text-sm font-semibold text-gray-800 hover:bg-gray-100">डीएसए</a></div><div class="group relative"><a href="/category/math.html" class="block rounded px-3 py-2 text-sm font-semibold text-gray-800 hover:bg-gray-100">गणित<!-- --> ▾</a><div class="absolute left-0 top-full hidden min-w-44 rounded border border-gray-200 bg-white py-1 shadow-lg group-hover:block"><a href="/category/math-6-8.html" class="block px-4 py-2 text-sm text-gray-800 hover:bg-gray-100">क्लास 6-8</a><a href="/category/math-9-10.html" class="block px-4 py-2 text-sm text-gray-800 hover:bg-gray-100">क्लास 9-10</a></div></div><div class="group relative"><a href="/category/misc.html" class="block rounded px-3 py-2 text-sm font-semibold text-gray-800 hover:bg-gray-100">विविध</a></div></div><div class="flex justify-center px-4 py-2 md:hidden"><button class="rounded border border-gray-300 px-4 py-1 text-sm font-semibold">Menu</button></div></nav><main class="mx-auto max-w-5xl px-3 py-6"><p class="mb-3 px-2 text-sm text-gray-500"><a href="/" class="text-blue-700 underline">होम</a><span> › <!-- -->डीएसए</span></p><a href="/dashboard.html?slug=paayathana-mem-dsaa-12-mem-se-adhyaaya-10-adhyaaya-9-graph-netavarka-kii-duniyaa-20261217103846" class="ml-4 text-blue-700 underline">Edit</a><button class="ml-4 text-blue-700 underline">पढ़ाने का लिंक कॉपी करें</button><iframe title="पायथन में DSA · 12 में से अध्याय 10 · ← अध्याय 9  Graph: नेटवर्क की दुनिया" srcDoc="&lt;!DOCTYPE html&gt;
+&lt;!-- python-dsa-chapter-10.html --&gt;
+&lt;html lang=&quot;hi&quot;&gt;
+&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;&lt;base target=&quot;_blank&quot;&gt;&lt;style&gt;body{max-width:46rem!important;margin-left:auto!important;margin-right:auto!important;padding-left:1rem!important;padding-right:1rem!important}p,li{line-height:1.9!important}&lt;/style&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;title&gt;पायथन में DSA — अध्याय 10: Graph&lt;/title&gt;
+&lt;link href=&quot;https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;800&amp;display=swap&quot; rel=&quot;stylesheet&quot;&gt;
+&lt;style&gt;
+:root{--bg:#f5f7fa;--card:#fff;--ink:#14213d;--mute:#51607a;--line:#d5dce8;--a:#0f766e;--b:#4338ca;--c:#b45309;--code:#eef2f7;--hl:#fde68a}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1522;--card:#16213a;--ink:#e6ecf7;--mute:#9db0cf;--line:#2b3b5e;--a:#2dd4bf;--b:#a5b4fc;--c:#fbbf24;--code:#0b1220;--hl:#78350f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.8 &quot;Noto Sans Devanagari&quot;,system-ui,sans-serif}
+main{max-width:860px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:2rem;margin:.2em 0}
+h2{font-size:1.4rem;margin:2.2em 0 .4em;padding-top:.6em;border-top:2px solid var(--line)}
+h3{font-size:1.15rem;color:var(--a)}
+a{color:var(--b)}
+code,pre{font-family:ui-monospace,Consolas,monospace;font-size:.92rem}
+pre{background:var(--code);border-left:4px solid var(--a);padding:12px;overflow-x:auto;line-height:1.55;border-radius:6px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin:14px 0;overflow-x:auto}
+.note{border-left:4px solid var(--c)}
+table{border-collapse:collapse;width:100%;background:var(--card);font-size:.95rem}
+th,td{border:1px solid var(--line);padding:5px 9px;text-align:left}
+svg{width:100%;max-width:420px;height:auto;display:block;margin:auto}
+svg text{fill:var(--ink);font-size:14px;text-anchor:middle}
+svg line{stroke:var(--mute);stroke-width:2}
+svg circle{fill:var(--card);stroke:var(--b);stroke-width:2}
+svg circle.hl{fill:var(--hl);stroke:var(--c);stroke-width:4}
+button{font:inherit;padding:4px 12px;margin:2px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}
+details{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 14px;margin:8px 0}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;main&gt;
+&lt;p style=&quot;color:var(--mute)&quot;&gt;पायथन में DSA · 12 में से अध्याय 10 · &lt;a href=&quot;python-dsa-chapter-9.html&quot;&gt;← अध्याय 9&lt;/a&gt;&lt;/p&gt;
+&lt;h1&gt;Graph: नेटवर्क की दुनिया&lt;/h1&gt;
+&lt;p&gt;इस अध्याय में आप सीखेंगे कि graph क्या है, उसे पायथन में कैसे रखते हैं, BFS और DFS से कैसे घूमते हैं, सबसे छोटा रास्ता कैसे निकालते हैं और कामों का सही क्रम कैसे तय करते हैं।&lt;/p&gt;
+
+&lt;h2&gt;10.1 Graph क्या है&lt;/h2&gt;
+&lt;p&gt;Graph में &lt;strong&gt;vertex&lt;/strong&gt; (या node) होते हैं और उन्हें जोड़ने वाली &lt;strong&gt;edge&lt;/strong&gt;। शहर और सड़कें, लोग और दोस्ती, web page और link, ये सब graph हैं।&lt;/p&gt;
+&lt;div class=&quot;box&quot;&gt;&lt;div class=&quot;g&quot; data-hl=&quot;&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;table&gt;
+&lt;tr&gt;&lt;th&gt;शब्द&lt;/th&gt;&lt;th&gt;मतलब&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Undirected&lt;/td&gt;&lt;td&gt;edge दोनों तरफ़ चलती है (दोस्ती)&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Directed&lt;/td&gt;&lt;td&gt;edge एक तरफ़ चलती है (follow करना)&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Weighted&lt;/td&gt;&lt;td&gt;हर edge की लागत होती है (दूरी, किराया)&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Degree&lt;/td&gt;&lt;td&gt;किसी vertex से जुड़ी edges की गिनती&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Path&lt;/td&gt;&lt;td&gt;edges पर चलकर बना रास्ता&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Cycle&lt;/td&gt;&lt;td&gt;रास्ता जो वहीं लौट आए&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Connected&lt;/td&gt;&lt;td&gt;हर vertex से हर vertex तक रास्ता हो&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;
+&lt;div class=&quot;box note&quot;&gt;Tree भी एक graph है: connected और बिना cycle वाला।&lt;/div&gt;
+
+&lt;h2&gt;10.2 Graph को रखना&lt;/h2&gt;
+&lt;h3&gt;(क) Adjacency list&lt;/h3&gt;
+&lt;p&gt;हर vertex के साथ उसके पड़ोसियों की list:&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;edges = [(&quot;A&quot;,&quot;B&quot;), (&quot;A&quot;,&quot;C&quot;), (&quot;B&quot;,&quot;D&quot;), (&quot;C&quot;,&quot;D&quot;), (&quot;C&quot;,&quot;E&quot;), (&quot;D&quot;,&quot;F&quot;), (&quot;E&quot;,&quot;F&quot;)]
+
+graph = {}
+for u, v in edges:
+    graph.setdefault(u, []).append(v)
+    graph.setdefault(v, []).append(u)    # undirected
+
+print(graph[&quot;C&quot;])    # [&#x27;A&#x27;, &#x27;D&#x27;, &#x27;E&#x27;]&lt;/code&gt;&lt;/pre&gt;
+&lt;h3&gt;(ख) Adjacency matrix&lt;/h3&gt;
+&lt;p&gt;V × V की तालिका: 1 मतलब edge है, 0 मतलब नहीं।&lt;/p&gt;
+&lt;div class=&quot;box&quot;&gt;&lt;table id=&quot;mx&quot;&gt;&lt;/table&gt;&lt;/div&gt;
+&lt;table&gt;
+&lt;tr&gt;&lt;th&gt;&lt;/th&gt;&lt;th&gt;List&lt;/th&gt;&lt;th&gt;Matrix&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;जगह&lt;/td&gt;&lt;td&gt;O(V + E)&lt;/td&gt;&lt;td&gt;O(V²)&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;u-v edge जाँचना&lt;/td&gt;&lt;td&gt;O(degree)&lt;/td&gt;&lt;td&gt;O(1)&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;सारे पड़ोसी&lt;/td&gt;&lt;td&gt;O(degree)&lt;/td&gt;&lt;td&gt;O(V)&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;कब चुनें&lt;/td&gt;&lt;td&gt;कम edges (आम तौर पर)&lt;/td&gt;&lt;td&gt;बहुत घना graph&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;
+
+&lt;h2&gt;10.3 BFS: परत दर परत&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;Breadth-First Search&lt;/strong&gt; पहले पास के पड़ोसी देखता है, फिर उनके पड़ोसी। इसमें &lt;strong&gt;queue&lt;/strong&gt; लगती है। list के आगे से निकालना धीमा है, इसलिए &lt;code&gt;collections.deque&lt;/code&gt; लीजिए।&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;from collections import deque
+
+def bfs(graph, start):
+    seen = {start}
+    q = deque([start])
+    order = []
+    while q:
+        u = q.popleft()
+        order.append(u)
+        for v in graph[u]:
+            if v not in seen:
+                seen.add(v)          # mark when queued
+                q.append(v)
+    return order
+
+print(bfs(graph, &quot;A&quot;))   # [&#x27;A&#x27;, &#x27;B&#x27;, &#x27;C&#x27;, &#x27;D&#x27;, &#x27;E&#x27;, &#x27;F&#x27;]&lt;/code&gt;&lt;/pre&gt;
+&lt;h3&gt;BFS को चलते देखिए&lt;/h3&gt;
+&lt;div class=&quot;box&quot; data-walk=&quot;ABCDEF&quot;&gt;&lt;div class=&quot;g&quot;&gt;&lt;/div&gt;&lt;button&gt;अगला कदम&lt;/button&gt; &lt;span&gt;&lt;/span&gt;&lt;/div&gt;
+&lt;h3&gt;सबसे कम edges वाला रास्ता&lt;/h3&gt;
+&lt;pre&gt;&lt;code&gt;def shortest_path(graph, s, t):
+    parent = {s: None}
+    q = deque([s])
+    while q:
+        u = q.popleft()
+        if u == t:
+            path = []
+            while u is not None:
+                path.append(u)
+                u = parent[u]
+            return path[::-1]
+        for v in graph[u]:
+            if v not in parent:
+                parent[v] = u
+                q.append(v)
+    return None
+
+print(shortest_path(graph, &quot;A&quot;, &quot;F&quot;))   # [&#x27;A&#x27;, &#x27;B&#x27;, &#x27;D&#x27;, &#x27;F&#x27;]&lt;/code&gt;&lt;/pre&gt;
+
+&lt;h2&gt;10.4 DFS: गहराई में पहले&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;Depth-First Search&lt;/strong&gt; एक रास्ते पर आख़िर तक जाता है, फिर लौटता है। इसमें recursion या &lt;strong&gt;stack&lt;/strong&gt; लगता है।&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;def dfs(graph, u, seen=None):
+    if seen is None:
+        seen = []
+    seen.append(u)
+    for v in graph[u]:
+        if v not in seen:       # use a set for big graphs
+            dfs(graph, v, seen)
+    return seen
+
+print(dfs(graph, &quot;A&quot;))   # [&#x27;A&#x27;, &#x27;B&#x27;, &#x27;D&#x27;, &#x27;C&#x27;, &#x27;E&#x27;, &#x27;F&#x27;]&lt;/code&gt;&lt;/pre&gt;
+&lt;div class=&quot;box&quot; data-walk=&quot;ABDCEF&quot;&gt;&lt;div class=&quot;g&quot;&gt;&lt;/div&gt;&lt;button&gt;अगला कदम&lt;/button&gt; &lt;span&gt;&lt;/span&gt;&lt;/div&gt;
+&lt;div class=&quot;box note&quot;&gt;पायथन में recursion की सीमा होती है (आम तौर पर 1000)। बहुत गहरे graph में अपना stack बनाइए।&lt;/div&gt;
+&lt;pre&gt;&lt;code&gt;def dfs_stack(graph, s):
+    seen, stack, order = set(), [s], []
+    while stack:
+        u = stack.pop()
+        if u in seen:
+            continue
+        seen.add(u)
+        order.append(u)
+        stack.extend(reversed(graph[u]))
+    return order&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;BFS और DFS दोनों की लागत &lt;code&gt;O(V + E)&lt;/code&gt; है।&lt;/p&gt;
+
+&lt;h2&gt;10.5 Connected components&lt;/h2&gt;
+&lt;p&gt;अलग-अलग टापू गिनना: हर अनदेखे vertex से एक नया DFS।&lt;/p&gt;
+&lt;div class=&quot;box&quot;&gt;{1 — 2 — 3} &amp;nbsp;&amp;nbsp; {4 — 5} &amp;nbsp;&amp;nbsp; {6} &amp;nbsp;➜&amp;nbsp; 3 components&lt;/div&gt;
+&lt;pre&gt;&lt;code&gt;def count_components(g):
+    seen, count = set(), 0
+    for u in g:
+        if u not in seen:
+            count += 1
+            seen.update(dfs(g, u))
+    return count
+
+print(count_components({1:[2], 2:[1,3], 3:[2], 4:[5], 5:[4], 6:[]}))   # 3&lt;/code&gt;&lt;/pre&gt;
+
+&lt;h2&gt;10.6 Cycle पकड़ना (directed graph)&lt;/h2&gt;
+&lt;p&gt;तीन रंग: &lt;b&gt;सफ़ेद&lt;/b&gt; (अनदेखा), &lt;b&gt;स्लेटी&lt;/b&gt; (अभी रास्ते में), &lt;b&gt;काला&lt;/b&gt; (पूरा)। स्लेटी vertex पर दोबारा पहुँचे तो cycle है।&lt;/p&gt;
+&lt;div class=&quot;box&quot;&gt;A(स्लेटी) ➜ B(स्लेटी) ➜ C(स्लेटी) ➜ &lt;b&gt;A&lt;/b&gt; ⟲ cycle!&lt;/div&gt;
+&lt;pre&gt;&lt;code&gt;def has_cycle(g):
+    color = {}                       # 1 grey, 2 black
+    def visit(u):
+        color[u] = 1
+        for v in g.get(u, []):
+            if color.get(v) == 1:
+                return True
+            if v not in color and visit(v):
+                return True
+        color[u] = 2
+        return False
+    return any(u not in color and visit(u) for u in g)
+
+print(has_cycle({&quot;A&quot;:[&quot;B&quot;], &quot;B&quot;:[&quot;C&quot;], &quot;C&quot;:[&quot;A&quot;]}))   # True&lt;/code&gt;&lt;/pre&gt;
+
+&lt;h2&gt;10.7 Dijkstra: weighted सबसे छोटा रास्ता&lt;/h2&gt;
+&lt;p&gt;अध्याय 9 का heap यहाँ काम आता है: हर बार सबसे कम दूरी वाला vertex निकालिए और पड़ोसियों की दूरी घटाने की कोशिश कीजिए। &lt;strong&gt;Weight ऋणात्मक नहीं होने चाहिए।&lt;/strong&gt;&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;import heapq
+
+roads = {&quot;A&quot;:[(&quot;B&quot;,4),(&quot;C&quot;,1)], &quot;B&quot;:[(&quot;D&quot;,1)],
+         &quot;C&quot;:[(&quot;B&quot;,2),(&quot;D&quot;,5)], &quot;D&quot;:[]}
+
+def dijkstra(g, s):
+    dist = {s: 0}
+    h = [(0, s)]
+    while h:
+        d, u = heapq.heappop(h)
+        if d &gt; dist[u]:
+            continue                    # stale entry
+        for v, w in g[u]:
+            nd = d + w
+            if nd &lt; dist.get(v, float(&quot;inf&quot;)):
+                dist[v] = nd
+                heapq.heappush(h, (nd, v))
+    return dist
+
+print(dijkstra(roads, &quot;A&quot;))   # {&#x27;A&#x27;: 0, &#x27;B&#x27;: 3, &#x27;C&#x27;: 1, &#x27;D&#x27;: 4}&lt;/code&gt;&lt;/pre&gt;
+&lt;div class=&quot;box&quot;&gt;&lt;table&gt;
+&lt;tr&gt;&lt;th&gt;निकला&lt;/th&gt;&lt;th&gt;A&lt;/th&gt;&lt;th&gt;B&lt;/th&gt;&lt;th&gt;C&lt;/th&gt;&lt;th&gt;D&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;शुरू&lt;/td&gt;&lt;td&gt;0&lt;/td&gt;&lt;td&gt;∞&lt;/td&gt;&lt;td&gt;∞&lt;/td&gt;&lt;td&gt;∞&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;A (0)&lt;/td&gt;&lt;td&gt;0&lt;/td&gt;&lt;td&gt;4&lt;/td&gt;&lt;td&gt;1&lt;/td&gt;&lt;td&gt;∞&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;C (1)&lt;/td&gt;&lt;td&gt;0&lt;/td&gt;&lt;td&gt;&lt;b&gt;3&lt;/b&gt;&lt;/td&gt;&lt;td&gt;1&lt;/td&gt;&lt;td&gt;6&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;B (3)&lt;/td&gt;&lt;td&gt;0&lt;/td&gt;&lt;td&gt;3&lt;/td&gt;&lt;td&gt;1&lt;/td&gt;&lt;td&gt;&lt;b&gt;4&lt;/b&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;D (4)&lt;/td&gt;&lt;td&gt;0&lt;/td&gt;&lt;td&gt;3&lt;/td&gt;&lt;td&gt;1&lt;/td&gt;&lt;td&gt;4&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;&lt;/div&gt;
+&lt;p&gt;लागत &lt;code&gt;O((V + E) log V)&lt;/code&gt;।&lt;/p&gt;
+
+&lt;h2&gt;10.8 Topological sort: कामों का क्रम&lt;/h2&gt;
+&lt;p&gt;Directed और बिना cycle वाले graph (&lt;strong&gt;DAG&lt;/strong&gt;) में ऐसा क्रम, जिसमें हर काम अपनी शर्तों के बाद आए। पायथन 3.9 से &lt;code&gt;graphlib&lt;/code&gt; मौजूद है।&lt;/p&gt;
+&lt;div class=&quot;box&quot;&gt;A ➜ B ➜ D &amp;nbsp;और&amp;nbsp; A ➜ C ➜ D&lt;/div&gt;
+&lt;pre&gt;&lt;code&gt;from graphlib import TopologicalSorter
+
+deps = {&quot;D&quot;: {&quot;B&quot;, &quot;C&quot;}, &quot;C&quot;: {&quot;A&quot;}, &quot;B&quot;: {&quot;A&quot;}}   # node: prerequisites
+print(tuple(TopologicalSorter(deps).static_order()))
+# (&#x27;A&#x27;, &#x27;C&#x27;, &#x27;B&#x27;, &#x27;D&#x27;)&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;cycle होने पर &lt;code&gt;graphlib.CycleError&lt;/code&gt; आता है।&lt;/p&gt;
+
+&lt;h2&gt;10.9 Minimum spanning tree (Kruskal)&lt;/h2&gt;
+&lt;p&gt;सबको सबसे कम कुल लागत से जोड़ना, जैसे गाँवों में बिजली का तार। सस्ती edge पहले लीजिए, cycle बने तो छोड़ दीजिए। cycle की जाँच &lt;strong&gt;Union-Find&lt;/strong&gt; से होती है।&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;def kruskal(n, edges):                 # edges: (w, u, v)
+    parent = list(range(n))
+    def find(x):
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+    total = 0
+    for w, u, v in sorted(edges):
+        a, b = find(u), find(v)
+        if a != b:
+            parent[a] = b
+            total += w
+    return total
+
+print(kruskal(4, [(4,0,1),(1,0,2),(2,2,1),(1,1,3),(5,2,3)]))   # 4&lt;/code&gt;&lt;/pre&gt;
+
+&lt;h2&gt;10.10 Grid भी graph है&lt;/h2&gt;
+&lt;p&gt;भूलभुलैया का हर खाना vertex है, ऊपर-नीचे-बाएँ-दाएँ उसके पड़ोसी।&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;def maze_steps(grid):
+    R, C = len(grid), len(grid[0])
+    q, seen = deque([(0, 0, 0)]), {(0, 0)}
+    while q:
+        r, c, d = q.popleft()
+        if (r, c) == (R-1, C-1):
+            return d
+        for x, y in ((r+1,c), (r-1,c), (r,c+1), (r,c-1)):
+            if 0 &lt;= x &lt; R and 0 &lt;= y &lt; C and grid[x][y] == &quot;.&quot; and (x, y) not in seen:
+                seen.add((x, y))
+                q.append((x, y, d+1))
+    return -1
+
+print(maze_steps([&quot;..#&quot;, &quot;.#.&quot;, &quot;...&quot;]))   # 4&lt;/code&gt;&lt;/pre&gt;
+&lt;div class=&quot;box&quot; style=&quot;font-family:monospace;text-align:center&quot;&gt;🟩 ⬜ ⬛&lt;br&gt;🟩 ⬛ ⬜&lt;br&gt;🟩 🟩 🟩&lt;/div&gt;
+
+&lt;h2&gt;10.11 कौन-सा तरीक़ा कब&lt;/h2&gt;
+&lt;table&gt;
+&lt;tr&gt;&lt;th&gt;सवाल&lt;/th&gt;&lt;th&gt;तरीक़ा&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;कम से कम कदम&lt;/td&gt;&lt;td&gt;BFS&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;सारे रास्ते, components&lt;/td&gt;&lt;td&gt;DFS&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;सबसे सस्ता रास्ता&lt;/td&gt;&lt;td&gt;Dijkstra&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;ऋणात्मक weight&lt;/td&gt;&lt;td&gt;Bellman-Ford&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;शर्तों वाला क्रम&lt;/td&gt;&lt;td&gt;Topological sort&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;सबको सस्ते में जोड़ना&lt;/td&gt;&lt;td&gt;Kruskal / Prim&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;
+
+&lt;h2&gt;10.12 अभ्यास&lt;/h2&gt;
+&lt;details&gt;&lt;summary&gt;1. 5 vertex के undirected graph में अधिकतम कितनी edges?&lt;/summary&gt;उत्तर: 5×4/2 = 10&lt;/details&gt;
+&lt;details&gt;&lt;summary&gt;2. BFS में deque क्यों?&lt;/summary&gt;उत्तर: &lt;code&gt;popleft()&lt;/code&gt; O(1) है, &lt;code&gt;list.pop(0)&lt;/code&gt; O(n)।&lt;/details&gt;
+&lt;details&gt;&lt;summary&gt;3. सारी degrees का जोड़ कितना होता है?&lt;/summary&gt;उत्तर: 2E, क्योंकि हर edge दो बार गिनी जाती है।&lt;/details&gt;
+&lt;details&gt;&lt;summary&gt;4. Dijkstra ऋणात्मक weight पर क्यों चूकता है?&lt;/summary&gt;उत्तर: वह मानता है कि आगे बढ़ने से दूरी घट नहीं सकती।&lt;/details&gt;
+
+&lt;h2&gt;10.13 सारांश&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Graph = vertex + edge; आम तौर पर adjacency list में।&lt;/li&gt;
+&lt;li&gt;BFS में queue, DFS में stack; दोनों O(V + E)।&lt;/li&gt;
+&lt;li&gt;Weighted रास्ते के लिए Dijkstra, क्रम के लिए topological sort, जोड़ने के लिए MST।&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;अगला अध्याय:&lt;/strong&gt; अध्याय 11।&lt;/p&gt;
+
+&lt;footer&gt;
+&lt;h2&gt;स्रोत&lt;/h2&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;a href=&quot;https://docs.python.org/3/library/graphlib.html&quot;&gt;Python Docs: graphlib&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://docs.python.org/3/library/collections.html#collections.deque&quot;&gt;Python Docs: deque&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://docs.python.org/3/library/heapq.html&quot;&gt;Python Docs: heapq&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://www.freecodecamp.org/news/graph-algorithms-in-python-bfs-dfs-and-beyond/&quot;&gt;freeCodeCamp: Graph Algorithms in Python&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Cormen आदि, &lt;em&gt;Introduction to Algorithms&lt;/em&gt;&lt;/li&gt;
+&lt;/ol&gt;
+&lt;/footer&gt;
+&lt;/main&gt;
+&lt;script&gt;
+(function(){
+var P={A:[40,100],B:[140,35],C:[140,165],D:[250,60],E:[280,170],F:[380,110]};
+var E=[&#x27;AB&#x27;,&#x27;AC&#x27;,&#x27;BD&#x27;,&#x27;CD&#x27;,&#x27;CE&#x27;,&#x27;DF&#x27;,&#x27;EF&#x27;];
+function draw(el,seen){
+  var s=&#x27;&#x27;;
+  E.forEach(function(e){var a=P[e[0]],b=P[e[1]];s+=&#x27;&lt;line x1=&quot;&#x27;+a[0]+&#x27;&quot; y1=&quot;&#x27;+a[1]+&#x27;&quot; x2=&quot;&#x27;+b[0]+&#x27;&quot; y2=&quot;&#x27;+b[1]+&#x27;&quot;/&gt;&#x27;;});
+  Object.keys(P).forEach(function(k){var p=P[k];s+=&#x27;&lt;circle class=&quot;&#x27;+(seen.indexOf(k)&gt;=0?&#x27;hl&#x27;:&#x27;&#x27;)+&#x27;&quot; cx=&quot;&#x27;+p[0]+&#x27;&quot; cy=&quot;&#x27;+p[1]+&#x27;&quot; r=&quot;20&quot;/&gt;&lt;text x=&quot;&#x27;+p[0]+&#x27;&quot; y=&quot;&#x27;+(p[1]+5)+&#x27;&quot;&gt;&#x27;+k+&#x27;&lt;/text&gt;&#x27;;});
+  el.innerHTML=&#x27;&lt;svg viewBox=&quot;0 0 420 210&quot;&gt;&#x27;+s+&#x27;&lt;/svg&gt;&#x27;;
+}
+document.querySelectorAll(&#x27;.g&#x27;).forEach(function(g){draw(g,&#x27;&#x27;);});
+document.querySelectorAll(&#x27;[data-walk]&#x27;).forEach(function(box){
+  var o=box.dataset.walk,i=0;
+  box.querySelector(&#x27;button&#x27;).onclick=function(){
+    i=(i+1)%(o.length+1);
+    draw(box.querySelector(&#x27;.g&#x27;),o.slice(0,i));
+    box.querySelector(&#x27;span&#x27;).textContent=o.slice(0,i).split(&#x27;&#x27;).join(&#x27; → &#x27;);
+  };
+});
+var k=Object.keys(P),h=&#x27;&lt;tr&gt;&lt;th&gt;&lt;/th&gt;&#x27;+k.map(function(x){return &#x27;&lt;th&gt;&#x27;+x+&#x27;&lt;/th&gt;&#x27;;}).join(&#x27;&#x27;)+&#x27;&lt;/tr&gt;&#x27;;
+k.forEach(function(r){h+=&#x27;&lt;tr&gt;&lt;th&gt;&#x27;+r+&#x27;&lt;/th&gt;&#x27;+k.map(function(c){return &#x27;&lt;td&gt;&#x27;+(E.indexOf(r+c)&gt;=0||E.indexOf(c+r)&gt;=0?1:0)+&#x27;&lt;/td&gt;&#x27;;}).join(&#x27;&#x27;)+&#x27;&lt;/tr&gt;&#x27;;});
+document.getElementById(&#x27;mx&#x27;).innerHTML=h;
+})();
+&lt;/script&gt;
+&lt;script&gt;(function(){function send(){parent.postMessage({type:&#x27;chapter-height&#x27;,height:document.documentElement.scrollHeight},&#x27;*&#x27;);}window.addEventListener(&#x27;load&#x27;,send);window.addEventListener(&#x27;resize&#x27;,send);if(window.ResizeObserver){new ResizeObserver(send).observe(document.body);}setInterval(send,500);})();&lt;/script&gt;&lt;/body&gt;
+&lt;/html&gt;" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox" style="width:100%;height:600px;border:0"></iframe><section class="mt-8 px-2"><h2 class="mb-3 text-lg font-bold">कमेंट</h2><ul class="mb-6 space-y-3"><li class="text-gray-500">अभी कोई कमेंट नहीं</li></ul><button class="rounded bg-blue-700 px-5 py-2 font-semibold text-white">कमेंट के लिए Google से लॉगिन करें</button></section></main><!--$--><!--/$--><footer class="mt-16 bg-gray-900 text-gray-300"><div class="mx-auto grid max-w-6xl gap-8 px-6 py-10 md:grid-cols-3"><div><h3 class="mb-3 text-lg font-bold text-white">निशांत सॉफ्टवेयर्स</h3><p class="text-sm leading-7">हिंदी में गणित, कंप्यूटर और एक्सेल सीखें।</p></div><div><h3 class="mb-3 text-lg font-bold text-white">संपर्क</h3><ul class="space-y-2 text-sm"><li><a href="tel:+919996865069" class="hover:text-white">9996865069</a></li><li><a href="https://wa.me/919996865069" target="_blank" rel="noopener noreferrer" class="hover:text-white">WhatsApp</a></li><li><a href="mailto:prasad.kamta@gmail.com" class="hover:text-white">prasad.kamta@gmail.com</a></li></ul></div><div><h3 class="mb-3 text-lg font-bold text-white">पता</h3><address class="text-sm not-italic leading-7">तिवारी भवन, ग्रामः गहरपुर,<br/>पोस्टः पुआरीकलां-221202,<br/>वाराणसी, उत्तर प्रदेश, भारत</address></div></div><div class="border-t border-gray-700 px-6 py-6 text-center text-sm"><p>© 2026 निशांत सॉफ्टवेयर्स। सर्वाधिकार सुरक्षित।</p></div></footer><script id="_R_">(globalThis["TURBOPACK"] || (globalThis["TURBOPACK"] = [])).push({"otherChunks":["static/chunks/0uk63h0tuavo5.js","static/chunks/3udjzrxbvyztg.js","static/chunks/3lbm-r_1xmrrq.js","static/chunks/2qqsz3buwhjsm.js"],"runtimeModuleIds":[94553]});</script><script src="/_next/static/chunks/0uk63h0tuavo5.js" async=""></script><script>(self.__next_f=self.__next_f||[]).push([0])</script><script>self.__next_f.push([1,"1:\"$Sreact.fragment\"\n2:\"/_next/static/chunks/2vv8g_cw36x22.js\"\n3:I[9489,[\"$2\"],\"default\"]\n4:I[39756,[\"$2\"],\"default\"]\n5:I[37457,[\"$2\"],\"default\"]\n6:I[21069,[\"$2\"],\"default\"]\n7:I[54576,[\"$2\"],\"GoogleAnalytics\"]\nd:I[97367,[\"$2\"],\"OutletBoundary\"]\ne:\"$Sreact.suspense\"\n10:\"ViewportBoundary\"\n11:I[97367,[\"$2\"],\"$10\"]\n13:\"MetadataBoundary\"\n14:I[97367,[\"$2\"],\"$13\"]\n16:I[68027,[\"$2\"],\"default\",1]\n:HL[\"/_next/static/chunks/18ol4zjto7ugx.css\",\"style\"]\n:HL[\"/_next/static/media/896f877212e69066-s.p.1rzgyqoc5r_1p.woff2\",\"font\",{\"crossOrigin\":\"\",\"type\":\"font/woff2\"}]\n:HL[\"/_next/static/media/a582cd8757547b1f-s.p.2oqonvbxcl6a7.woff2\",\"font\",{\"crossOrigin\":\"\",\"type\":\"font/woff2\"}]\n9:X\nb:[[\"children\",{\"s\":\"__PAGE__\",\"h\":512,\"d\":{\"r\":[\"$\",\"$1\",\"c\",{\"children\":[\"$Lc\",[[\"$\",\"script\",\"script-0\",{\"src\":\"/_next/static/chunks/2rj8j0b4m1rtv.js\",\"async\":true,\"nonce\":\"$undefined\"}],[\"$\",\"script\",\"script-1\",{\"src\":\"/_next/static/chunks/3-65535pun1c4.js\",\"async\":true,\"nonce\":\"$undefined\"}]],[\"$\",\"$Ld\",null,{\"children\":[\"$\",\"$e\",null,{\"name\":\"Next.MetadataOutlet\",\"children\":\"$@f\"}]}]]}],\"p\":false,\"v\":null}}]]\na:[[\"children\",{\"s\":{\"n\":\"slug\",\"t\":\"d\",\"k\":\"paayathana-mem-dsaa-12-mem-se-adhyaaya-10-adhyaaya-9-graph-netavarka-kii-duniyaa-20261217103846\",\"s\":[]},\"h\":66048,\"d\":{\"r\":[\"$\",\"$1\",\"c\",{\"children\":[null,[\"$\",\"$L4\",null,{\"parallelRouterKey\":\"children\",\"error\":\"$undefined\",\"errorStyles\":\"$undefined\",\"errorScripts\":\"$undefined\",\"template\":[\"$\",\"$L5\",null,{}],\"templateStyles\":\"$undefined\",\"templateScripts\":\"$undefined\",\"notFound\":\"$undefined\",\"forbidden\":\"$undefined\",\"unauthorized\":\"$undefined\"}]]}],\"p\":false,\"v\":\"$9\"},\"c\":\"$Qb\"}]]\n8:[[\"children\",{\"s\":\"chapter\",\"h\":131584,\"d\":{\"r\":[\"$\",\"$1\",\"c\",{\"children\":[null,[\"$\",\"$L4\",null,{\"parallelRouterKey\":\"children\",\"error\":\"$undefined\",\"errorStyles\":\"$undefined\",\"errorScripts\":\"$undefined\",\"template\":[\"$\",\"$L5\",null,{}],\"templateStyles\":\"$undefined\",\"templateScripts\":\"$undefined\",\"notFound\":\"$undefined\",\"forbidden\":\"$undefined\",\"unauthorized\":\"$undefined\"}]]}],\"p\":false,\"v\":\"$9\"},\"c\":\"$Qa\"}]]\n0:{\"P\":null,\"c\":[\"\",\"chapter\",\"paayathana-mem-dsaa-12-mem-se-adhyaaya-10-adhyaaya-9-graph-netavarka-kii-duniyaa-20261217103846\"],\"q\":\"\",\"i\":false,\"t\":{\"t\":{\"s\":\"\",\"h\":131600,\"d\":{\"r\":[\"$\",\"$1\",\"c\",{\"children\":[[[\"$\",\"link\",\"0\",{\"rel\":\"stylesheet\",\"href\":\"/_next/static/chunks/18ol4zjto7ugx.css\",\"precedence\":\"next\",\"crossOrigin\":\"$undefined\",\"nonce\":\"$undefined\"}],[\"$\",\"script\",\"script-0\",{\"src\":\"/_next/static/chunks/2vv8g_cw36x22.js\",\"async\":true,\"nonce\":\"$undefined\"}]],[\"$\",\"html\",null,{\"lang\":\"hi\",\"className\":\"x2d0LG_className\",\"children\":[[\"$\",\"body\",null,{\"className\":\"bg-white text-gray-900 min-h-screen\",\"children\":[[\"$\",\"$L3\",null,{}],[\"$\",\"$L4\",null,{\"parallelRouterKey\":\"children\",\"error\":\"$undefined\",\"errorStyles\":\"$undefined\",\"errorScripts\":\"$undefined\",\"template\":[\"$\",\"$L5\",null,{}],\"templateStyles\":\"$undefined\",\"templateScripts\":\"$undefined\",\"notFound\":[[[\"$\",\"title\",null,{\"children\":\"404: This page could not be found.\"}],[\"$\",\"div\",null,{\"style\":{\"fontFamily\":\"system-ui,\\\"Segoe UI\\\",Roboto,Helvetica,Arial,sans-serif,\\\"Apple Color Emoji\\\",\\\"Segoe UI Emoji\\\"\",\"height\":\"100vh\",\"textAlign\":\"center\",\"display\":\"flex\",\"flexDirection\":\"column\",\"alignItems\":\"center\",\"justifyContent\":\"center\"},\"children\":[\"$\",\"div\",null,{\"children\":[[\"$\",\"style\",null,{\"dangerouslySetInnerHTML\":{\"__html\":\"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}\"}}],[\"$\",\"h1\",null,{\"className\":\"next-error-h1\",\"style\":{\"display\":\"inline-block\",\"margin\":\"0 20px 0 0\",\"padding\":\"0 23px 0 0\",\"fontSize\":24,\"fontWeight\":500,\"verticalAlign\":\"top\",\"lineHeight\":\"49px\"},\"children\":404}],[\"$\",\"div\",null,{\"style\":{\"display\":\"inline-block\"},\"children\":[\"$\",\"h2\",null,{\"style\":{\"fontSize\":14,\"fontWeight\":400,\"lineHeight\":\"49px\",\"margin\":0},\"children\":\"This page could not be found.\"}]}]]}]}]],[]],\"forbidden\":\"$undefined\",\"unauthorized\":\"$undefined\"}],[\"$\",\"footer\",null,{\"className\":\"mt-16 bg-gray-900 text-gray-300\",\"children\":[[\"$\",\"div\",null,{\"className\":\"mx-auto grid max-w-6xl gap-8 px-6 py-10 md:grid-cols-3\",\"children\":[[\"$\",\"div\",null,{\"children\":[[\"$\",\"h3\",null,{\"className\":\"mb-3 text-lg font-bold text-white\",\"children\":\"निशांत सॉफ्टवेयर्स\"}],[\"$\",\"p\",null,{\"className\":\"text-sm leading-7\",\"children\":\"हिंदी में गणित, कंप्यूटर और एक्सेल सीखें।\"}]]}],[\"$\",\"div\",null,{\"children\":[[\"$\",\"h3\",null,{\"className\":\"mb-3 text-lg font-bold text-white\",\"children\":\"संपर्क\"}],[\"$\",\"ul\",null,{\"className\":\"space-y-2 text-sm\",\"children\":[[\"$\",\"li\",null,{\"children\":[\"$\",\"a\",null,{\"href\":\"tel:+919996865069\",\"className\":\"hover:text-white\",\"children\":\"9996865069\"}]}],[\"$\",\"li\",null,{\"children\":[\"$\",\"a\",null,{\"href\":\"https://wa.me/919996865069\",\"target\":\"_blank\",\"rel\":\"noopener noreferrer\",\"className\":\"hover:text-white\",\"children\":\"WhatsApp\"}]}],[\"$\",\"li\",null,{\"children\":[\"$\",\"a\",null,{\"href\":\"mailto:prasad.kamta@gmail.com\",\"className\":\"hover:text-white\",\"children\":\"prasad.kamta@gmail.com\"}]}]]}]]}],[\"$\",\"div\",null,{\"children\":[[\"$\",\"h3\",null,{\"className\":\"mb-3 text-lg font-bold text-white\",\"children\":\"पता\"}],[\"$\",\"address\",null,{\"className\":\"text-sm not-italic leading-7\",\"children\":[\"तिवारी भवन, ग्रामः गहरपुर,\",[\"$\",\"br\",null,{}],\"पोस्टः पुआरीकलां-221202,\",[\"$\",\"br\",null,{}],\"वाराणसी, उत्तर प्रदेश, भारत\"]}]]}]]}],[\"$\",\"div\",null,{\"className\":\"border-t border-gray-700 px-6 py-6 text-center text-sm\",\"children\":[[\"$\",\"$L6\",null,{}],[\"$\",\"p\",null,{\"children\":\"© 2026 निशांत सॉफ्टवेयर्स। सर्वाधिकार सुरक्षित।\"}]]}]]}]]}],[\"$\",\"$L7\",null,{\"gaId\":\"G-FKX0BH3EQ5\"}]]}]]}],\"p\":false,\"v\":null},\"c\":\"$Q8\"},\"h\":{\"r\":[\"$\",\"$1\",\"h\",{\"children\":[null,[\"$\",\"$L11\",null,{\"children\":\"$L12\"}],[\"$\",\"$L14\",null,{\"children\":[[\"$\",\"div\",null,{\"hidden\":true,\"children\":[\"$\",\"$e\",null,{\"name\":\"Next.Metadata\",\"children\":\"$L15\"}]}],null]}],[\"$\",\"meta\",null,{\"name\":\"next-size-adjust\",\"content\":\"\"}]]}],\"p\":false,\"v\":null}},\"m\":\"$undefined\",\"G\":[\"$16\",[[\"$\",\"link\",\"0\",{\"rel\":\"stylesheet\",\"href\":\"/_next/static/chunks/18ol4zjto7ugx.css\",\"precedence\":\"next\",\"crossOrigin\":\"$undefined\",\"nonce\":\"$undefined\"}]]],\"S\":true,\"r\":\"$undefined\",\"s\":\"$undefined\",\"a\":\"$undefined\",\"l\":\"$undefined\",\"p\":\"$undefined\",\"d\":\"$undefined\",\"b\":\"Flmbmg3OXvG_pCIpDefyA\"}\n17:\"/_next/static/chunks/2rj8j0b4m1rtv.js\"\n18:\"/_next/static/chunks/3-65535pun1c4.js\"\n19:I[23004,[\"$2\",\"$17\",\"$18\"],\"default\"]\n9:C\n1a:T42bf,\u003c!DOCTYPE html\u003e\n\u003c!-- python-dsa-chapter-10.html --\u003e\n\u003chtml lang=\"hi\"\u003e\n\u003chead\u003e\n\u003cmeta charset=\"utf-8\"\u003e\n\u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1\"\u003e\n\u003ctitle\u003eपायथन में DSA — अध्याय 10: Graph\u003c/title\u003e\n\u003clink href=\"https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;800\u0026display=swap\" rel=\"stylesheet\"\u003e\n\u003cstyle\u003e\n:root{--bg:#f5f7fa;--card:#fff;--ink:#14213d;--mute:#51607a;--line:#d5dce8;--a:#0f766e;--b:#4338ca;--c:#b45309;--code:#eef2f7;--hl:#fde68a}\n@media (prefers-color-scheme:dark){:root{--bg:#0e1522;--card:#16213a;--ink:#e6ecf7;--mute:#9db0cf;--line:#2b3b5e;--a:#2dd4bf;--b:#a5b4fc;--c:#fbbf24;--code:#0b1220;--hl:#78350f}}\n*{box-sizing:border-box}\nbody{margin:0;background:var(--bg);color:var(--ink);font:18px/1.8 \"Noto Sans Devanagari\",system-ui,sans-serif}\nmain{max-width:860px;margin:0 auto;padding:24px 16px 64px}\nh1{font-size:2rem;margin:.2em 0}\nh2{font-size:1.4rem;margin:2.2em 0 .4em;padding-top:.6em;border-top:2px solid var(--line)}\nh3{font-size:1.15rem;color:var(--a)}\na{color:var(--b)}\ncode,pre{font-family:ui-monospace,Consolas,monospace;font-size:.92rem}\npre{background:var(--code);border-left:4px solid var(--a);padding:12px;overflow-x:auto;line-height:1.55;border-radius:6px}\n.box{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin:14px 0;overflow-x:auto}\n.note{border-left:4px solid var(--c)}\ntable{border-collapse:collapse;width:100%;background:var(--card);font-size:.95rem}\nth,td{border:1px solid var(--line);padding:5px 9px;text-align:left}\nsvg{width:100%;max-width:420px;height:auto;display:block;margin:auto}\nsvg text{fill:var(--ink);font-size:14px;text-anchor:middle}\nsvg line{stroke:var(--mute);stroke-width:2}\nsvg circle{fill:var(--card);stroke:var(--b);stroke-width:2}\nsvg circle.hl{fill:var(--hl);stroke:var(--c);stroke-width:4}\nbutton{font:inherit;padding:4px 12px;margin:2px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}\ndetails{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 14px;margin:8px 0}\n\u003c/style\u003e\n\u003c/head\u003e\n\u003cbody\u003e\n\u003cmain\u003e\n\u003cp style=\"color:var(--mute)\"\u003eपायथन में DSA · 12 में से अध्याय 10 · \u003ca href=\"python-dsa-chapter-9.html\"\u003e← अध्याय 9\u003c/a\u003e\u003c/p\u003e\n\u003ch1\u003eGraph: नेटवर्क की दुनिया\u003c/h1\u003e\n\u003cp\u003eइस अध्याय में आप सीखेंगे कि graph क्या है, उसे पायथन में कैसे रखते हैं, BFS और DFS से कैसे घूमते हैं, सबसे छोटा रास्ता कैसे निकालते हैं और कामों का सही क्रम कैसे तय करते हैं।\u003c/p\u003e\n\n\u003ch2\u003e10.1 Graph क्या है\u003c/h2\u003e\n\u003cp\u003eGraph में \u003cstrong\u003evertex\u003c/strong\u003e (या node) होते हैं और उन्हें जोड़ने वाली \u003cstrong\u003eedge\u003c/strong\u003e। शहर और सड़कें, लोग और दोस्ती, web page और link, ये सब graph हैं।\u003c/p\u003e\n\u003cdiv class=\"box\"\u003e\u003cdiv class=\"g\" data-hl=\"\"\u003e\u003c/div\u003e\u003c/div\u003e\n\u003ctable\u003e\n\u003ctr\u003e\u003cth\u003eशब्द\u003c/th\u003e\u003cth\u003eमतलब\u003c/th\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003eUndirected\u003c/td\u003e\u003ctd\u003eedge दोनों तरफ़ चलती है (दोस्ती)\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003eDirected\u003c/td\u003e\u003ctd\u003eedge एक तरफ़ चलती है (follow करना)\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003eWeighted\u003c/td\u003e\u003ctd\u003eहर edge की लागत होती है (दूरी, किराया)\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003eDegree\u003c/td\u003e\u003ctd\u003eकिसी vertex से जुड़ी edges की गिनती\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003ePath\u003c/td\u003e\u003ctd\u003eedges पर चलकर बना रास्ता\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003eCycle\u003c/td\u003e\u003ctd\u003eरास्ता जो वहीं लौट आए\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003eConnected\u003c/td\u003e\u003ctd\u003eहर vertex से हर vertex तक रास्ता हो\u003c/td\u003e\u003c/tr\u003e\n\u003c/table\u003e\n\u003cdiv class=\"box note\"\u003eTree भी एक graph है: connected और बिना cycle वाला।\u003c/div\u003e\n\n\u003ch2\u003e10.2 Graph को रखना\u003c/h2\u003e\n\u003ch3\u003e(क) Adjacency list\u003c/h3\u003e\n\u003cp\u003eहर vertex के साथ उसके पड़ोसियों की list:\u003c/p\u003e\n\u003cpre\u003e\u003ccode\u003eedges = [(\"A\",\"B\"), (\"A\",\"C\"), (\"B\",\"D\"), (\"C\",\"D\"), (\"C\",\"E\"), (\"D\",\"F\"), (\"E\",\"F\")]\n\ngraph = {}\nfor u, v in edges:\n    graph.setdefault(u, []).append(v)\n    graph.setdefault(v, []).append(u)    # undirected\n\nprint(graph[\"C\"])    # ['A', 'D', 'E']\u003c/code\u003e\u003c/pre\u003e\n\u003ch3\u003e(ख) Adjacency matrix\u003c/h3\u003e\n\u003cp\u003eV × V की तालिका: 1 मतलब edge है, 0 मतलब नहीं।\u003c/p\u003e\n\u003cdiv class=\"box\"\u003e\u003ctable id=\"mx\"\u003e\u003c/table\u003e\u003c/div\u003e\n\u003ctable\u003e\n\u003ctr\u003e\u003cth\u003e\u003c/th\u003e\u003cth\u003eList\u003c/th\u003e\u003cth\u003eMatrix\u003c/th\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003eजगह\u003c/td\u003e\u003ctd\u003eO(V + E)\u003c/td\u003e\u003ctd\u003eO(V²)\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003eu-v edge जाँचना\u003c/td\u003e\u003ctd\u003eO(degree)\u003c/td\u003e\u003ctd\u003eO(1)\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003eसारे पड़ोसी\u003c/td\u003e\u003ctd\u003eO(degree)\u003c/td\u003e\u003ctd\u003eO(V)\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003eकब चुनें\u003c/td\u003e\u003ctd\u003eकम edges (आम तौर पर)\u003c/td\u003e\u003ctd\u003eबहुत घना graph\u003c/td\u003e\u003c/tr\u003e\n\u003c/table\u003e\n\n\u003ch2\u003e10.3 BFS: परत दर परत\u003c/h2\u003e\n\u003cp\u003e\u003cstrong\u003eBreadth-First Search\u003c/strong\u003e पहले पास के पड़ोसी देखता है, फिर उनके पड़ोसी। इसमें \u003cstrong\u003equeue\u003c/strong\u003e लगती है। list के आगे से निकालना धीमा है, इसलिए \u003ccode\u003ecollections.deque\u003c/code\u003e लीजिए।\u003c/p\u003e\n\u003cpre\u003e\u003ccode\u003efrom collections import deque\n\ndef bfs(graph, start):\n    seen = {start}\n    q = deque([start])\n    order = []\n    while q:\n        u = q.popleft()\n        order.append(u)\n        for v in graph[u]:\n            if v not in seen:\n                seen.add(v)          # mark when queued\n                q.append(v)\n    return order\n\nprint(bfs(graph, \"A\"))   # ['A', 'B', 'C', 'D', 'E', 'F']\u003c/code\u003e\u003c/pre\u003e\n\u003ch3\u003eBFS को चलते देखिए\u003c/h3\u003e\n\u003cdiv class=\"box\" data-walk=\"ABCDEF\"\u003e\u003cdiv class=\"g\"\u003e\u003c/div\u003e\u003cbutton\u003eअगला कदम\u003c/button\u003e \u003cspan\u003e\u003c/span\u003e\u003c/div\u003e\n\u003ch3\u003eसबसे कम edges वाला रास्ता\u003c/h3\u003e\n\u003cpre\u003e\u003ccode\u003edef shortest_path(graph, s, t):\n    parent = {s: None}\n    q = deque([s])\n    while q:\n        u = q.popleft()\n        if u == t:\n            path = []\n            while u is not None:\n                path.append(u)\n                u = parent[u]\n            return path[::-1]\n        for v in graph[u]:\n            if v not in parent:\n                parent[v] = u\n                q.append(v)\n    return None\n\nprint(shortest_path(graph, \"A\", \"F\"))   # ['A', 'B', 'D', 'F']\u003c/code\u003e\u003c/pre\u003e\n\n\u003ch2\u003e10.4 DFS: गहराई में पहले\u003c/h2\u003e\n\u003cp\u003e\u003cstrong\u003eDepth-First Search\u003c/strong\u003e एक रास्ते पर आख़िर तक जाता है, फिर लौटता है। इसमें recursion या \u003cstrong\u003estack\u003c/strong\u003e लगता है।\u003c/p\u003e\n\u003cpre\u003e\u003ccode\u003edef dfs(graph, u, seen=None):\n    if seen is None:\n        seen = []\n    seen.append(u)\n    for v in graph[u]:\n        if v not in seen:       # use a set for big graphs\n            dfs(graph, v, seen)\n    return seen\n\nprint(dfs(graph, \"A\"))   # ['A', 'B', 'D', 'C', 'E', 'F']\u003c/code\u003e\u003c/pre\u003e\n\u003cdiv class=\"box\" data-walk=\"ABDCEF\"\u003e\u003cdiv class=\"g\"\u003e\u003c/div\u003e\u003cbutton\u003eअगला कदम\u003c/button\u003e \u003cspan\u003e\u003c/span\u003e\u003c/div\u003e\n\u003cdiv class=\"box note\"\u003eपायथन में recursion की सीमा होती है (आम तौर पर 1000)। बहुत गहरे graph में अपना stack बनाइए।\u003c/div\u003e\n\u003cpre\u003e\u003ccode\u003edef dfs_stack(graph, s):\n    seen, stack, order = set(), [s], []\n    while stack:\n        u = stack.pop()\n        if u in seen:\n            continue\n        seen.add(u)\n        order.append(u)\n        stack.extend(reversed(graph[u]))\n    return order\u003c/code\u003e\u003c/pre\u003e\n\u003cp\u003eBFS और DFS दोनों की लागत \u003ccode\u003eO(V + E)\u003c/code\u003e है।\u003c/p\u003e\n\n\u003ch2\u003e10.5 Connected components\u003c/h2\u003e\n\u003cp\u003eअलग-अलग टापू गिनना: हर अनदेखे vertex से एक नया DFS।\u003c/p\u003e\n\u003cdiv class=\"box\"\u003e{1 — 2 — 3} \u0026nbsp;\u0026nbsp; {4 — 5} \u0026nbsp;\u0026nbsp; {6} \u0026nbsp;➜\u0026nbsp; 3 components\u003c/div\u003e\n\u003cpre\u003e\u003ccode\u003edef count_components(g):\n    seen, count = set(), 0\n    for u in g:\n        if u not in seen:\n            count += 1\n            seen.update(dfs(g, u))\n    return count\n\nprint(count_components({1:[2], 2:[1,3], 3:[2], 4:[5], 5:[4], 6:[]}))   # 3\u003c/code\u003e\u003c/pre\u003e\n\n\u003ch2\u003e10.6 Cycle पकड़ना (directed graph)\u003c/h2\u003e\n\u003cp\u003eतीन रंग: \u003cb\u003eसफ़ेद\u003c/b\u003e (अनदेखा), \u003cb\u003eस्लेटी\u003c/b\u003e (अभी रास्ते में), \u003cb\u003eकाला\u003c/b\u003e (पूरा)। स्लेटी vertex पर दोबारा पहुँचे तो cycle है।\u003c/p\u003e\n\u003cdiv class=\"box\"\u003eA(स्लेटी) ➜ B(स्लेटी) ➜ C(स्लेटी) ➜ \u003cb\u003eA\u003c/b\u003e ⟲ cycle!\u003c/div\u003e\n\u003cpre\u003e\u003ccode\u003edef has_cycle(g):\n    color = {}                       # 1 grey, 2 black\n    def visit(u):\n        color[u] = 1\n        for v in g.get(u, []):\n            if color.get(v) == 1:\n                return True\n            if v not in color and visit(v):\n                return True\n        color[u] = 2\n        return False\n    return any(u not in color and visit(u) for u in g)\n\nprint(has_cycle({\"A\":[\"B\"], \"B\":[\"C\"], \"C\":[\"A\"]}))   # True\u003c/code\u003e\u003c/pre\u003e\n\n\u003ch2\u003e10.7 Dijkstra: weighted सबसे छोटा रास्ता\u003c/h2\u003e\n\u003cp\u003eअध्याय 9 का heap यहाँ काम आता है: हर बार सबसे कम दूरी वाला vertex निकालिए और पड़ोसियों की दूरी घटाने की कोशिश कीजिए। \u003cstrong\u003eWeight ऋणात्मक नहीं होने चाहिए।\u003c/strong\u003e\u003c/p\u003e\n\u003cpre\u003e\u003ccode\u003eimport heapq\n\nroads = {\"A\":[(\"B\",4),(\"C\",1)], \"B\":[(\"D\",1)],\n         \"C\":[(\"B\",2),(\"D\",5)], \"D\":[]}\n\ndef dijkstra(g, s):\n    dist = {s: 0}\n    h = [(0, s)]\n    while h:\n        d, u = heapq.heappop(h)\n        if d \u003e dist[u]:\n            continue                    # stale entry\n        for v, w in g[u]:\n            nd = d + w\n            if nd \u003c dist.get(v, float(\"inf\")):\n                dist[v] = nd\n                heapq.heappush(h, (nd, v))\n    return dist\n\nprint(dijkstra(roads, \"A\"))   # {'A': 0, 'B': 3, 'C': 1, 'D': 4}\u003c/code\u003e\u003c/pre\u003e\n\u003cdiv class=\"box\"\u003e\u003ctable\u003e\n\u003ctr\u003e\u003cth\u003eनिकला\u003c/th\u003e\u003cth\u003eA\u003c/th\u003e\u003cth\u003eB\u003c/th\u003e\u003cth\u003eC\u003c/th\u003e\u003cth\u003eD\u003c/th\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003eशुरू\u003c/td\u003e\u003ctd\u003e0\u003c/td\u003e\u003ctd\u003e∞\u003c/td\u003e\u003ctd\u003e∞\u003c/td\u003e\u003ctd\u003e∞\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003eA (0)\u003c/td\u003e\u003ctd\u003e0\u003c/td\u003e\u003ctd\u003e4\u003c/td\u003e\u003ctd\u003e1\u003c/td\u003e\u003ctd\u003e∞\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003eC (1)\u003c/td\u003e\u003ctd\u003e0\u003c/td\u003e\u003ctd\u003e\u003cb\u003e3\u003c/b\u003e\u003c/td\u003e\u003ctd\u003e1\u003c/td\u003e\u003ctd\u003e6\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003eB (3)\u003c/td\u003e\u003ctd\u003e0\u003c/td\u003e\u003ctd\u003e3\u003c/td\u003e\u003ctd\u003e1\u003c/td\u003e\u003ctd\u003e\u003cb\u003e4\u003c/b\u003e\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003eD (4)\u003c/td\u003e\u003ctd\u003e0\u003c/td\u003e\u003ctd\u003e3\u003c/td\u003e\u003ctd\u003e1\u003c/td\u003e\u003ctd\u003e4\u003c/td\u003e\u003c/tr\u003e\n\u003c/table\u003e\u003c/div\u003e\n\u003cp\u003eलागत \u003ccode\u003eO((V + E) log V)\u003c/code\u003e।\u003c/p\u003e\n\n\u003ch2\u003e10.8 Topological sort: कामों का क्रम\u003c/h2\u003e\n\u003cp\u003eDirected और बिना cycle वाले graph (\u003cstrong\u003eDAG\u003c/strong\u003e) में ऐसा क्रम, जिसमें हर काम अपनी शर्तों के बाद आए। पायथन 3.9 से \u003ccode\u003egraphlib\u003c/code\u003e मौजूद है।\u003c/p\u003e\n\u003cdiv class=\"box\"\u003eA ➜ B ➜ D \u0026nbsp;और\u0026nbsp; A ➜ C ➜ D\u003c/div\u003e\n\u003cpre\u003e\u003ccode\u003efrom graphlib import TopologicalSorter\n\ndeps = {\"D\": {\"B\", \"C\"}, \"C\": {\"A\"}, \"B\": {\"A\"}}   # node: prerequisites\nprint(tuple(TopologicalSorter(deps).static_order()))\n# ('A', 'C', 'B', 'D')\u003c/code\u003e\u003c/pre\u003e\n\u003cp\u003ecycle होने पर \u003ccode\u003egraphlib.CycleError\u003c/code\u003e आता है।\u003c/p\u003e\n\n\u003ch2\u003e10.9 Minimum spanning tree (Kruskal)\u003c/h2\u003e\n\u003cp\u003eसबको सबसे कम कुल लागत से जोड़ना, जैसे गाँवों में बिजली का तार। सस्ती edge पहले लीजिए, cycle बने तो छोड़ दीजिए। cycle की जाँच \u003cstrong\u003eUnion-Find\u003c/strong\u003e से होती है।\u003c/p\u003e\n\u003cpre\u003e\u003ccode\u003edef kruskal(n, edges):                 # edges: (w, u, v)\n    parent = list(range(n))\n    def find(x):\n        while parent[x] != x:\n            parent[x] = parent[parent[x]]\n            x = parent[x]\n        return x\n    total = 0\n    for w, u, v in sorted(edges):\n        a, b = find(u), find(v)\n        if a != b:\n            parent[a] = b\n            total += w\n    return total\n\nprint(kruskal(4, [(4,0,1),(1,0,2),(2,2,1),(1,1,3),(5,2,3)]))   # 4\u003c/code\u003e\u003c/pre\u003e\n\n\u003ch2\u003e10.10 Grid भी graph है\u003c/h2\u003e\n\u003cp\u003eभूलभुलैया का हर खाना vertex है, ऊपर-नीचे-बाएँ-दाएँ उसके पड़ोसी।\u003c/p\u003e\n\u003cpre\u003e\u003ccode\u003edef maze_steps(grid):\n    R, C = len(grid), len(grid[0])\n    q, seen = deque([(0, 0, 0)]), {(0, 0)}\n    while q:\n        r, c, d = q.popleft()\n        if (r, c) == (R-1, C-1):\n            return d\n        for x, y in ((r+1,c), (r-1,c), (r,c+1), (r,c-1)):\n            if 0 \u003c= x \u003c R and 0 \u003c= y \u003c C and grid[x][y] == \".\" and (x, y) not in seen:\n                seen.add((x, y))\n                q.append((x, y, d+1))\n    return -1\n\nprint(maze_steps([\"..#\", \".#.\", \"...\"]))   # 4\u003c/code\u003e\u003c/pre\u003e\n\u003cdiv class=\"box\" style=\"font-family:monospace;text-align:center\"\u003e🟩 ⬜ ⬛\u003cbr\u003e🟩 ⬛ ⬜\u003cbr\u003e🟩 🟩 🟩\u003c/div\u003e\n\n\u003ch2\u003e10.11 कौन-सा तरीक़ा कब\u003c/h2\u003e\n\u003ctable\u003e\n\u003ctr\u003e\u003cth\u003eसवाल\u003c/th\u003e\u003cth\u003eतरीक़ा\u003c/th\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003eकम से कम कदम\u003c/td\u003e\u003ctd\u003eBFS\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003eसारे रास्ते, components\u003c/td\u003e\u003ctd\u003eDFS\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003eसबसे सस्ता रास्ता\u003c/td\u003e\u003ctd\u003eDijkstra\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003eऋणात्मक weight\u003c/td\u003e\u003ctd\u003eBellman-Ford\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003eशर्तों वाला क्रम\u003c/td\u003e\u003ctd\u003eTopological sort\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003eसबको सस्ते में जोड़ना\u003c/td\u003e\u003ctd\u003eKruskal / Prim\u003c/td\u003e\u003c/tr\u003e\n\u003c/table\u003e\n\n\u003ch2\u003e10.12 अभ्यास\u003c/h2\u003e\n\u003cdetails\u003e\u003csummary\u003e1. 5 vertex के undirected graph में अधिकतम कितनी edges?\u003c/summary\u003eउत्तर: 5×4/2 = 10\u003c/details\u003e\n\u003cdetails\u003e\u003csummary\u003e2. BFS में deque क्यों?\u003c/summary\u003eउत्तर: \u003ccode\u003epopleft()\u003c/code\u003e O(1) है, \u003ccode\u003elist.pop(0)\u003c/code\u003e O(n)।\u003c/details\u003e\n\u003cdetails\u003e\u003csummary\u003e3. सारी degrees का जोड़ कितना होता है?\u003c/summary\u003eउत्तर: 2E, क्योंकि हर edge दो बार गिनी जाती है।\u003c/details\u003e\n\u003cdetails\u003e\u003csummary\u003e4. Dijkstra ऋणात्मक weight पर क्यों चूकता है?\u003c/summary\u003eउत्तर: वह मानता है कि आगे बढ़ने से दूरी घट नहीं सकती।\u003c/details\u003e\n\n\u003ch2\u003e10.13 सारांश\u003c/h2\u003e\n\u003cul\u003e\n\u003cli\u003eGraph = vertex + edge; आम तौर पर adjacency list में।\u003c/li\u003e\n\u003cli\u003eBFS में queue, DFS में stack; दोनों O(V + E)।\u003c/li\u003e\n\u003cli\u003eWeighted रास्ते के लिए Dijkstra, क्रम के लिए topological sort, जोड़ने के लिए MST।\u003c/li\u003e\n\u003c/ul\u003e\n\u003cp\u003e\u003cstrong\u003eअगला अध्याय:\u003c/strong\u003e अध्याय 11।\u003c/p\u003e\n\n\u003cfooter\u003e\n\u003ch2\u003eस्रोत\u003c/h2\u003e\n\u003col\u003e\n\u003cli\u003e\u003ca href=\"https://docs.python.org/3/library/graphlib.html\"\u003ePython Docs: graphlib\u003c/a\u003e\u003c/li\u003e\n\u003cli\u003e\u003ca href=\"https://docs.python.org/3/library/collections.html#collections.deque\"\u003ePython Docs: deque\u003c/a\u003e\u003c/li\u003e\n\u003cli\u003e\u003ca href=\"https://docs.python.org/3/library/heapq.html\"\u003ePython Docs: heapq\u003c/a\u003e\u003c/li\u003e\n\u003cli\u003e\u003ca href=\"https://www.freecodecamp.org/news/graph-algorithms-in-python-bfs-dfs-and-beyond/\"\u003efreeCodeCamp: Graph Algorithms in Python\u003c/a\u003e\u003c/li\u003e\n\u003cli\u003eCormen आदि, \u003cem\u003eIntroduction to Algorithms\u003c/em\u003e\u003c/li\u003e\n\u003c/ol\u003e\n\u003c/footer\u003e\n\u003c/main\u003e\n\u003cscript\u003e\n(function(){\nvar P={A:[40,100],B:[140,35],C:[140,165],D:[250,60],E:[280,170],F:[380,110]};\nvar E=['AB','AC','BD','CD','CE','DF','EF'];\nfunction draw(el,seen){\n  var s='';\n  E.forEach(function(e){var a=P[e[0]],b=P[e[1]];s+='\u003cline x1=\"'+a[0]+'\" y1=\"'+a[1]+'\" x2=\"'+b[0]+'\" y2=\"'+b[1]+'\"/\u003e';});\n  Object.keys(P).forEach(function(k){var p=P[k];s+='\u003ccircle class=\"'+(seen.indexOf(k)\u003e=0?'hl':'')+'\" cx=\"'+p[0]+'\" cy=\"'+p[1]+'\" r=\"20\"/\u003e\u003ctext x=\"'+p[0]+'\" y=\"'+(p[1]+5)+'\"\u003e'+k+'\u003c/text\u003e';});\n  el.innerHTML='\u003csvg viewBox=\"0 0 420 210\"\u003e'+s+'\u003c/svg\u003e';\n}\ndocument.querySelectorAll('.g').forEach(function(g){draw(g,'');});\ndocument.querySelectorAll('[data-walk]').forEach(function(box){\n  var o=box.dataset.walk,i=0;\n  box.querySelector('button').onclick=function(){\n    i=(i+1)%(o.length+1);\n    draw(box.querySelector('.g'),o.slice(0,i));\n    box.querySelector('span').textContent=o.slice(0,i).split('').join(' → ');\n  };\n});\nvar k=Object.keys(P),h='\u003ctr\u003e\u003cth\u003e\u003c/th\u003e'+k.map(function(x){return '\u003cth\u003e'+x+'\u003c/th\u003e';}).join('')+'\u003c/tr\u003e';\nk.forEach(function(r){h+='\u003ctr\u003e\u003cth\u003e'+r+'\u003c/th\u003e'+k.map(function(c){return '\u003ctd\u003e'+(E.indexOf(r+c)\u003e=0||E.indexOf(c+r)\u003e=0?1:0)+'\u003c/td\u003e';}).join('')+'\u003c/tr\u003e';});\ndocument.getElementById('mx').innerHTML=h;\n})();\n\u003c/script\u003e\n\u003c/body\u003e\n\u003c/html\u003ec:[\"$\",\"$L19\",null,{\"chapter\":{\"title\":\"पायथन में DSA · 12 में से अध्याय 10 · ← अध्याय 9  Graph: नेटवर्क की दुनिया\",\"slug\":\"paayathana-mem-dsaa-12-mem-se-adhyaaya-10-adhyaaya-9-graph-netavarka-kii-duniyaa-20261217103846\",\"subject\":\"dsa\",\"content\":\"$1a\"}}]\n12:[[\"$\",\"meta\",\"0\",{\"charSet\":\"utf-8\"}],[\"$\",\"meta\",\"1\",{\"name\":\"viewport\",\"content\":\"width=device-width, initial-scale=1\"}]]\nf:null\n15:[[\"$\",\"title\",\"0\",{\"children\":\"पायथन में DSA · 12 में से अध्याय 10 · ← अध्याय 9  Graph: नेटवर्क की दुनिया — निशांत सॉफ्टवेयर्स\"}],[\"$\",\"meta\",\"1\",{\"name\":\"description\",\"content\":\"कक्षा 10 तक का गणित, DSA और डेटा साइंस का गणित, और एक्सेल — सब कुछ हिंदी में।\"}]]\n"])</script></body></html>

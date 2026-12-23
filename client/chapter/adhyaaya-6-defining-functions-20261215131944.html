@@ -1,0 +1,574 @@
+<!DOCTYPE html><html lang="hi" class="x2d0LG_className"><head><meta charSet="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><link rel="preload" href="/_next/static/media/896f877212e69066-s.p.1rzgyqoc5r_1p.woff2" as="font" crossorigin="" type="font/woff2"/><link rel="preload" href="/_next/static/media/a582cd8757547b1f-s.p.2oqonvbxcl6a7.woff2" as="font" crossorigin="" type="font/woff2"/><link rel="stylesheet" href="/_next/static/chunks/18ol4zjto7ugx.css" data-precedence="next"/><link rel="preload" as="script" fetchPriority="low" href="/_next/static/chunks/0uk63h0tuavo5.js"/><script src="/_next/static/chunks/3udjzrxbvyztg.js" async=""></script><script src="/_next/static/chunks/3lbm-r_1xmrrq.js" async=""></script><script src="/_next/static/chunks/2qqsz3buwhjsm.js" async=""></script><script src="/_next/static/chunks/turbopack-2u1d16houkiyo.js" async=""></script><script src="/_next/static/chunks/2vv8g_cw36x22.js" async=""></script><script src="/_next/static/chunks/2rj8j0b4m1rtv.js" async=""></script><script src="/_next/static/chunks/3-65535pun1c4.js" async=""></script><link rel="preload" href="https://www.googletagmanager.com/gtag/js?id=G-FKX0BH3EQ5" as="script"/><title>अध्याय 7: Defining Functions — निशांत सॉफ्टवेयर्स</title><meta name="description" content="कक्षा 10 तक का गणित, DSA और डेटा साइंस का गणित, और एक्सेल — सब कुछ हिंदी में।"/><meta name="next-size-adjust" content=""/><script src="/_next/static/chunks/0cz1d0mv5g_q7.js" noModule=""></script></head><body class="bg-white text-gray-900 min-h-screen"><div hidden=""><!--$--><!--/$--></div><div class="border-b border-gray-100 bg-white px-4 py-4 text-center"><a href="/" class="text-3xl font-bold text-blue-700">निशांत कोचिंग सेंटर</a><p class="mt-1 text-sm text-gray-600">हम सॉफ्टवेयर और वेबसाइट भी बनाते हैं</p></div><nav class="sticky top-0 z-50 border-b border-gray-200 bg-white"><div class="mx-auto hidden max-w-6xl items-center justify-center gap-1 px-4 py-1 md:flex"><a href="/" class="rounded px-3 py-2 text-sm font-semibold text-gray-800 hover:bg-gray-100">होम</a><div class="group relative"><a href="/category/excel.html" class="block rounded px-3 py-2 text-sm font-semibold text-gray-800 hover:bg-gray-100">एक्सेल सीखें</a></div><div class="group relative"><a href="/category/cs.html" class="block rounded px-3 py-2 text-sm font-semibold text-gray-800 hover:bg-gray-100">कंप्यूटर साइंस<!-- --> ▾</a><div class="absolute left-0 top-full hidden min-w-44 rounded border border-gray-200 bg-white py-1 shadow-lg group-hover:block"><a href="/category/cs-hardware.html" class="block px-4 py-2 text-sm text-gray-800 hover:bg-gray-100">हार्डवेयर</a><a href="/category/cs-software.html" class="block px-4 py-2 text-sm text-gray-800 hover:bg-gray-100">सॉफ़्टवेयर</a><a href="/category/cs-network.html" class="block px-4 py-2 text-sm text-gray-800 hover:bg-gray-100">नेटवर्क और सुरक्षा</a></div></div><div class="group relative"><a href="/category/number-system.html" class="block rounded px-3 py-2 text-sm font-semibold text-gray-800 hover:bg-gray-100">कंप्यूटर में नंबर सिस्टम</a></div><div class="group relative"><a href="/category/database.html" class="block rounded px-3 py-2 text-sm font-semibold text-gray-800 hover:bg-gray-100">डेटाबेस</a></div><div class="group relative"><a href="/category/lang.html" class="block rounded px-3 py-2 text-sm font-semibold text-gray-800 hover:bg-gray-100">कंप्यूटर भाषाएं<!-- --> ▾</a><div class="absolute left-0 top-full hidden min-w-44 rounded border border-gray-200 bg-white py-1 shadow-lg group-hover:block"><a href="/category/lang-c.html" class="block px-4 py-2 text-sm text-gray-800 hover:bg-gray-100">सी</a><a href="/category/lang-python.html" class="block px-4 py-2 text-sm text-gray-800 hover:bg-gray-100">पायथन</a><a href="/category/lang-js.html" class="block px-4 py-2 text-sm text-gray-800 hover:bg-gray-100">जावास्क्रिप्ट</a><a href="/category/lang-go.html" class="block px-4 py-2 text-sm text-gray-800 hover:bg-gray-100">गो</a></div></div><div class="group relative"><a href="/category/dsa.html" class="block rounded px-3 py-2 text-sm font-semibold text-gray-800 hover:bg-gray-100">डीएसए</a></div><div class="group relative"><a href="/category/math.html" class="block rounded px-3 py-2 text-sm font-semibold text-gray-800 hover:bg-gray-100">गणित<!-- --> ▾</a><div class="absolute left-0 top-full hidden min-w-44 rounded border border-gray-200 bg-white py-1 shadow-lg group-hover:block"><a href="/category/math-6-8.html" class="block px-4 py-2 text-sm text-gray-800 hover:bg-gray-100">क्लास 6-8</a><a href="/category/math-9-10.html" class="block px-4 py-2 text-sm text-gray-800 hover:bg-gray-100">क्लास 9-10</a></div></div><div class="group relative"><a href="/category/misc.html" class="block rounded px-3 py-2 text-sm font-semibold text-gray-800 hover:bg-gray-100">विविध</a></div></div><div class="flex justify-center px-4 py-2 md:hidden"><button class="rounded border border-gray-300 px-4 py-1 text-sm font-semibold">Menu</button></div></nav><main class="mx-auto max-w-5xl px-3 py-6"><p class="mb-3 px-2 text-sm text-gray-500"><a href="/" class="text-blue-700 underline">होम</a><span> › <!-- -->कंप्यूटर भाषाएं</span><span> › <!-- -->पायथन</span></p><a href="/dashboard.html?slug=adhyaaya-6-defining-functions-20261215131944" class="ml-4 text-blue-700 underline">Edit</a><button class="ml-4 text-blue-700 underline">पढ़ाने का लिंक कॉपी करें</button><iframe title="अध्याय 7: Defining Functions" srcDoc="&lt;!DOCTYPE html&gt;&lt;html lang=&quot;hi&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;&lt;base target=&quot;_blank&quot;&gt;&lt;style&gt;body{max-width:46rem!important;margin-left:auto!important;margin-right:auto!important;padding-left:1rem!important;padding-right:1rem!important}p,li{line-height:1.9!important}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;style&gt;
+.nsw{font-family:inherit;font-size:21px;line-height:1.9;color:#1f2937}
+.nsw h2{font-size:1.5em;color:#1b4d2e;border-bottom:4px solid #1b4d2e;padding-bottom:6px;margin-top:2.2em}
+.nsw h3{font-size:1.25em;color:#1b4d2e;margin-top:1.7em}
+.nsw code{background:#eef2ee;padding:1px 7px;border-radius:4px;font-family:Consolas,&quot;Courier New&quot;,monospace;font-size:.95em}
+.nsw pre{background:#f6f8f6;border:1px solid #cfd8cf;border-left:6px solid #1b4d2e;border-radius:8px;padding:14px 16px;overflow-x:auto;font-family:Consolas,&quot;Courier New&quot;,monospace;font-size:.95em;line-height:1.65;margin:12px 0}
+.nsw pre.out{background:#ecfdf3;border-left-color:#16a34a}
+.nsw pre.err{background:#fff1f0;border-left-color:#dc2626}
+.nsw .lbl{display:inline-block;font-size:.8em;font-weight:bold;color:#fff;background:#1b4d2e;padding:1px 12px;border-radius:12px;margin-top:6px}
+.nsw .lbl.o{background:#16a34a}.nsw .lbl.e{background:#dc2626}
+.nsw table{border-collapse:collapse;width:100%;margin:14px 0;background:#fff;border:1px solid #cfd8cf}
+.nsw th{background:#1b4d2e;color:#fff;text-align:left;padding:10px 14px}
+.nsw td{padding:10px 14px;border-top:1px solid #dbe4db;vertical-align:top}
+.nsw tr:nth-child(even) td{background:#f3f8f3}
+.nsw .box{border-radius:10px;padding:14px 18px;margin:16px 0;border:1px solid}
+.nsw .info{background:#dbeafe;border-color:#93c5fd}
+.nsw .warn{background:#fef3c7;border-color:#fcd34d}
+.nsw .good{background:#dcfce7;border-color:#86efac}
+.nsw .bad{background:#fee2e2;border-color:#fca5a5}
+.nsw .box b.t{display:block;margin-bottom:4px}
+.nsw figure{margin:18px 0;text-align:center;background:#f9fbf9;border:1px solid #cfd8cf;border-radius:10px;padding:12px}
+.nsw figure svg{max-width:100%;height:auto}
+.nsw figcaption{font-size:.85em;color:#4b5563;margin-top:6px}
+.nsw .toc{background:#f3f8f3;border:1px solid #cfd8cf;border-radius:10px;padding:10px 24px}
+.nsw .ex{background:#fffbeb;border:2px dashed #f59e0b;border-radius:10px;padding:10px 20px;margin:16px 0}
+.nsw .ex h4{margin:0 0 6px;color:#b45309;font-size:1.1em}
+.nsw .hl-r{background:#fecaca;padding:0 3px;border-radius:3px}
+.nsw .hl-b{background:#bfdbfe;padding:0 3px;border-radius:3px}
+.nsw .hl-g{background:#bbf7d0;padding:0 3px;border-radius:3px}
+&lt;/style&gt;
+&lt;div class=&quot;nsw&quot;&gt;
+
+&lt;div class=&quot;box info&quot;&gt;&lt;b class=&quot;t&quot;&gt;यह पाठ किस आधार पर है&lt;/b&gt;
+Python की अधिकृत Tutorial (docs.python.org/3/tutorial) के अध्याय 4.7 (Defining Functions), 4.8 (More on Defining Functions) और अध्याय 6 (Modules) तथा Eric Matthes की &lt;i&gt;Python Crash Course&lt;/i&gt; के विषय-क्रम पर आधारित है। यह अनुवाद नहीं, लिप्यंतरण है। व्याख्या, उदाहरण और अभ्यास नए लिखे गए हैं।&lt;/div&gt;
+
+&lt;h2&gt;इस पाठ में क्या सीखेंगे&lt;/h2&gt;
+&lt;div class=&quot;toc&quot;&gt;&lt;ol&gt;
+&lt;li&gt;फ़ंक्शन (Function) क्या है और क्यों&lt;/li&gt;
+&lt;li&gt;पैरामीटर (Parameter) और आर्गुमेंट (Argument)&lt;/li&gt;
+&lt;li&gt;आर्गुमेंट भेजने के तरीके&lt;/li&gt;
+&lt;li&gt;return: फ़ंक्शन से वैल्यू वापस पाना&lt;/li&gt;
+&lt;li&gt;फ़ंक्शन में लिस्ट भेजना&lt;/li&gt;
+&lt;li&gt;कितने भी आर्गुमेंट: *args और **kwargs&lt;/li&gt;
+&lt;li&gt;वेरिएबल की पहुँच (Scope)&lt;/li&gt;
+&lt;li&gt;फ़ंक्शन को मॉड्यूल में रखना&lt;/li&gt;
+&lt;li&gt;फ़ंक्शन लिखने की शैली&lt;/li&gt;
+&lt;/ol&gt;&lt;/div&gt;
+
+&lt;!-- ============ 1 ============ --&gt;
+&lt;h2&gt;1. फ़ंक्शन (Function) क्या है&lt;/h2&gt;
+&lt;p&gt;फ़ंक्शन कोड के उस टुकड़े का &lt;b&gt;नाम&lt;/b&gt; है जो एक खास काम करता है। एक बार लिखिए, और जितनी बार चाहिए उतनी बार उसका नाम लेकर चला लीजिए। हम पहले ही &lt;code&gt;print()&lt;/code&gt;, &lt;code&gt;len()&lt;/code&gt;, &lt;code&gt;input()&lt;/code&gt; जैसे फ़ंक्शन इस्तेमाल करते आए हैं। अब अपने फ़ंक्शन बनाएँगे।&lt;/p&gt;
+&lt;pre&gt;def greet_user():
+    &quot;&quot;&quot;सादा अभिवादन दिखाता है।&quot;&quot;&quot;
+    print(&quot;नमस्ते!&quot;)
+
+greet_user()
+greet_user()&lt;/pre&gt;
+&lt;span class=&quot;lbl o&quot;&gt;आउटपुट (Output)&lt;/span&gt;
+&lt;pre class=&quot;out&quot;&gt;नमस्ते!
+नमस्ते!&lt;/pre&gt;
+
+&lt;figure&gt;
+&lt;svg viewBox=&quot;0 0 700 200&quot; width=&quot;700&quot; role=&quot;img&quot; aria-label=&quot;फ़ंक्शन की बनावट&quot;&gt;
+&lt;rect x=&quot;20&quot; y=&quot;20&quot; width=&quot;660&quot; height=&quot;160&quot; rx=&quot;12&quot; fill=&quot;#f6f8f6&quot; stroke=&quot;#cfd8cf&quot; stroke-width=&quot;2&quot;/&gt;
+&lt;g font-size=&quot;21&quot; font-family=&quot;monospace&quot;&gt;
+&lt;text x=&quot;45&quot; y=&quot;60&quot;&gt;&lt;tspan fill=&quot;#dc2626&quot; font-weight=&quot;bold&quot;&gt;def&lt;/tspan&gt; &lt;tspan fill=&quot;#2563eb&quot; font-weight=&quot;bold&quot;&gt;greet_user&lt;/tspan&gt;&lt;tspan fill=&quot;#16a34a&quot; font-weight=&quot;bold&quot;&gt;()&lt;/tspan&gt;:&lt;/text&gt;
+&lt;text x=&quot;85&quot; y=&quot;95&quot; fill=&quot;#6b7280&quot;&gt;&quot;&quot;&quot;सादा अभिवादन दिखाता है।&quot;&quot;&quot;&lt;/text&gt;
+&lt;text x=&quot;85&quot; y=&quot;130&quot;&gt;print(&quot;नमस्ते!&quot;)&lt;/text&gt;
+&lt;text x=&quot;45&quot; y=&quot;168&quot; fill=&quot;#b45309&quot;&gt;greet_user()   ← बुलाना (call)&lt;/text&gt;
+&lt;/g&gt;
+&lt;g font-size=&quot;15&quot;&gt;
+&lt;text x=&quot;470&quot; y=&quot;52&quot; fill=&quot;#dc2626&quot; font-weight=&quot;bold&quot;&gt;← def: फ़ंक्शन बनाओ&lt;/text&gt;
+&lt;text x=&quot;470&quot; y=&quot;75&quot; fill=&quot;#2563eb&quot; font-weight=&quot;bold&quot;&gt;← नाम&lt;/text&gt;
+&lt;text x=&quot;470&quot; y=&quot;98&quot; fill=&quot;#16a34a&quot; font-weight=&quot;bold&quot;&gt;← कोष्ठक और कोलन ज़रूरी&lt;/text&gt;
+&lt;text x=&quot;470&quot; y=&quot;128&quot; fill=&quot;#475569&quot;&gt;← 4 spaces अंदर: फ़ंक्शन की देह&lt;/text&gt;
+&lt;/g&gt;
+&lt;/svg&gt;
+&lt;figcaption&gt;&lt;code&gt;def&lt;/code&gt; से फ़ंक्शन बनता है, और नाम के साथ कोष्ठक लगाने से चलता है।&lt;/figcaption&gt;
+&lt;/figure&gt;
+
+&lt;table&gt;
+&lt;tr&gt;&lt;th&gt;हिस्सा&lt;/th&gt;&lt;th&gt;मतलब&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;code&gt;def&lt;/code&gt;&lt;/td&gt;&lt;td&gt;&quot;define&quot; यानी परिभाषित करो। Python को बताता है कि फ़ंक्शन बन रहा है।&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;code&gt;greet_user&lt;/code&gt;&lt;/td&gt;&lt;td&gt;फ़ंक्शन का नाम। छोटे अक्षर और &lt;code&gt;_&lt;/code&gt; से।&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;code&gt;()&lt;/code&gt;&lt;/td&gt;&lt;td&gt;कोष्ठक। इनके अंदर जानकारी भेजी जाती है।&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;code&gt;&quot;&quot;&quot;...&quot;&quot;&quot;&lt;/code&gt;&lt;/td&gt;&lt;td&gt;&lt;b&gt;डॉकस्ट्रिंग (Docstring)&lt;/b&gt;: फ़ंक्शन का काम बताने वाला कमेंट।&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;देह (Body)&lt;/td&gt;&lt;td&gt;4 spaces अंदर लिखा कोड, जो फ़ंक्शन चलने पर चलता है।&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;
+
+&lt;div class=&quot;box warn&quot;&gt;&lt;b class=&quot;t&quot;&gt;बनाने से कुछ नहीं चलता&lt;/b&gt;&lt;code&gt;def&lt;/code&gt; सिर्फ फ़ंक्शन को तैयार करता है। जब तक &lt;code&gt;greet_user()&lt;/code&gt; लिखकर &lt;b&gt;बुलाएँगे&lt;/b&gt; नहीं, उसकी देह नहीं चलेगी।&lt;/div&gt;
+
+&lt;h3&gt;फ़ंक्शन क्यों&lt;/h3&gt;
+&lt;figure&gt;
+&lt;svg viewBox=&quot;0 0 700 220&quot; width=&quot;700&quot; role=&quot;img&quot; aria-label=&quot;फ़ंक्शन एक मशीन की तरह&quot;&gt;
+&lt;defs&gt;&lt;marker id=&quot;g1&quot; markerWidth=&quot;10&quot; markerHeight=&quot;10&quot; refX=&quot;8&quot; refY=&quot;5&quot; orient=&quot;auto&quot;&gt;&lt;path d=&quot;M0,0 L10,5 L0,10 z&quot; fill=&quot;#475569&quot;/&gt;&lt;/marker&gt;&lt;/defs&gt;
+&lt;g font-size=&quot;18&quot; text-anchor=&quot;middle&quot;&gt;
+&lt;rect x=&quot;20&quot; y=&quot;70&quot; width=&quot;150&quot; height=&quot;70&quot; rx=&quot;12&quot; fill=&quot;#dbeafe&quot; stroke=&quot;#3b82f6&quot; stroke-width=&quot;3&quot;/&gt;
+&lt;text x=&quot;95&quot; y=&quot;100&quot;&gt;इनपुट&lt;/text&gt;&lt;text x=&quot;95&quot; y=&quot;124&quot; font-size=&quot;14&quot; fill=&quot;#475569&quot;&gt;आर्गुमेंट&lt;/text&gt;
+&lt;line x1=&quot;170&quot; y1=&quot;105&quot; x2=&quot;225&quot; y2=&quot;105&quot; stroke=&quot;#475569&quot; stroke-width=&quot;3&quot; marker-end=&quot;url(#g1)&quot;/&gt;
+&lt;rect x=&quot;230&quot; y=&quot;40&quot; width=&quot;240&quot; height=&quot;130&quot; rx=&quot;16&quot; fill=&quot;#1b4d2e&quot;/&gt;
+&lt;text x=&quot;350&quot; y=&quot;85&quot; fill=&quot;#fff&quot; font-weight=&quot;bold&quot; font-size=&quot;20&quot;&gt;फ़ंक्शन&lt;/text&gt;
+&lt;text x=&quot;350&quot; y=&quot;115&quot; fill=&quot;#d1fae5&quot; font-size=&quot;15&quot;&gt;कोई एक काम करता है&lt;/text&gt;
+&lt;text x=&quot;350&quot; y=&quot;140&quot; fill=&quot;#d1fae5&quot; font-size=&quot;14&quot; font-family=&quot;monospace&quot;&gt;def नाम(...):&lt;/text&gt;
+&lt;line x1=&quot;470&quot; y1=&quot;105&quot; x2=&quot;525&quot; y2=&quot;105&quot; stroke=&quot;#475569&quot; stroke-width=&quot;3&quot; marker-end=&quot;url(#g1)&quot;/&gt;
+&lt;rect x=&quot;530&quot; y=&quot;70&quot; width=&quot;150&quot; height=&quot;70&quot; rx=&quot;12&quot; fill=&quot;#dcfce7&quot; stroke=&quot;#16a34a&quot; stroke-width=&quot;3&quot;/&gt;
+&lt;text x=&quot;605&quot; y=&quot;100&quot;&gt;नतीजा&lt;/text&gt;&lt;text x=&quot;605&quot; y=&quot;124&quot; font-size=&quot;14&quot; fill=&quot;#475569&quot;&gt;return&lt;/text&gt;
+&lt;/g&gt;
+&lt;text x=&quot;350&quot; y=&quot;205&quot; text-anchor=&quot;middle&quot; font-size=&quot;16&quot; fill=&quot;#475569&quot;&gt;जैसे आटा चक्की: अनाज डालिए, आटा निकलता है। चक्की के अंदर क्या होता है, आपको देखना ज़रूरी नहीं।&lt;/text&gt;
+&lt;/svg&gt;
+&lt;figcaption&gt;फ़ंक्शन को मशीन समझिए: कुछ डालिए, कुछ पाइए।&lt;/figcaption&gt;
+&lt;/figure&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;b&gt;दोहराव खत्म:&lt;/b&gt; एक ही कोड बार-बार लिखना नहीं पड़ता।&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;सुधार आसान:&lt;/b&gt; गलती हो तो एक ही जगह ठीक करनी पड़ती है।&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;पढ़ना आसान:&lt;/b&gt; बड़ा प्रोग्राम छोटे नामधारी टुकड़ों में बँट जाता है।&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;!-- ============ 2 ============ --&gt;
+&lt;h2&gt;2. पैरामीटर और आर्गुमेंट&lt;/h2&gt;
+&lt;pre&gt;def greet_user(username):
+    &quot;&quot;&quot;नाम लेकर अभिवादन करता है।&quot;&quot;&quot;
+    print(f&quot;नमस्ते, {username.title()}!&quot;)
+
+greet_user(&#x27;ravi&#x27;)
+greet_user(&#x27;sita&#x27;)&lt;/pre&gt;
+&lt;span class=&quot;lbl o&quot;&gt;आउटपुट&lt;/span&gt;
+&lt;pre class=&quot;out&quot;&gt;नमस्ते, Ravi!
+नमस्ते, Sita!&lt;/pre&gt;
+
+&lt;figure&gt;
+&lt;svg viewBox=&quot;0 0 700 190&quot; width=&quot;700&quot; role=&quot;img&quot; aria-label=&quot;आर्गुमेंट पैरामीटर में जाता है&quot;&gt;
+&lt;defs&gt;&lt;marker id=&quot;g2&quot; markerWidth=&quot;10&quot; markerHeight=&quot;10&quot; refX=&quot;8&quot; refY=&quot;5&quot; orient=&quot;auto&quot;&gt;&lt;path d=&quot;M0,0 L10,5 L0,10 z&quot; fill=&quot;#475569&quot;/&gt;&lt;/marker&gt;&lt;/defs&gt;
+&lt;g font-size=&quot;21&quot; font-family=&quot;monospace&quot;&gt;
+&lt;rect x=&quot;20&quot; y=&quot;20&quot; width=&quot;400&quot; height=&quot;50&quot; rx=&quot;10&quot; fill=&quot;#fef3c7&quot; stroke=&quot;#f59e0b&quot; stroke-width=&quot;3&quot;/&gt;
+&lt;text x=&quot;40&quot; y=&quot;53&quot;&gt;def greet_user(&lt;tspan font-weight=&quot;bold&quot; fill=&quot;#b45309&quot;&gt;username&lt;/tspan&gt;):&lt;/text&gt;
+&lt;rect x=&quot;20&quot; y=&quot;120&quot; width=&quot;400&quot; height=&quot;50&quot; rx=&quot;10&quot; fill=&quot;#dbeafe&quot; stroke=&quot;#3b82f6&quot; stroke-width=&quot;3&quot;/&gt;
+&lt;text x=&quot;40&quot; y=&quot;153&quot;&gt;greet_user(&lt;tspan font-weight=&quot;bold&quot; fill=&quot;#1d4ed8&quot;&gt;&#x27;ravi&#x27;&lt;/tspan&gt;)&lt;/text&gt;
+&lt;/g&gt;
+&lt;path d=&quot;M310 118 C310 100 250 90 250 72&quot; fill=&quot;none&quot; stroke=&quot;#475569&quot; stroke-width=&quot;3&quot; marker-end=&quot;url(#g2)&quot;/&gt;
+&lt;text x=&quot;440&quot; y=&quot;50&quot; font-size=&quot;17&quot; fill=&quot;#b45309&quot; font-weight=&quot;bold&quot;&gt;पैरामीटर (Parameter)&lt;/text&gt;
+&lt;text x=&quot;440&quot; y=&quot;72&quot; font-size=&quot;14&quot; fill=&quot;#475569&quot;&gt;फ़ंक्शन बनाते समय का नाम&lt;/text&gt;
+&lt;text x=&quot;440&quot; y=&quot;148&quot; font-size=&quot;17&quot; fill=&quot;#1d4ed8&quot; font-weight=&quot;bold&quot;&gt;आर्गुमेंट (Argument)&lt;/text&gt;
+&lt;text x=&quot;440&quot; y=&quot;170&quot; font-size=&quot;14&quot; fill=&quot;#475569&quot;&gt;बुलाते समय भेजी वैल्यू&lt;/text&gt;
+&lt;/svg&gt;
+&lt;figcaption&gt;आर्गुमेंट की वैल्यू पैरामीटर में पहुँच जाती है।&lt;/figcaption&gt;
+&lt;/figure&gt;
+
+&lt;div class=&quot;box info&quot;&gt;&lt;b class=&quot;t&quot;&gt;दो शब्द, एक फ़र्क&lt;/b&gt;
+&lt;table&gt;
+&lt;tr&gt;&lt;th&gt;पैरामीटर&lt;/th&gt;&lt;th&gt;आर्गुमेंट&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;फ़ंक्शन की परिभाषा में लिखा नाम&lt;/td&gt;&lt;td&gt;फ़ंक्शन बुलाते समय भेजी असली वैल्यू&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;code&gt;username&lt;/code&gt;&lt;/td&gt;&lt;td&gt;&lt;code&gt;&#x27;ravi&#x27;&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;
+लोग दोनों शब्द आपस में बदलकर बोल देते हैं। चिंता मत कीजिए, मतलब समझ में आ जाता है।&lt;/div&gt;
+
+&lt;div class=&quot;ex&quot;&gt;&lt;h4&gt;अभ्यास 1&lt;/h4&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;code&gt;display_message()&lt;/code&gt; फ़ंक्शन बनाइए जो छापे कि इस पाठ में आप क्या सीख रहे हैं। उसे बुलाइए।&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;favorite_book(title)&lt;/code&gt; बनाइए, जो &quot;मेरी पसंदीदा किताब ___ है&quot; छापे। तीन अलग किताबों के साथ बुलाइए।&lt;/li&gt;
+&lt;/ol&gt;&lt;/div&gt;
+
+&lt;!-- ============ 3 ============ --&gt;
+&lt;h2&gt;3. आर्गुमेंट भेजने के तरीके&lt;/h2&gt;
+
+&lt;h3&gt;3.1 क्रम से (Positional Arguments)&lt;/h3&gt;
+&lt;p&gt;Python आर्गुमेंट को &lt;b&gt;क्रम से&lt;/b&gt; पैरामीटर में रखता है। पहला आर्गुमेंट पहले पैरामीटर में, दूसरा दूसरे में।&lt;/p&gt;
+&lt;pre&gt;def describe_pet(animal_type, pet_name):
+    &quot;&quot;&quot;पालतू जानवर की जानकारी छापता है।&quot;&quot;&quot;
+    print(f&quot;\nमेरे पास एक {animal_type} है।&quot;)
+    print(f&quot;उसका नाम {pet_name.title()} है।&quot;)
+
+describe_pet(&#x27;hamster&#x27;, &#x27;harry&#x27;)
+describe_pet(&#x27;dog&#x27;, &#x27;willie&#x27;)&lt;/pre&gt;
+&lt;span class=&quot;lbl o&quot;&gt;आउटपुट&lt;/span&gt;
+&lt;pre class=&quot;out&quot;&gt;
+मेरे पास एक hamster है।
+उ���का नाम Harry है।
+
+मेरे पास एक dog है।
+उसका नाम Willie है।&lt;/pre&gt;
+&lt;div class=&quot;box warn&quot;&gt;&lt;b class=&quot;t&quot;&gt;क्रम उलटा हुआ तो&lt;/b&gt;&lt;code&gt;describe_pet(&#x27;harry&#x27;, &#x27;hamster&#x27;)&lt;/code&gt; लिखने पर कोई error नहीं आएगा, पर &quot;मेरे पास एक harry है। उसका नाम Hamster है।&quot; छपेगा। नतीजा गलत होता है, चेतावनी नहीं मिलती।&lt;/div&gt;
+
+&lt;figure&gt;
+&lt;svg viewBox=&quot;0 0 700 170&quot; width=&quot;700&quot; role=&quot;img&quot; aria-label=&quot;क्रम से जुड़ाव&quot;&gt;
+&lt;defs&gt;&lt;marker id=&quot;g3&quot; markerWidth=&quot;10&quot; markerHeight=&quot;10&quot; refX=&quot;8&quot; refY=&quot;5&quot; orient=&quot;auto&quot;&gt;&lt;path d=&quot;M0,0 L10,5 L0,10 z&quot; fill=&quot;#475569&quot;/&gt;&lt;/marker&gt;&lt;/defs&gt;
+&lt;g font-size=&quot;19&quot; font-family=&quot;monospace&quot; text-anchor=&quot;middle&quot;&gt;
+&lt;text x=&quot;350&quot; y=&quot;26&quot; font-family=&quot;sans-serif&quot; font-size=&quot;16&quot; fill=&quot;#1b4d2e&quot; font-weight=&quot;bold&quot;&gt;describe_pet(animal_type, pet_name)&lt;/text&gt;
+&lt;rect x=&quot;140&quot; y=&quot;40&quot; width=&quot;170&quot; height=&quot;40&quot; rx=&quot;8&quot; fill=&quot;#fef3c7&quot; stroke=&quot;#f59e0b&quot; stroke-width=&quot;3&quot;/&gt;&lt;text x=&quot;225&quot; y=&quot;67&quot;&gt;animal_type&lt;/text&gt;
+&lt;rect x=&quot;390&quot; y=&quot;40&quot; width=&quot;170&quot; height=&quot;40&quot; rx=&quot;8&quot; fill=&quot;#fef3c7&quot; stroke=&quot;#f59e0b&quot; stroke-width=&quot;3&quot;/&gt;&lt;text x=&quot;475&quot; y=&quot;67&quot;&gt;pet_name&lt;/text&gt;
+&lt;rect x=&quot;140&quot; y=&quot;120&quot; width=&quot;170&quot; height=&quot;40&quot; rx=&quot;8&quot; fill=&quot;#dbeafe&quot; stroke=&quot;#3b82f6&quot; stroke-width=&quot;3&quot;/&gt;&lt;text x=&quot;225&quot; y=&quot;147&quot;&gt;&#x27;hamster&#x27;&lt;/text&gt;
+&lt;rect x=&quot;390&quot; y=&quot;120&quot; width=&quot;170&quot; height=&quot;40&quot; rx=&quot;8&quot; fill=&quot;#dbeafe&quot; stroke=&quot;#3b82f6&quot; stroke-width=&quot;3&quot;/&gt;&lt;text x=&quot;475&quot; y=&quot;147&quot;&gt;&#x27;harry&#x27;&lt;/text&gt;
+&lt;/g&gt;
+&lt;line x1=&quot;225&quot; y1=&quot;118&quot; x2=&quot;225&quot; y2=&quot;84&quot; stroke=&quot;#475569&quot; stroke-width=&quot;3&quot; marker-end=&quot;url(#g3)&quot;/&gt;
+&lt;line x1=&quot;475&quot; y1=&quot;118&quot; x2=&quot;475&quot; y2=&quot;84&quot; stroke=&quot;#475569&quot; stroke-width=&quot;3&quot; marker-end=&quot;url(#g3)&quot;/&gt;
+&lt;text x=&quot;120&quot; y=&quot;105&quot; font-size=&quot;14&quot; fill=&quot;#475569&quot; text-anchor=&quot;end&quot;&gt;पहला → पहला&lt;/text&gt;
+&lt;text x=&quot;580&quot; y=&quot;105&quot; font-size=&quot;14&quot; fill=&quot;#475569&quot;&gt;दूसरा → दूसरा&lt;/text&gt;
+&lt;/svg&gt;
+&lt;figcaption&gt;पहला आर्गुमेंट पहले पैरामीटर को, दूसरा दूसरे को मिलता है।&lt;/figcaption&gt;
+&lt;/figure&gt;
+
+&lt;h3&gt;आर्गुमेंट कम या ज़्यादा हुए तो&lt;/h3&gt;
+&lt;pre&gt;describe_pet(&#x27;hamster&#x27;)&lt;/pre&gt;
+&lt;span class=&quot;lbl e&quot;&gt;Error&lt;/span&gt;
+&lt;pre class=&quot;err&quot;&gt;TypeError: describe_pet() missing 1 required positional argument: &#x27;pet_name&#x27;&lt;/pre&gt;
+&lt;p&gt;Python साफ़ बताता है: फ़ंक्शन का नाम, कितने आर्गुमेंट कम हैं, और कौन-सा पैरामीटर खाली रह गया।&lt;/p&gt;
+
+&lt;h3&gt;3.2 नाम से (Keyword Arguments)&lt;/h3&gt;
+&lt;p&gt;हर आर्गुमेंट के साथ पैरामीटर का नाम लिख दीजिए। तब &lt;b&gt;क्रम मायने नहीं रखता&lt;/b&gt;।&lt;/p&gt;
+&lt;pre&gt;describe_pet(animal_type=&#x27;hamster&#x27;, pet_name=&#x27;harry&#x27;)
+describe_pet(pet_name=&#x27;harry&#x27;, animal_type=&#x27;hamster&#x27;)&lt;/pre&gt;
+&lt;p&gt;दोनों लाइनों का नतीजा एक ही है। पैरामीटर के नाम बिल्कुल वही लिखिए जो &lt;code&gt;def&lt;/code&gt; में हैं।&lt;/p&gt;
+
+&lt;h3&gt;3.3 डिफ़ॉल्ट वैल्यू (Default Values)&lt;/h3&gt;
+&lt;p&gt;पैरामीटर को पहले से एक वैल्यू दे सकते हैं। आर्गुमेंट न भेजा जाए तो वही वैल्यू चलती है।&lt;/p&gt;
+&lt;pre&gt;def describe_pet(pet_name, animal_type=&#x27;dog&#x27;):
+    print(f&quot;\nमेरे पास एक {animal_type} है।&quot;)
+    print(f&quot;उसका नाम {pet_name.title()} है।&quot;)
+
+describe_pet(&#x27;willie&#x27;)
+describe_pet(&#x27;harry&#x27;, &#x27;hamster&#x27;)
+describe_pet(pet_name=&#x27;harry&#x27;, animal_type=&#x27;hamster&#x27;)&lt;/pre&gt;
+&lt;span class=&quot;lbl o&quot;&gt;आउटपुट&lt;/span&gt;
+&lt;pre class=&quot;out&quot;&gt;
+मेरे पास एक dog है।
+उसका नाम Willie है।
+
+मेरे पास एक hamster है।
+उसका नाम Harry है।
+
+मेरे पास एक hamster है।
+उसका नाम Harry है।&lt;/pre&gt;
+&lt;div class=&quot;box warn&quot;&gt;&lt;b class=&quot;t&quot;&gt;नियम&lt;/b&gt;डिफ़ॉल्ट वाले पैरामीटर &lt;b&gt;सबसे आख़िर में&lt;/b&gt; लिखिए। &lt;code&gt;def describe_pet(animal_type=&#x27;dog&#x27;, pet_name)&lt;/code&gt; लिखने पर SyntaxError आता है।&lt;/div&gt;
+
+&lt;table&gt;
+&lt;tr&gt;&lt;th&gt;तरीका&lt;/th&gt;&lt;th&gt;उदाहरण&lt;/th&gt;&lt;th&gt;कब चुनें&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;क्रम से&lt;/td&gt;&lt;td&gt;&lt;code&gt;f(&#x27;hamster&#x27;, &#x27;harry&#x27;)&lt;/code&gt;&lt;/td&gt;&lt;td&gt;आर्गुमेंट कम हों, क्रम साफ़ हो&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;नाम से&lt;/td&gt;&lt;td&gt;&lt;code&gt;f(pet_name=&#x27;harry&#x27;, animal_type=&#x27;hamster&#x27;)&lt;/code&gt;&lt;/td&gt;&lt;td&gt;कई आर्गुमेंट हों, पढ़ना साफ़ चाहिए&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;डिफ़ॉल्ट&lt;/td&gt;&lt;td&gt;&lt;code&gt;def f(name, kind=&#x27;dog&#x27;)&lt;/code&gt;&lt;/td&gt;&lt;td&gt;ज़्यादातर एक ही वैल्यू चलती हो&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;
+
+&lt;div class=&quot;ex&quot;&gt;&lt;h4&gt;अभ्यास 2&lt;/h4&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;code&gt;make_shirt(size, message)&lt;/code&gt; बनाइए, जो &quot;टी-शर्ट का साइज़ ___ है और उस पर ___ लिखा है&quot; छापे। क्रम से और नाम से, दोनों तरह बुलाइए।&lt;/li&gt;
+&lt;li&gt;उसी फ़ंक्शन में &lt;code&gt;size&lt;/code&gt; की डिफ़ॉल्ट वैल्यू &#x27;large&#x27; और &lt;code&gt;message&lt;/code&gt; की &quot;मुझे Python पसंद है&quot; रखिए। तीन तरह से बुलाइए।&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;describe_city(city, country=&#x27;भारत&#x27;)&lt;/code&gt; बनाइए और तीन शहरों के लिए चलाइए, जिनमें एक दूसरे देश का हो।&lt;/li&gt;
+&lt;/ol&gt;&lt;/div&gt;
+
+&lt;!-- ============ 4 ============ --&gt;
+&lt;h2&gt;4. return: वैल्यू वापस पाना&lt;/h2&gt;
+&lt;p&gt;अब तक फ़ंक्शन ने सब कुछ &lt;b&gt;खुद छाप दिया&lt;/b&gt;। कई बार फ़ंक्शन से नतीजा &lt;b&gt;वापस चाहिए&lt;/b&gt;, ताकि आगे इस्तेमाल हो सके। इसके लिए &lt;code&gt;return&lt;/code&gt; है।&lt;/p&gt;
+&lt;pre&gt;def get_formatted_name(first_name, last_name):
+    &quot;&quot;&quot;साफ़-सुथरा पूरा नाम लौटाता है।&quot;&quot;&quot;
+    full_name = f&quot;{first_name} {last_name}&quot;
+    return full_name.title()
+
+musician = get_formatted_name(&#x27;jimi&#x27;, &#x27;hendrix&#x27;)
+print(musician)&lt;/pre&gt;
+&lt;span class=&quot;lbl o&quot;&gt;आउटपुट&lt;/span&gt;
+&lt;pre class=&quot;out&quot;&gt;Jimi Hendrix&lt;/pre&gt;
+
+&lt;figure&gt;
+&lt;svg viewBox=&quot;0 0 700 150&quot; width=&quot;700&quot; role=&quot;img&quot; aria-label=&quot;return से वैल्यू वापस&quot;&gt;
+&lt;defs&gt;&lt;marker id=&quot;g4&quot; markerWidth=&quot;10&quot; markerHeight=&quot;10&quot; refX=&quot;8&quot; refY=&quot;5&quot; orient=&quot;auto&quot;&gt;&lt;path d=&quot;M0,0 L10,5 L0,10 z&quot; fill=&quot;#475569&quot;/&gt;&lt;/marker&gt;&lt;/defs&gt;
+&lt;g font-size=&quot;17&quot; text-anchor=&quot;middle&quot; font-family=&quot;monospace&quot;&gt;
+&lt;rect x=&quot;10&quot; y=&quot;45&quot; width=&quot;230&quot; height=&quot;60&quot; rx=&quot;10&quot; fill=&quot;#dbeafe&quot; stroke=&quot;#3b82f6&quot; stroke-width=&quot;3&quot;/&gt;&lt;text x=&quot;125&quot; y=&quot;82&quot; font-size=&quot;15&quot;&gt;&#x27;jimi&#x27;, &#x27;hendrix&#x27;&lt;/text&gt;
+&lt;line x1=&quot;240&quot; y1=&quot;75&quot; x2=&quot;285&quot; y2=&quot;75&quot; stroke=&quot;#475569&quot; stroke-width=&quot;3&quot; marker-end=&quot;url(#g4)&quot;/&gt;
+&lt;rect x=&quot;290&quot; y=&quot;30&quot; width=&quot;180&quot; height=&quot;90&quot; rx=&quot;14&quot; fill=&quot;#1b4d2e&quot;/&gt;&lt;text x=&quot;380&quot; y=&quot;68&quot; fill=&quot;#fff&quot; font-size=&quot;14&quot;&gt;get_formatted&lt;/text&gt;&lt;text x=&quot;380&quot; y=&quot;88&quot; fill=&quot;#fff&quot; font-size=&quot;14&quot;&gt;_name()&lt;/text&gt;
+&lt;line x1=&quot;470&quot; y1=&quot;75&quot; x2=&quot;515&quot; y2=&quot;75&quot; stroke=&quot;#475569&quot; stroke-width=&quot;3&quot; marker-end=&quot;url(#g4)&quot;/&gt;
+&lt;rect x=&quot;520&quot; y=&quot;45&quot; width=&quot;170&quot; height=&quot;60&quot; rx=&quot;10&quot; fill=&quot;#dcfce7&quot; stroke=&quot;#16a34a&quot; stroke-width=&quot;3&quot;/&gt;&lt;text x=&quot;605&quot; y=&quot;82&quot; font-size=&quot;15&quot;&gt;&#x27;Jimi Hendrix&#x27;&lt;/text&gt;
+&lt;/g&gt;
+&lt;text x=&quot;350&quot; y=&quot;30&quot; text-anchor=&quot;middle&quot; font-size=&quot;14&quot; fill=&quot;#475569&quot; font-family=&quot;sans-serif&quot;&gt;return से यह वैल्यू बाहर आती है और &lt;tspan font-family=&quot;monospace&quot;&gt;musician&lt;/tspan&gt; में रखी जाती है&lt;/text&gt;
+&lt;text x=&quot;350&quot; y=&quot;140&quot; text-anchor=&quot;middle&quot; font-size=&quot;15&quot; fill=&quot;#475569&quot;&gt;return के बाद फ़ंक्शन तुरंत खत्म हो जाता है।&lt;/text&gt;
+&lt;/svg&gt;
+&lt;figcaption&gt;फ़ंक्शन काम करके नतीजा लौटाता है और बुलाने वाली लाइन उसे वेरिएबल में ले लेती है।&lt;/figcaption&gt;
+&lt;/figure&gt;
+
+&lt;div class=&quot;box info&quot;&gt;&lt;b class=&quot;t&quot;&gt;print और return का फ़र्क&lt;/b&gt;
+&lt;table&gt;
+&lt;tr&gt;&lt;th&gt;&lt;code&gt;print()&lt;/code&gt;&lt;/th&gt;&lt;th&gt;&lt;code&gt;return&lt;/code&gt;&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;स्क्रीन पर दिखाता है&lt;/td&gt;&lt;td&gt;वैल्यू फ़ंक्शन के बाहर भेजता है&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;आगे उस वैल्यू का इस्तेमाल नहीं हो सकता&lt;/td&gt;&lt;td&gt;वेरिएबल में रखकर आगे इस्तेमाल हो सकता है&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;
+return न लिखा हो तो फ़ंक्शन अपने आप &lt;code&gt;None&lt;/code&gt; लौटाता है।&lt;/div&gt;
+
+&lt;h3&gt;वैकल्पिक (Optional) आर्गुमेंट&lt;/h3&gt;
+&lt;pre&gt;def get_formatted_name(first_name, last_name, middle_name=&#x27;&#x27;):
+    if middle_name:
+        full_name = f&quot;{first_name} {middle_name} {last_name}&quot;
+    else:
+        full_name = f&quot;{first_name} {last_name}&quot;
+    return full_name.title()
+
+print(get_formatted_name(&#x27;jimi&#x27;, &#x27;hendrix&#x27;))
+print(get_formatted_name(&#x27;john&#x27;, &#x27;hooker&#x27;, &#x27;lee&#x27;))&lt;/pre&gt;
+&lt;span class=&quot;lbl o&quot;&gt;आउटपुट&lt;/span&gt;
+&lt;pre class=&quot;out&quot;&gt;Jimi Hendrix
+John Lee Hooker&lt;/pre&gt;
+&lt;p&gt;खाली स्ट्रिंग &lt;code&gt;&#x27;&#x27;&lt;/code&gt; को Python &lt;code&gt;False&lt;/code&gt; मानता है (पाठ 4 में Truthiness देखा था), इसलिए &lt;code&gt;if middle_name:&lt;/code&gt; तभी चलता है जब बीच का नाम दिया गया हो।&lt;/p&gt;
+
+&lt;h3&gt;डिक्शनरी लौटाना&lt;/h3&gt;
+&lt;pre&gt;def build_person(first_name, last_name, age=None):
+    &quot;&quot;&quot;व्यक्ति की जानकारी की डिक्शनरी लौटाता है।&quot;&quot;&quot;
+    person = {&#x27;first&#x27;: first_name, &#x27;last&#x27;: last_name}
+    if age:
+        person[&#x27;age&#x27;] = age
+    return person
+
+musician = build_person(&#x27;jimi&#x27;, &#x27;hendrix&#x27;, age=27)
+print(musician)&lt;/pre&gt;
+&lt;span class=&quot;lbl o&quot;&gt;आउटपुट&lt;/span&gt;
+&lt;pre class=&quot;out&quot;&gt;{&#x27;first&#x27;: &#x27;jimi&#x27;, &#x27;last&#x27;: &#x27;hendrix&#x27;, &#x27;age&#x27;: 27}&lt;/pre&gt;
+&lt;p&gt;&lt;code&gt;None&lt;/code&gt; का मतलब है &quot;कोई वैल्यू नहीं&quot;, जैसे खाली जगह का निशान।&lt;/p&gt;
+
+&lt;h3&gt;फ़ंक्शन को while लूप के साथ&lt;/h3&gt;
+&lt;pre&gt;def get_formatted_name(first_name, last_name):
+    return f&quot;{first_name} {last_name}&quot;.title()
+
+while True:
+    print(&quot;\nअपना नाम बताइए (रुकने के लिए किसी भी समय &#x27;q&#x27; लिखिए)&quot;)
+    f_name = input(&quot;पहला नाम: &quot;)
+    if f_name == &#x27;q&#x27;:
+        break
+    l_name = input(&quot;आख़िरी नाम: &quot;)
+    if l_name == &#x27;q&#x27;:
+        break
+    formatted_name = get_formatted_name(f_name, l_name)
+    print(f&quot;\nनमस्ते, {formatted_name}!&quot;)&lt;/pre&gt;
+
+&lt;div class=&quot;ex&quot;&gt;&lt;h4&gt;अभ्यास 3&lt;/h4&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;code&gt;city_country(city, country)&lt;/code&gt; बनाइए जो &lt;code&gt;&quot;Varanasi, India&quot;&lt;/code&gt; जैसी स्ट्रिंग लौटाए। तीन शहरों के लिए बुलाकर नतीजे छापिए।&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;make_album(artist, title)&lt;/code&gt; बनाइए जो डिक्शनरी लौटाए। उसमें वैकल्पिक &lt;code&gt;tracks&lt;/code&gt; जोड़िए, जो दिया जाए तभी डिक्शनरी में आए।&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;square(n)&lt;/code&gt; बनाइए जो वर्ग लौटाए। फिर &lt;code&gt;square(square(3))&lt;/code&gt; चलाकर देखिए और समझाइए कि 81 क्यों आया।&lt;/li&gt;
+&lt;li&gt;ऊपर के &lt;code&gt;make_album&lt;/code&gt; को while लूप में रखकर यूज़र से कलाकार और एल्बम पूछिए।&lt;/li&gt;
+&lt;/ol&gt;&lt;/div&gt;
+
+&lt;!-- ============ 5 ============ --&gt;
+&lt;h2&gt;5. फ़ंक्शन में लिस्ट भेजना&lt;/h2&gt;
+&lt;pre&gt;def greet_users(names):
+    &quot;&quot;&quot;हर यूज़र का अभिवादन करता है।&quot;&quot;&quot;
+    for name in names:
+        msg = f&quot;नमस्ते, {name.title()}!&quot;
+        print(msg)
+
+usernames = [&#x27;hannah&#x27;, &#x27;ty&#x27;, &#x27;margot&#x27;]
+greet_users(usernames)&lt;/pre&gt;
+&lt;span class=&quot;lbl o&quot;&gt;आउटपुट&lt;/span&gt;
+&lt;pre class=&quot;out&quot;&gt;नमस्ते, Hannah!
+नमस्ते, Ty!
+नमस्ते, Margot!&lt;/pre&gt;
+
+&lt;h3&gt;फ़ंक्शन में लिस्ट बदलना&lt;/h3&gt;
+&lt;p&gt;फ़ंक्शन को जो लिस्ट भेजी जाती है, उसमें बदलाव &lt;b&gt;असली लिस्ट में&lt;/b&gt; होता है। (पाठ 3 का वही &quot;एक लिस्ट, दो नाम&quot; वाला सिद्धांत।)&lt;/p&gt;
+&lt;pre&gt;def print_models(unprinted_designs, completed_models):
+    &quot;&quot;&quot;डिज़ाइन एक-एक करके छापता है और पूरे हुए मॉडल की लिस्ट में ले जाता है।&quot;&quot;&quot;
+    while unprinted_designs:
+        current_design = unprinted_designs.pop()
+        print(f&quot;मॉडल छप रहा है: {current_design}&quot;)
+        completed_models.append(current_design)
+
+def show_completed_models(completed_models):
+    print(&quot;\nछपे हुए मॉडल:&quot;)
+    for completed_model in completed_models:
+        print(completed_model)
+
+unprinted_designs = [&#x27;phone case&#x27;, &#x27;robot pendant&#x27;, &#x27;dodecahedron&#x27;]
+completed_models = []
+
+print_models(unprinted_designs, completed_models)
+show_completed_models(completed_models)&lt;/pre&gt;
+&lt;span class=&quot;lbl o&quot;&gt;आउटपुट&lt;/span&gt;
+&lt;pre class=&quot;out&quot;&gt;मॉडल छप रहा है: dodecahedron
+मॉडल छप रहा है: robot pendant
+मॉडल छप रहा है: phone case
+
+छपे हुए मॉडल:
+dodecahedron
+robot pendant
+phone case&lt;/pre&gt;
+
+&lt;figure&gt;
+&lt;svg viewBox=&quot;0 0 700 220&quot; width=&quot;700&quot; role=&quot;img&quot; aria-label=&quot;दो फ़ंक्शन, हर एक का एक काम&quot;&gt;
+&lt;defs&gt;&lt;marker id=&quot;g5&quot; markerWidth=&quot;10&quot; markerHeight=&quot;10&quot; refX=&quot;8&quot; refY=&quot;5&quot; orient=&quot;auto&quot;&gt;&lt;path d=&quot;M0,0 L10,5 L0,10 z&quot; fill=&quot;#475569&quot;/&gt;&lt;/marker&gt;&lt;/defs&gt;
+&lt;g font-size=&quot;16&quot; text-anchor=&quot;middle&quot;&gt;
+&lt;rect x=&quot;20&quot; y=&quot;70&quot; width=&quot;140&quot; height=&quot;80&quot; rx=&quot;10&quot; fill=&quot;#dbeafe&quot; stroke=&quot;#3b82f6&quot; stroke-width=&quot;3&quot;/&gt;&lt;text x=&quot;90&quot; y=&quot;105&quot; font-family=&quot;monospace&quot; font-size=&quot;14&quot;&gt;unprinted_designs&lt;/text&gt;&lt;text x=&quot;90&quot; y=&quot;130&quot; font-size=&quot;13&quot; fill=&quot;#475569&quot;&gt;3 डिज़ाइन&lt;/text&gt;
+&lt;line x1=&quot;160&quot; y1=&quot;110&quot; x2=&quot;230&quot; y2=&quot;110&quot; stroke=&quot;#475569&quot; stroke-width=&quot;3&quot; marker-end=&quot;url(#g5)&quot;/&gt;
+&lt;rect x=&quot;235&quot; y=&quot;60&quot; width=&quot;200&quot; height=&quot;100&quot; rx=&quot;14&quot; fill=&quot;#1b4d2e&quot;/&gt;&lt;text x=&quot;335&quot; y=&quot;98&quot; fill=&quot;#fff&quot; font-family=&quot;monospace&quot; font-size=&quot;16&quot;&gt;print_models()&lt;/text&gt;&lt;text x=&quot;335&quot; y=&quot;125&quot; fill=&quot;#d1fae5&quot; font-size=&quot;14&quot;&gt;एक-एक करके छापता है&lt;/text&gt;
+&lt;line x1=&quot;435&quot; y1=&quot;110&quot; x2=&quot;505&quot; y2=&quot;110&quot; stroke=&quot;#475569&quot; stroke-width=&quot;3&quot; marker-end=&quot;url(#g5)&quot;/&gt;
+&lt;rect x=&quot;510&quot; y=&quot;70&quot; width=&quot;170&quot; height=&quot;80&quot; rx=&quot;10&quot; fill=&quot;#dcfce7&quot; stroke=&quot;#16a34a&quot; stroke-width=&quot;3&quot;/&gt;&lt;text x=&quot;595&quot; y=&quot;105&quot; font-family=&quot;monospace&quot; font-size=&quot;14&quot;&gt;completed_models&lt;/text&gt;&lt;text x=&quot;595&quot; y=&quot;130&quot; font-size=&quot;13&quot; fill=&quot;#475569&quot;&gt;3 मॉडल&lt;/text&gt;
+&lt;/g&gt;
+&lt;text x=&quot;350&quot; y=&quot;30&quot; text-anchor=&quot;middle&quot; font-size=&quot;17&quot; fill=&quot;#1b4d2e&quot; font-weight=&quot;bold&quot;&gt;एक फ़ंक्शन, एक काम&lt;/text&gt;
+&lt;text x=&quot;350&quot; y=&quot;195&quot; text-anchor=&quot;middle&quot; font-size=&quot;15&quot; fill=&quot;#475569&quot;&gt;छापना एक फ़ंक्शन, दिखाना दूसरा। इस तरह कोड सँभालना आसान रहता है।&lt;/text&gt;
+&lt;/svg&gt;
+&lt;figcaption&gt;हर फ़ंक्शन का एक ही काम रखिए।&lt;/figcaption&gt;
+&lt;/figure&gt;
+
+&lt;h3&gt;मूल लिस्ट को बचाना&lt;/h3&gt;
+&lt;p&gt;असली लिस्ट खाली नहीं करनी, तो नकल भेजिए: &lt;code&gt;[:]&lt;/code&gt;।&lt;/p&gt;
+&lt;pre&gt;print_models(unprinted_designs[:], completed_models)&lt;/pre&gt;
+&lt;p&gt;अब &lt;code&gt;unprinted_designs&lt;/code&gt; जैसी थी वैसी रहेगी। पर इसमें समय और मेमोरी ज़्यादा लगती है, इसलिए ज़रूरत हो तभी कीजिए।&lt;/p&gt;
+
+&lt;div class=&quot;ex&quot;&gt;&lt;h4&gt;अभ्यास 4&lt;/h4&gt;
+&lt;ol&gt;
+&lt;li&gt;जादूगरों के नामों की लिस्ट बनाइए। &lt;code&gt;show_magicians(magicians)&lt;/code&gt; से सब छापिए।&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;make_great(magicians)&lt;/code&gt; बनाइए जो हर नाम में &quot;the Great&quot; जोड़ दे। (संकेत: नई लिस्ट बनाकर लौटाइए, या मूल लिस्ट में बदलाव कीजिए।) &lt;code&gt;show_magicians&lt;/code&gt; दोबारा चलाइए।&lt;/li&gt;
+&lt;li&gt;अब &lt;code&gt;make_great(magicians[:])&lt;/code&gt; से बुलाइए और दिखाइए कि मूल लिस्ट वैसी की वैसी है।&lt;/li&gt;
+&lt;/ol&gt;&lt;/div&gt;
+
+&lt;!-- ============ 6 ============ --&gt;
+&lt;h2&gt;6. कितने भी आर्गुमेंट&lt;/h2&gt;
+
+&lt;h3&gt;6.1 &lt;code&gt;*args&lt;/code&gt;: कितने भी क्रम वाले आर्गुमेंट&lt;/h3&gt;
+&lt;pre&gt;def make_pizza(*toppings):
+    print(toppings)
+
+make_pizza(&#x27;pepperoni&#x27;)
+make_pizza(&#x27;mushrooms&#x27;, &#x27;green peppers&#x27;, &#x27;extra cheese&#x27;)&lt;/pre&gt;
+&lt;span class=&quot;lbl o&quot;&gt;आउटपुट&lt;/span&gt;
+&lt;pre class=&quot;out&quot;&gt;(&#x27;pepperoni&#x27;,)
+(&#x27;mushrooms&#x27;, &#x27;green peppers&#x27;, &#x27;extra cheese&#x27;)&lt;/pre&gt;
+&lt;p&gt;&lt;code&gt;*toppings&lt;/code&gt; में तारा (&lt;code&gt;*&lt;/code&gt;) Python से कहता है: &quot;जितने आर्गुमेंट आएँ, सब एक &lt;b&gt;टपल&lt;/b&gt; में रख लो।&quot;&lt;/p&gt;
+&lt;pre&gt;def make_pizza(size, *toppings):
+    print(f&quot;\n{size} इंच का पिज़्ज़ा, इन टॉपिंग के साथ:&quot;)
+    for topping in toppings:
+        print(f&quot;- {topping}&quot;)
+
+make_pizza(16, &#x27;pepperoni&#x27;)
+make_pizza(12, &#x27;mushrooms&#x27;, &#x27;green peppers&#x27;, &#x27;extra cheese&#x27;)&lt;/pre&gt;
+&lt;div class=&quot;box warn&quot;&gt;&lt;b class=&quot;t&quot;&gt;क्रम का नियम&lt;/b&gt;&lt;code&gt;*toppings&lt;/code&gt; जैसा पैरामीटर हमेशा &lt;b&gt;सबसे आख़िर में&lt;/b&gt; रखिए। ऊपर &lt;code&gt;size&lt;/code&gt; पहले आया।&lt;/div&gt;
+
+&lt;h3&gt;6.2 &lt;code&gt;**kwargs&lt;/code&gt;: कितने भी नाम वाले आर्गुमेंट&lt;/h3&gt;
+&lt;pre&gt;def build_profile(first, last, **user_info):
+    &quot;&quot;&quot;यूज़र की जानकारी की डिक्शनरी बनाता है।&quot;&quot;&quot;
+    user_info[&#x27;first_name&#x27;] = first
+    user_info[&#x27;last_name&#x27;] = last
+    return user_info
+
+user_profile = build_profile(&#x27;albert&#x27;, &#x27;einstein&#x27;,
+                             location=&#x27;princeton&#x27;,
+                             field=&#x27;physics&#x27;)
+print(user_profile)&lt;/pre&gt;
+&lt;span class=&quot;lbl o&quot;&gt;आउटपुट&lt;/span&gt;
+&lt;pre class=&quot;out&quot;&gt;{&#x27;location&#x27;: &#x27;princeton&#x27;, &#x27;field&#x27;: &#x27;physics&#x27;, &#x27;first_name&#x27;: &#x27;albert&#x27;, &#x27;last_name&#x27;: &#x27;einstein&#x27;}&lt;/pre&gt;
+&lt;p&gt;&lt;code&gt;**user_info&lt;/code&gt; में दो तारे हैं। इसका मतलब है: &quot;जितने भी नाम=वैल्यू वाले आर्गुमेंट आएँ, सब एक &lt;b&gt;डिक्शनरी&lt;/b&gt; में रख लो।&quot;&lt;/p&gt;
+
+&lt;table&gt;
+&lt;tr&gt;&lt;th&gt;लिखावट&lt;/th&gt;&lt;th&gt;क्या बनता है&lt;/th&gt;&lt;th&gt;कैसे बुलाएँ&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;code&gt;*args&lt;/code&gt;&lt;/td&gt;&lt;td&gt;टपल&lt;/td&gt;&lt;td&gt;&lt;code&gt;f(1, 2, 3)&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;code&gt;**kwargs&lt;/code&gt;&lt;/td&gt;&lt;td&gt;डिक्शनरी&lt;/td&gt;&lt;td&gt;&lt;code&gt;f(a=1, b=2)&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;
+&lt;p&gt;&lt;code&gt;args&lt;/code&gt; और &lt;code&gt;kwargs&lt;/code&gt; सिर्फ चलन के नाम हैं। &lt;code&gt;*toppings&lt;/code&gt; और &lt;code&gt;**user_info&lt;/code&gt; जैसे सार्थक नाम बेहतर हैं।&lt;/p&gt;
+
+&lt;div class=&quot;ex&quot;&gt;&lt;h4&gt;अभ्यास 5&lt;/h4&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;code&gt;make_sandwich(*items)&lt;/code&gt; बनाइए जो हर सामग्री छापे। तीन अलग संख्या वाले आर्गुमेंट से बुलाइए।&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;build_profile&lt;/code&gt; में अपनी जानकारी (नाम, शहर, पेशा, शौक) भेजकर डिक्शनरी छापिए।&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;add_all(*numbers)&lt;/code&gt; बनाइए जो सारी संख्याओं का जोड़ लौटाए। (संकेत: &lt;code&gt;sum()&lt;/code&gt; काम आएगा।)&lt;/li&gt;
+&lt;/ol&gt;&lt;/div&gt;
+
+&lt;!-- ============ 7 ============ --&gt;
+&lt;h2&gt;7. वेरिएबल की पहुँच (Scope)&lt;/h2&gt;
+&lt;p&gt;फ़ंक्शन के &lt;b&gt;अंदर&lt;/b&gt; बने वेरिएबल सिर्फ फ़ंक्शन के भीतर जीते हैं। फ़ंक्शन खत्म होते ही वे मिट जाते हैं। इन्हें &lt;b&gt;लोकल (Local)&lt;/b&gt; वेरिएबल कहते हैं।&lt;/p&gt;
+&lt;pre&gt;def make_greeting():
+    message = &quot;नमस्ते&quot;     # लोकल वेरिएबल
+    print(message)
+
+make_greeting()
+print(message)&lt;/pre&gt;
+&lt;span class=&quot;lbl e&quot;&gt;Error&lt;/span&gt;
+&lt;pre class=&quot;err&quot;&gt;नमस्ते
+Traceback (most recent call last):
+  File &quot;practise.py&quot;, line 6, in &amp;lt;module&amp;gt;
+    print(message)
+NameError: name &#x27;message&#x27; is not defined&lt;/pre&gt;
+
+&lt;figure&gt;
+&lt;svg viewBox=&quot;0 0 700 270&quot; width=&quot;700&quot; role=&quot;img&quot; aria-label=&quot;लोकल और ग्लोबल पहुँच&quot;&gt;
+&lt;g font-size=&quot;17&quot; text-anchor=&quot;middle&quot;&gt;
+&lt;rect x=&quot;20&quot; y=&quot;15&quot; width=&quot;660&quot; height=&quot;240&quot; rx=&quot;14&quot; fill=&quot;#f9fbf9&quot; stroke=&quot;#1b4d2e&quot; stroke-width=&quot;3&quot;/&gt;
+&lt;text x=&quot;130&quot; y=&quot;42&quot; font-weight=&quot;bold&quot; fill=&quot;#1b4d2e&quot;&gt;बाहर की दुनिया (Global)&lt;/text&gt;
+&lt;text x=&quot;350&quot; y=&quot;78&quot; font-family=&quot;monospace&quot; font-size=&quot;18&quot;&gt;site_name = &quot;निशांत सॉफ्टवेयर्स&quot;&lt;/text&gt;
+&lt;rect x=&quot;60&quot; y=&quot;95&quot; width=&quot;580&quot; height=&quot;140&quot; rx=&quot;12&quot; fill=&quot;#dcfce7&quot; stroke=&quot;#16a34a&quot; stroke-width=&quot;3&quot;/&gt;
+&lt;text x=&quot;200&quot; y=&quot;122&quot; font-weight=&quot;bold&quot; fill=&quot;#15803d&quot;&gt;फ़ंक्शन के अंदर (Local)&lt;/text&gt;
+&lt;text x=&quot;350&quot; y=&quot;160&quot; font-family=&quot;monospace&quot; font-size=&quot;18&quot;&gt;message = &quot;नमस्ते&quot;&lt;/text&gt;
+&lt;text x=&quot;350&quot; y=&quot;190&quot; font-size=&quot;15&quot; fill=&quot;#15803d&quot;&gt;भीतर से बाहर वाला site_name दिखता है ✓&lt;/text&gt;
+&lt;text x=&quot;350&quot; y=&quot;218&quot; font-size=&quot;15&quot; fill=&quot;#b91c1c&quot;&gt;बाहर से भीतर वाला message नहीं दिखता ✗&lt;/text&gt;
+&lt;/g&gt;
+&lt;/svg&gt;
+&lt;figcaption&gt;अंदर वाला बाहर का देख सकता है, पर बाहर वाला अंदर का नहीं।&lt;/figcaption&gt;
+&lt;/figure&gt;
+
+&lt;div class=&quot;box good&quot;&gt;&lt;b class=&quot;t&quot;&gt;आदत&lt;/b&gt;फ़ंक्शन को जो चाहिए, वह &lt;b&gt;पैरामीटर&lt;/b&gt; से भेजिए और नतीजा &lt;code&gt;return&lt;/code&gt; से लीजिए। बाहर के वेरिएबल पर निर्भर रहने वाला फ़ंक्शन आगे चलकर गड़बड़ पैदा करता है।&lt;/div&gt;
+
+&lt;!-- ============ 8 ============ --&gt;
+&lt;h2&gt;8. फ़ंक्शन को मॉड्यूल में रखना&lt;/h2&gt;
+&lt;p&gt;फ़ंक्शन अलग फ़ाइल में रखे जा सकते हैं। ऐसी &lt;code&gt;.py&lt;/code&gt; फ़ाइल को &lt;b&gt;मॉड्यूल (Module)&lt;/b&gt; कहते हैं। इससे मुख्य प्रोग्राम छोटा और साफ़ रहता है, और वही फ़ंक्शन कई प्रोग्रामों में इस्तेमाल हो सकते हैं।&lt;/p&gt;
+
+&lt;p&gt;&lt;b&gt;फ़ाइल 1:&lt;/b&gt; &lt;code&gt;pizza.py&lt;/code&gt;&lt;/p&gt;
+&lt;pre&gt;def make_pizza(size, *toppings):
+    &quot;&quot;&quot;पिज़्ज़ा का सार छापता है।&quot;&quot;&quot;
+    print(f&quot;\n{size} इंच का पिज़्ज़ा:&quot;)
+    for topping in toppings:
+        print(f&quot;- {topping}&quot;)&lt;/pre&gt;
+&lt;p&gt;&lt;b&gt;फ़ाइल 2:&lt;/b&gt; &lt;code&gt;making_pizzas.py&lt;/code&gt; (उसी फ़ोल्डर में)&lt;/p&gt;
+&lt;pre&gt;import pizza
+
+pizza.make_pizza(16, &#x27;pepperoni&#x27;)
+pizza.make_pizza(12, &#x27;mushrooms&#x27;, &#x27;green peppers&#x27;, &#x27;extra cheese&#x27;)&lt;/pre&gt;
+
+&lt;figure&gt;
+&lt;svg viewBox=&quot;0 0 700 190&quot; width=&quot;700&quot; role=&quot;img&quot; aria-label=&quot;मॉड्यूल इम्पोर्ट&quot;&gt;
+&lt;defs&gt;&lt;marker id=&quot;g6&quot; markerWidth=&quot;10&quot; markerHeight=&quot;10&quot; refX=&quot;8&quot; refY=&quot;5&quot; orient=&quot;auto&quot;&gt;&lt;path d=&quot;M0,0 L10,5 L0,10 z&quot; fill=&quot;#475569&quot;/&gt;&lt;/marker&gt;&lt;/defs&gt;
+&lt;g font-size=&quot;17&quot; text-anchor=&quot;middle&quot;&gt;
+&lt;rect x=&quot;20&quot; y=&quot;40&quot; width=&quot;240&quot; height=&quot;100&quot; rx=&quot;12&quot; fill=&quot;#fef3c7&quot; stroke=&quot;#f59e0b&quot; stroke-width=&quot;3&quot;/&gt;
+&lt;text x=&quot;140&quot; y=&quot;75&quot; font-weight=&quot;bold&quot;&gt;pizza.py&lt;/text&gt;&lt;text x=&quot;140&quot; y=&quot;105&quot; font-family=&quot;monospace&quot; font-size=&quot;15&quot;&gt;def make_pizza(...)&lt;/text&gt;&lt;text x=&quot;140&quot; y=&quot;127&quot; font-size=&quot;13&quot; fill=&quot;#475569&quot;&gt;मॉड्यूल (फ़ंक्शनों की पेटी)&lt;/text&gt;
+&lt;line x1=&quot;260&quot; y1=&quot;90&quot; x2=&quot;430&quot; y2=&quot;90&quot; stroke=&quot;#475569&quot; stroke-width=&quot;3&quot; marker-end=&quot;url(#g6)&quot;/&gt;
+&lt;text x=&quot;345&quot; y=&quot;80&quot; font-family=&quot;monospace&quot; font-size=&quot;15&quot; fill=&quot;#1d4ed8&quot;&gt;import pizza&lt;/text&gt;
+&lt;rect x=&quot;435&quot; y=&quot;40&quot; width=&quot;245&quot; height=&quot;100&quot; rx=&quot;12&quot; fill=&quot;#dbeafe&quot; stroke=&quot;#3b82f6&quot; stroke-width=&quot;3&quot;/&gt;
+&lt;text x=&quot;557&quot; y=&quot;75&quot; font-weight=&quot;bold&quot;&gt;making_pizzas.py&lt;/text&gt;&lt;text x=&quot;557&quot; y=&quot;105&quot; font-family=&quot;monospace&quot; font-size=&quot;15&quot;&gt;pizza.make_pizza(...)&lt;/text&gt;&lt;text x=&quot;557&quot; y=&quot;127&quot; font-size=&quot;13&quot; fill=&quot;#475569&quot;&gt;मुख्य प्रोग्राम&lt;/text&gt;
+&lt;/g&gt;
+&lt;/svg&gt;
+&lt;figcaption&gt;मॉड्यूल की फ़ाइल में फ़ंक्शन रहते हैं, और मुख्य फ़ाइल उन्हें &lt;code&gt;import&lt;/code&gt; करके इस्तेमाल करती है।&lt;/figcaption&gt;
+&lt;/figure&gt;
+
+&lt;h3&gt;इम्पोर्ट के पाँच तरीके&lt;/h3&gt;
+&lt;table&gt;
+&lt;tr&gt;&lt;th&gt;तरीका&lt;/th&gt;&lt;th&gt;कैसे बुलाएँ&lt;/th&gt;&lt;th&gt;कब&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;code&gt;import pizza&lt;/code&gt;&lt;/td&gt;&lt;td&gt;&lt;code&gt;pizza.make_pizza(...)&lt;/code&gt;&lt;/td&gt;&lt;td&gt;सबसे साफ़ और सुरक्षित। पता रहता है फ़ंक्शन कहाँ से आया&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;code&gt;from pizza import make_pizza&lt;/code&gt;&lt;/td&gt;&lt;td&gt;&lt;code&gt;make_pizza(...)&lt;/code&gt;&lt;/td&gt;&lt;td&gt;सिर्फ एक फ़ंक्शन चाहिए&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;code&gt;from pizza import make_pizza, other&lt;/code&gt;&lt;/td&gt;&lt;td&gt;सीधे नाम से&lt;/td&gt;&lt;td&gt;कुछ फ़ंक्शन चाहिए&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;code&gt;from pizza import make_pizza as mp&lt;/code&gt;&lt;/td&gt;&lt;td&gt;&lt;code&gt;mp(...)&lt;/code&gt;&lt;/td&gt;&lt;td&gt;नाम लंबा हो या टकराए&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;code&gt;import pizza as p&lt;/code&gt;&lt;/td&gt;&lt;td&gt;&lt;code&gt;p.make_pizza(...)&lt;/code&gt;&lt;/td&gt;&lt;td&gt;मॉड्यूल का नाम लंबा हो&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;
+&lt;div class=&quot;box bad&quot;&gt;&lt;b class=&quot;t&quot;&gt;तारे वाला इम्पोर्ट: बचिए&lt;/b&gt;&lt;code&gt;from pizza import *&lt;/code&gt; सब कुछ ले आता है। पर तब पता नहीं चलता कौन-सा नाम कहाँ से आया, और आपके अपने ना���ों से टकराने का ख़तरा रहता है।&lt;/div&gt;
+
+&lt;h3&gt;Python का अपना मॉड्यूल: &lt;code&gt;random&lt;/code&gt;&lt;/h3&gt;
+&lt;pre&gt;import random
+print(random.randint(1, 6))        # 1 से 6 के बीच कोई भी संख्या
+print(random.choice([&#x27;लाल&#x27;, &#x27;हरा&#x27;, &#x27;नीला&#x27;]))&lt;/pre&gt;
+&lt;p&gt;Python के साथ आने वाले ऐसे सैकड़ों मॉड्यूल को &lt;b&gt;स्टैंडर्ड लाइब्रेरी&lt;/b&gt; कहते हैं, और उनके बारे में आगे अलग पाठ है।&lt;/p&gt;
+
+&lt;h2&gt;9. फ़ंक्शन लिखने की शैली&lt;/h2&gt;
+&lt;table&gt;
+&lt;tr&gt;&lt;th&gt;नियम&lt;/th&gt;&lt;th&gt;उदाहरण&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;नाम सार्थक, छोटे अक्षर और &lt;code&gt;_&lt;/code&gt;&lt;/td&gt;&lt;td&gt;&lt;code&gt;get_formatted_name&lt;/code&gt;, &lt;code&gt;f1&lt;/code&gt; नहीं&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;हर फ़ंक्शन में डॉकस्ट्रिंग&lt;/td&gt;&lt;td&gt;&lt;code&gt;&quot;&quot;&quot;काम का एक वाक्य।&quot;&quot;&quot;&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;डिफ़ॉल्ट में &lt;code&gt;=&lt;/code&gt; के आसपास space नहीं&lt;/td&gt;&lt;td&gt;&lt;code&gt;def f(a, b=5)&lt;/code&gt;, और बुलाते समय &lt;code&gt;f(1, b=2)&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;दो फ़ंक्शन के बीच दो खाली लाइनें&lt;/td&gt;&lt;td&gt;फ़ंक्शन अलग से दिखते हैं&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;सारे &lt;code&gt;import&lt;/code&gt; फ़ाइल के शुरू में&lt;/td&gt;&lt;td&gt;ऊपर एक ही जगह&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;एक फ़ंक्शन, एक काम&lt;/td&gt;&lt;td&gt;छापना और हिसाब, अलग फ़ंक्शन में&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;
+
+&lt;div class=&quot;ex&quot;&gt;&lt;h4&gt;अभ्यास 6&lt;/h4&gt;
+&lt;ol&gt;
+&lt;li&gt;अपने किसी पुराने प्रोग्राम को फ़ंक्शन में तोड़िए। हर फ़ंक्शन में डॉकस्ट्रिंग लिखिए।&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;my_tools.py&lt;/code&gt; मॉड्यूल बनाइए जिसमें &lt;code&gt;square(n)&lt;/code&gt; और &lt;code&gt;cube(n)&lt;/code&gt; हों। दूसरी फ़ाइल से उन्हें पाँचों तरीकों से इम्पोर्ट कीजिए (तारे वाले को छोड़कर चार)।&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;random.randint()&lt;/code&gt; से पासा फेंकने वाला फ़ंक्शन &lt;code&gt;roll_die()&lt;/code&gt; बनाइए।&lt;/li&gt;
+&lt;/ol&gt;&lt;/div&gt;
+
+&lt;h2&gt;सारांश&lt;/h2&gt;
+&lt;table&gt;
+&lt;tr&gt;&lt;th&gt;विषय&lt;/th&gt;&lt;th&gt;याद रखने की बात&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;बनाना&lt;/td&gt;&lt;td&gt;&lt;code&gt;def नाम(पैरामीटर):&lt;/code&gt; और भीतर इंडेंट&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;बुलाना&lt;/td&gt;&lt;td&gt;&lt;code&gt;नाम(आर्गुमेंट)&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;आर्गुमेंट&lt;/td&gt;&lt;td&gt;क्रम से, नाम से, डिफ़ॉल्ट&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;code&gt;return&lt;/code&gt;&lt;/td&gt;&lt;td&gt;वैल्यू वापस देता है और फ़ंक्शन को खत्म करता है&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;code&gt;*args&lt;/code&gt;, &lt;code&gt;**kwargs&lt;/code&gt;&lt;/td&gt;&lt;td&gt;टपल और डिक्शनरी&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Scope&lt;/td&gt;&lt;td&gt;फ़ंक्शन के भीतर के वेरिएबल बाहर नहीं दिखते&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;मॉड्यूल&lt;/td&gt;&lt;td&gt;&lt;code&gt;.py&lt;/code&gt; फ़ाइल, &lt;code&gt;import&lt;/code&gt; से इस्तेमाल&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;
+
+&lt;div class=&quot;box good&quot;&gt;&lt;b class=&quot;t&quot;&gt;अगला पाठ&lt;/b&gt;क्लास (Classes): वस्तुएँ बनाना और ऑब्जेक्ट-ओरिएंटेड प्रोग्रामिंग&lt;/div&gt;
+
+&lt;/div&gt;&lt;script&gt;(function(){function send(){parent.postMessage({type:&#x27;chapter-height&#x27;,height:document.documentElement.scrollHeight},&#x27;*&#x27;);}window.addEventListener(&#x27;load&#x27;,send);window.addEventListener(&#x27;resize&#x27;,send);if(window.ResizeObserver){new ResizeObserver(send).observe(document.body);}setInterval(send,500);})();&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox" style="width:100%;height:600px;border:0"></iframe><section class="mt-8 px-2"><h2 class="mb-3 text-lg font-bold">कमेंट</h2><ul class="mb-6 space-y-3"><li class="text-gray-500">अभी कोई कमेंट नहीं</li></ul><button class="rounded bg-blue-700 px-5 py-2 font-semibold text-white">कमेंट के लिए Google से लॉगिन करें</button></section></main><!--$--><!--/$--><footer class="mt-16 bg-gray-900 text-gray-300"><div class="mx-auto grid max-w-6xl gap-8 px-6 py-10 md:grid-cols-3"><div><h3 class="mb-3 text-lg font-bold text-white">निशांत सॉफ्टवेयर्स</h3><p class="text-sm leading-7">हिंदी में गणित, कंप्यूटर और एक्सेल सीखें।</p></div><div><h3 class="mb-3 text-lg font-bold text-white">संपर्क</h3><ul class="space-y-2 text-sm"><li><a href="tel:+919996865069" class="hover:text-white">9996865069</a></li><li><a href="https://wa.me/919996865069" target="_blank" rel="noopener noreferrer" class="hover:text-white">WhatsApp</a></li><li><a href="mailto:prasad.kamta@gmail.com" class="hover:text-white">prasad.kamta@gmail.com</a></li></ul></div><div><h3 class="mb-3 text-lg font-bold text-white">पता</h3><address class="text-sm not-italic leading-7">तिवारी भवन, ग्रामः गहरपुर,<br/>पोस्टः पुआरीकलां-221202,<br/>वाराणसी, उत्तर प्रदेश, भारत</address></div></div><div class="border-t border-gray-700 px-6 py-6 text-center text-sm"><p>© 2026 निशांत सॉफ्टवेयर्स। सर्वाधिकार सुरक्षित।</p></div></footer><script id="_R_">(globalThis["TURBOPACK"] || (globalThis["TURBOPACK"] = [])).push({"otherChunks":["static/chunks/0uk63h0tuavo5.js","static/chunks/3udjzrxbvyztg.js","static/chunks/3lbm-r_1xmrrq.js","static/chunks/2qqsz3buwhjsm.js"],"runtimeModuleIds":[94553]});</script><script src="/_next/static/chunks/0uk63h0tuavo5.js" async=""></script><script>(self.__next_f=self.__next_f||[]).push([0])</script><script>self.__next_f.push([1,"1:\"$Sreact.fragment\"\n2:\"/_next/static/chunks/2vv8g_cw36x22.js\"\n3:I[9489,[\"$2\"],\"default\"]\n4:I[39756,[\"$2\"],\"default\"]\n5:I[37457,[\"$2\"],\"default\"]\n6:I[21069,[\"$2\"],\"default\"]\n7:I[54576,[\"$2\"],\"GoogleAnalytics\"]\nd:I[97367,[\"$2\"],\"OutletBoundary\"]\ne:\"$Sreact.suspense\"\n10:\"ViewportBoundary\"\n11:I[97367,[\"$2\"],\"$10\"]\n13:\"MetadataBoundary\"\n14:I[97367,[\"$2\"],\"$13\"]\n16:I[68027,[\"$2\"],\"default\",1]\n:HL[\"/_next/static/chunks/18ol4zjto7ugx.css\",\"style\"]\n:HL[\"/_next/static/media/896f877212e69066-s.p.1rzgyqoc5r_1p.woff2\",\"font\",{\"crossOrigin\":\"\",\"type\":\"font/woff2\"}]\n:HL[\"/_next/static/media/a582cd8757547b1f-s.p.2oqonvbxcl6a7.woff2\",\"font\",{\"crossOrigin\":\"\",\"type\":\"font/woff2\"}]\n9:X\nb:[[\"children\",{\"s\":\"__PAGE__\",\"h\":512,\"d\":{\"r\":[\"$\",\"$1\",\"c\",{\"children\":[\"$Lc\",[[\"$\",\"script\",\"script-0\",{\"src\":\"/_next/static/chunks/2rj8j0b4m1rtv.js\",\"async\":true,\"nonce\":\"$undefined\"}],[\"$\",\"script\",\"script-1\",{\"src\":\"/_next/static/chunks/3-65535pun1c4.js\",\"async\":true,\"nonce\":\"$undefined\"}]],[\"$\",\"$Ld\",null,{\"children\":[\"$\",\"$e\",null,{\"name\":\"Next.MetadataOutlet\",\"children\":\"$@f\"}]}]]}],\"p\":false,\"v\":null}}]]\na:[[\"children\",{\"s\":{\"n\":\"slug\",\"t\":\"d\",\"k\":\"adhyaaya-6-defining-functions-20261215131944\",\"s\":[]},\"h\":66048,\"d\":{\"r\":[\"$\",\"$1\",\"c\",{\"children\":[null,[\"$\",\"$L4\",null,{\"parallelRouterKey\":\"children\",\"error\":\"$undefined\",\"errorStyles\":\"$undefined\",\"errorScripts\":\"$undefined\",\"template\":[\"$\",\"$L5\",null,{}],\"templateStyles\":\"$undefined\",\"templateScripts\":\"$undefined\",\"notFound\":\"$undefined\",\"forbidden\":\"$undefined\",\"unauthorized\":\"$undefined\"}]]}],\"p\":false,\"v\":\"$9\"},\"c\":\"$Qb\"}]]\n8:[[\"children\",{\"s\":\"chapter\",\"h\":131584,\"d\":{\"r\":[\"$\",\"$1\",\"c\",{\"children\":[null,[\"$\",\"$L4\",null,{\"parallelRouterKey\":\"children\",\"error\":\"$undefined\",\"errorStyles\":\"$undefined\",\"errorScripts\":\"$undefined\",\"template\":[\"$\",\"$L5\",null,{}],\"templateStyles\":\"$undefined\",\"templateScripts\":\"$undefined\",\"notFound\":\"$undefined\",\"forbidden\":\"$undefined\",\"unauthorized\":\"$undefined\"}]]}],\"p\":false,\"v\":\"$9\"},\"c\":\"$Qa\"}]]\n0:{\"P\":null,\"c\":[\"\",\"chapter\",\"adhyaaya-6-defining-functions-20261215131944\"],\"q\":\"\",\"i\":false,\"t\":{\"t\":{\"s\":\"\",\"h\":131600,\"d\":{\"r\":[\"$\",\"$1\",\"c\",{\"children\":[[[\"$\",\"link\",\"0\",{\"rel\":\"stylesheet\",\"href\":\"/_next/static/chunks/18ol4zjto7ugx.css\",\"precedence\":\"next\",\"crossOrigin\":\"$undefined\",\"nonce\":\"$undefined\"}],[\"$\",\"script\",\"script-0\",{\"src\":\"/_next/static/chunks/2vv8g_cw36x22.js\",\"async\":true,\"nonce\":\"$undefined\"}]],[\"$\",\"html\",null,{\"lang\":\"hi\",\"className\":\"x2d0LG_className\",\"children\":[[\"$\",\"body\",null,{\"className\":\"bg-white text-gray-900 min-h-screen\",\"children\":[[\"$\",\"$L3\",null,{}],[\"$\",\"$L4\",null,{\"parallelRouterKey\":\"children\",\"error\":\"$undefined\",\"errorStyles\":\"$undefined\",\"errorScripts\":\"$undefined\",\"template\":[\"$\",\"$L5\",null,{}],\"templateStyles\":\"$undefined\",\"templateScripts\":\"$undefined\",\"notFound\":[[[\"$\",\"title\",null,{\"children\":\"404: This page could not be found.\"}],[\"$\",\"div\",null,{\"style\":{\"fontFamily\":\"system-ui,\\\"Segoe UI\\\",Roboto,Helvetica,Arial,sans-serif,\\\"Apple Color Emoji\\\",\\\"Segoe UI Emoji\\\"\",\"height\":\"100vh\",\"textAlign\":\"center\",\"display\":\"flex\",\"flexDirection\":\"column\",\"alignItems\":\"center\",\"justifyContent\":\"center\"},\"children\":[\"$\",\"div\",null,{\"children\":[[\"$\",\"style\",null,{\"dangerouslySetInnerHTML\":{\"__html\":\"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}\"}}],[\"$\",\"h1\",null,{\"className\":\"next-error-h1\",\"style\":{\"display\":\"inline-block\",\"margin\":\"0 20px 0 0\",\"padding\":\"0 23px 0 0\",\"fontSize\":24,\"fontWeight\":500,\"verticalAlign\":\"top\",\"lineHeight\":\"49px\"},\"children\":404}],[\"$\",\"div\",null,{\"style\":{\"display\":\"inline-block\"},\"children\":[\"$\",\"h2\",null,{\"style\":{\"fontSize\":14,\"fontWeight\":400,\"lineHeight\":\"49px\",\"margin\":0},\"children\":\"This page could not be found.\"}]}]]}]}]],[]],\"forbidden\":\"$undefined\",\"unauthorized\":\"$undefined\"}],[\"$\",\"footer\",null,{\"className\":\"mt-16 bg-gray-900 text-gray-300\",\"children\":[[\"$\",\"div\",null,{\"className\":\"mx-auto grid max-w-6xl gap-8 px-6 py-10 md:grid-cols-3\",\"children\":[[\"$\",\"div\",null,{\"children\":[[\"$\",\"h3\",null,{\"className\":\"mb-3 text-lg font-bold text-white\",\"children\":\"निशांत सॉफ्टवेयर्स\"}],[\"$\",\"p\",null,{\"className\":\"text-sm leading-7\",\"children\":\"हिंदी में गणित, कंप्यूटर और एक्सेल सीखें।\"}]]}],[\"$\",\"div\",null,{\"children\":[[\"$\",\"h3\",null,{\"className\":\"mb-3 text-lg font-bold text-white\",\"children\":\"संपर्क\"}],[\"$\",\"ul\",null,{\"className\":\"space-y-2 text-sm\",\"children\":[[\"$\",\"li\",null,{\"children\":[\"$\",\"a\",null,{\"href\":\"tel:+919996865069\",\"className\":\"hover:text-white\",\"children\":\"9996865069\"}]}],[\"$\",\"li\",null,{\"children\":[\"$\",\"a\",null,{\"href\":\"https://wa.me/919996865069\",\"target\":\"_blank\",\"rel\":\"noopener noreferrer\",\"className\":\"hover:text-white\",\"children\":\"WhatsApp\"}]}],[\"$\",\"li\",null,{\"children\":[\"$\",\"a\",null,{\"href\":\"mailto:prasad.kamta@gmail.com\",\"className\":\"hover:text-white\",\"children\":\"prasad.kamta@gmail.com\"}]}]]}]]}],[\"$\",\"div\",null,{\"children\":[[\"$\",\"h3\",null,{\"className\":\"mb-3 text-lg font-bold text-white\",\"children\":\"पता\"}],[\"$\",\"address\",null,{\"className\":\"text-sm not-italic leading-7\",\"children\":[\"तिवारी भवन, ग्रामः गहरपुर,\",[\"$\",\"br\",null,{}],\"पोस्टः पुआरीकलां-221202,\",[\"$\",\"br\",null,{}],\"वाराणसी, उत्तर प्रदेश, भारत\"]}]]}]]}],[\"$\",\"div\",null,{\"className\":\"border-t border-gray-700 px-6 py-6 text-center text-sm\",\"children\":[[\"$\",\"$L6\",null,{}],[\"$\",\"p\",null,{\"children\":\"© 2026 निशांत सॉफ्टवेयर्स। सर्वाधिकार सुरक्षित।\"}]]}]]}]]}],[\"$\",\"$L7\",null,{\"gaId\":\"G-FKX0BH3EQ5\"}]]}]]}],\"p\":false,\"v\":null},\"c\":\"$Q8\"},\"h\":{\"r\":[\"$\",\"$1\",\"h\",{\"children\":[null,[\"$\",\"$L11\",null,{\"children\":\"$L12\"}],[\"$\",\"$L14\",null,{\"children\":[[\"$\",\"div\",null,{\"hidden\":true,\"children\":[\"$\",\"$e\",null,{\"name\":\"Next.Metadata\",\"children\":\"$L15\"}]}],null]}],[\"$\",\"meta\",null,{\"name\":\"next-size-adjust\",\"content\":\"\"}]]}],\"p\":false,\"v\":null}},\"m\":\"$undefined\",\"G\":[\"$16\",[[\"$\",\"link\",\"0\",{\"rel\":\"stylesheet\",\"href\":\"/_next/static/chunks/18ol4zjto7ugx.css\",\"precedence\":\"next\",\"crossOrigin\":\"$undefined\",\"nonce\":\"$undefined\"}]]],\"S\":true,\"r\":\"$undefined\",\"s\":\"$undefined\",\"a\":\"$undefined\",\"l\":\"$undefined\",\"p\":\"$undefined\",\"d\":\"$undefined\",\"b\":\"Flmbmg3OXvG_pCIpDefyA\"}\n17:\"/_next/static/chunks/2rj8j0b4m1rtv.js\"\n18:\"/_next/static/chunks/3-65535pun1c4.js\"\n19:I[23004,[\"$2\",\"$17\",\"$18\"],\"default\"]\n9:C\n1a:Tb0fd,\u003cstyle\u003e\n.nsw{font-family:inherit;font-size:21px;line-height:1.9;color:#1f2937}\n.nsw h2{font-size:1.5em;color:#1b4d2e;border-bottom:4px solid #1b4d2e;padding-bottom:6px;margin-top:2.2em}\n.nsw h3{font-size:1.25em;color:#1b4d2e;margin-top:1.7em}\n.nsw code{background:#eef2ee;padding:1px 7px;border-radius:4px;font-family:Consolas,\"Courier New\",monospace;font-size:.95em}\n.nsw pre{background:#f6f8f6;border:1px solid #cfd8cf;border-left:6px solid #1b4d2e;border-radius:8px;padding:14px 16px;overflow-x:auto;font-family:Consolas,\"Courier New\",monospace;font-size:.95em;line-height:1.65;margin:12px 0}\n.nsw pre.out{background:#ecfdf3;border-left-color:#16a34a}\n.nsw pre.err{background:#fff1f0;border-left-color:#dc2626}\n.nsw .lbl{display:inline-block;font-size:.8em;font-weight:bold;color:#fff;background:#1b4d2e;padding:1px 12px;border-radius:12px;margin-top:6px}\n.nsw .lbl.o{background:#16a34a}.nsw .lbl.e{background:#dc2626}\n.nsw table{border-collapse:collapse;width:100%;margin:14px 0;background:#fff;border:1px solid #cfd8cf}\n.nsw th{background:#1b4d2e;color:#fff;text-align:left;padding:10px 14px}\n.nsw td{padding:10px 14px;border-top:1px solid #dbe4db;vertical-align:top}\n.nsw tr:nth-child(even) td{background:#f3f8f3}\n.nsw .box{border-radius:10px;padding:14px 18px;margin:16px 0;border:1px solid}\n.nsw .info{background:#dbeafe;border-color:#93c5fd}\n.nsw .warn{background:#fef3c7;border-color:#fcd34d}\n.nsw .good{background:#dcfce7;border-color:#86efac}\n.nsw .bad{background:#fee2e2;border-color:#fca5a5}\n.nsw .box b.t{display:block;margin-bottom:4px}\n.nsw figure{margin:18px 0;text-align:center;background:#f9fbf9;border:1px solid #cfd8cf;border-radius:10px;padding:12px}\n.nsw figure svg{max-width:100%;height:auto}\n.nsw figcaption{font-size:.85em;color:#4b5563;margin-top:6px}\n.nsw .toc{background:#f3f8f3;border:1px solid #cfd8cf;border-radius:10px;padding:10px 24px}\n.nsw .ex{background:#fffbeb;border:2px dashed #f59e0b;border-radius:10px;padding:10px 20px;margin:16px 0}\n.nsw .ex h4{margin:0 0 6px;color:#b45309;font-size:1.1em}\n.nsw .hl-r{background:#fecaca;padding:0 3px;border-radius:3px}\n.nsw .hl-b{background:#bfdbfe;padding:0 3px;border-radius:3px}\n.nsw .hl-g{background:#bbf7d0;padding:0 3px;border-radius:3px}\n\u003c/style\u003e\n\u003cdiv class=\"nsw\"\u003e\n\n\u003cdiv class=\"box info\"\u003e\u003cb class=\"t\"\u003eयह पाठ किस आधार पर है\u003c/b\u003e\nPython की अधिकृत Tutorial (docs.python.org/3/tutorial) के अध्याय 4.7 (Defining Functions), 4.8 (More on Defining Functions) और अध्याय 6 (Modules) तथा Eric Matthes की \u003ci\u003ePython Crash Course\u003c/i\u003e के विषय-क्रम पर आधारित है। यह अनुवाद नहीं, लिप्यंतरण है। व्याख्या, उदाहरण और अभ्यास नए लिखे गए हैं।\u003c/div\u003e\n\n\u003ch2\u003eइस पाठ में क्या सीखेंगे\u003c/h2\u003e\n\u003cdiv class=\"toc\"\u003e\u003col\u003e\n\u003cli\u003eफ़ंक्शन (Function) क्या है और क्यों\u003c/li\u003e\n\u003cli\u003eपैरामीटर (Parameter) और आर्गुमेंट (Argument)\u003c/li\u003e\n\u003cli\u003eआर्गुमेंट भेजने के तरीके\u003c/li\u003e\n\u003cli\u003ereturn: फ़ंक्शन से वैल्यू वापस पाना\u003c/li\u003e\n\u003cli\u003eफ़ंक्शन में लिस्ट भेजना\u003c/li\u003e\n\u003cli\u003eकितने भी आर्गुमेंट: *args और **kwargs\u003c/li\u003e\n\u003cli\u003eवेरिएबल की पहुँच (Scope)\u003c/li\u003e\n\u003cli\u003eफ़ंक्शन को मॉड्यूल में रखना\u003c/li\u003e\n\u003cli\u003eफ़ंक्शन लिखने की शैली\u003c/li\u003e\n\u003c/ol\u003e\u003c/div\u003e\n\n\u003c!-- ============ 1 ============ --\u003e\n\u003ch2\u003e1. फ़ंक्शन (Function) क्या है\u003c/h2\u003e\n\u003cp\u003eफ़ंक्शन कोड के उस टुकड़े का \u003cb\u003eनाम\u003c/b\u003e है जो एक खास काम करता है। एक बार लिखिए, और जितनी बार चाहिए उतनी बार उसका नाम लेकर चला लीजिए। हम पहले ही \u003ccode\u003eprint()\u003c/code\u003e, \u003ccode\u003elen()\u003c/code\u003e, \u003ccode\u003einput()\u003c/code\u003e जैसे फ़ंक्शन इस्तेमाल करते आए हैं। अब अपने फ़ंक्शन बनाएँगे।\u003c/p\u003e\n\u003cpre\u003edef greet_user():\n    \"\"\"सादा अभिवादन दिखाता है।\"\"\"\n    print(\"नमस्ते!\")\n\ngreet_user()\ngreet_user()\u003c/pre\u003e\n\u003cspan class=\"lbl o\"\u003eआउटपुट (Output)\u003c/span\u003e\n\u003cpre class=\"out\"\u003eनमस्ते!\nनमस्ते!\u003c/pre\u003e\n\n\u003cfigure\u003e\n\u003csvg viewBox=\"0 0 700 200\" width=\"700\" role=\"img\" aria-label=\"फ़ंक्शन की बनावट\"\u003e\n\u003crect x=\"20\" y=\"20\" width=\"660\" height=\"160\" rx=\"12\" fill=\"#f6f8f6\" stroke=\"#cfd8cf\" stroke-width=\"2\"/\u003e\n\u003cg font-size=\"21\" font-family=\"monospace\"\u003e\n\u003ctext x=\"45\" y=\"60\"\u003e\u003ctspan fill=\"#dc2626\" font-weight=\"bold\"\u003edef\u003c/tspan\u003e \u003ctspan fill=\"#2563eb\" font-weight=\"bold\"\u003egreet_user\u003c/tspan\u003e\u003ctspan fill=\"#16a34a\" font-weight=\"bold\"\u003e()\u003c/tspan\u003e:\u003c/text\u003e\n\u003ctext x=\"85\" y=\"95\" fill=\"#6b7280\"\u003e\"\"\"सादा अभिवादन दिखाता है।\"\"\"\u003c/text\u003e\n\u003ctext x=\"85\" y=\"130\"\u003eprint(\"नमस्ते!\")\u003c/text\u003e\n\u003ctext x=\"45\" y=\"168\" fill=\"#b45309\"\u003egreet_user()   ← बुलाना (call)\u003c/text\u003e\n\u003c/g\u003e\n\u003cg font-size=\"15\"\u003e\n\u003ctext x=\"470\" y=\"52\" fill=\"#dc2626\" font-weight=\"bold\"\u003e← def: फ़ंक्शन बनाओ\u003c/text\u003e\n\u003ctext x=\"470\" y=\"75\" fill=\"#2563eb\" font-weight=\"bold\"\u003e← नाम\u003c/text\u003e\n\u003ctext x=\"470\" y=\"98\" fill=\"#16a34a\" font-weight=\"bold\"\u003e← कोष्ठक और कोलन ज़रूरी\u003c/text\u003e\n\u003ctext x=\"470\" y=\"128\" fill=\"#475569\"\u003e← 4 spaces अंदर: फ़ंक्शन की देह\u003c/text\u003e\n\u003c/g\u003e\n\u003c/svg\u003e\n\u003cfigcaption\u003e\u003ccode\u003edef\u003c/code\u003e से फ़ंक्शन बनता है, और नाम के साथ कोष्ठक लगाने से चलता है।\u003c/figcaption\u003e\n\u003c/figure\u003e\n\n\u003ctable\u003e\n\u003ctr\u003e\u003cth\u003eहिस्सा\u003c/th\u003e\u003cth\u003eमतलब\u003c/th\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003e\u003ccode\u003edef\u003c/code\u003e\u003c/td\u003e\u003ctd\u003e\"define\" यानी परिभाषित करो। Python को बताता है कि फ़ंक्शन बन रहा है।\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003e\u003ccode\u003egreet_user\u003c/code\u003e\u003c/td\u003e\u003ctd\u003eफ़ंक्शन का नाम। छोटे अक्षर और \u003ccode\u003e_\u003c/code\u003e से।\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003e\u003ccode\u003e()\u003c/code\u003e\u003c/td\u003e\u003ctd\u003eकोष्ठक। इनके अंदर जानकारी भेजी जाती है।\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003e\u003ccode\u003e\"\"\"...\"\"\"\u003c/code\u003e\u003c/td\u003e\u003ctd\u003e\u003cb\u003eडॉकस्ट्रिंग (Docstring)\u003c/b\u003e: फ़ंक्शन का काम बताने वाला कमेंट।\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003eदेह (Body)\u003c/td\u003e\u003ctd\u003e4 spaces अंदर लिखा कोड, जो फ़ंक्शन चलने पर चलता है।\u003c/td\u003e\u003c/tr\u003e\n\u003c/table\u003e\n\n\u003cdiv class=\"box warn\"\u003e\u003cb class=\"t\"\u003eबनाने से कुछ नहीं चलता\u003c/b\u003e\u003ccode\u003edef\u003c/code\u003e सिर्फ फ़ंक्शन को तैयार करता है। जब तक \u003ccode\u003egreet_user()\u003c/code\u003e लिखकर \u003cb\u003eबुलाएँगे\u003c/b\u003e नहीं, उसकी देह नहीं चलेगी।\u003c/div\u003e\n\n\u003ch3\u003eफ़ंक्शन क्यों\u003c/h3\u003e\n\u003cfigure\u003e\n\u003csvg viewBox=\"0 0 700 220\" width=\"700\" role=\"img\" aria-label=\"फ़ंक्शन एक मशीन की तरह\"\u003e\n\u003cdefs\u003e\u003cmarker id=\"g1\" markerWidth=\"10\" markerHeight=\"10\" refX=\"8\" refY=\"5\" orient=\"auto\"\u003e\u003cpath d=\"M0,0 L10,5 L0,10 z\" fill=\"#475569\"/\u003e\u003c/marker\u003e\u003c/defs\u003e\n\u003cg font-size=\"18\" text-anchor=\"middle\"\u003e\n\u003crect x=\"20\" y=\"70\" width=\"150\" height=\"70\" rx=\"12\" fill=\"#dbeafe\" stroke=\"#3b82f6\" stroke-width=\"3\"/\u003e\n\u003ctext x=\"95\" y=\"100\"\u003eइनपुट\u003c/text\u003e\u003ctext x=\"95\" y=\"124\" font-size=\"14\" fill=\"#475569\"\u003eआर्गुमेंट\u003c/text\u003e\n\u003cline x1=\"170\" y1=\"105\" x2=\"225\" y2=\"105\" stroke=\"#475569\" stroke-width=\"3\" marker-end=\"url(#g1)\"/\u003e\n\u003crect x=\"230\" y=\"40\" width=\"240\" height=\"130\" rx=\"16\" fill=\"#1b4d2e\"/\u003e\n\u003ctext x=\"350\" y=\"85\" fill=\"#fff\" font-weight=\"bold\" font-size=\"20\"\u003eफ़ंक्शन\u003c/text\u003e\n\u003ctext x=\"350\" y=\"115\" fill=\"#d1fae5\" font-size=\"15\"\u003eकोई एक काम करता है\u003c/text\u003e\n\u003ctext x=\"350\" y=\"140\" fill=\"#d1fae5\" font-size=\"14\" font-family=\"monospace\"\u003edef नाम(...):\u003c/text\u003e\n\u003cline x1=\"470\" y1=\"105\" x2=\"525\" y2=\"105\" stroke=\"#475569\" stroke-width=\"3\" marker-end=\"url(#g1)\"/\u003e\n\u003crect x=\"530\" y=\"70\" width=\"150\" height=\"70\" rx=\"12\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"3\"/\u003e\n\u003ctext x=\"605\" y=\"100\"\u003eनतीजा\u003c/text\u003e\u003ctext x=\"605\" y=\"124\" font-size=\"14\" fill=\"#475569\"\u003ereturn\u003c/text\u003e\n\u003c/g\u003e\n\u003ctext x=\"350\" y=\"205\" text-anchor=\"middle\" font-size=\"16\" fill=\"#475569\"\u003eजैसे आटा चक्की: अनाज डालिए, आटा निकलता है। चक्की के अंदर क्या होता है, आपको देखना ज़रूरी नहीं।\u003c/text\u003e\n\u003c/svg\u003e\n\u003cfigcaption\u003eफ़ंक्शन को मशीन समझिए: कुछ डालिए, कुछ पाइए।\u003c/figcaption\u003e\n\u003c/figure\u003e\n\u003cul\u003e\n\u003cli\u003e\u003cb\u003eदोहराव खत्म:\u003c/b\u003e एक ही कोड बार-बार लिखना नहीं पड़ता।\u003c/li\u003e\n\u003cli\u003e\u003cb\u003eसुधार आसान:\u003c/b\u003e गलती हो तो एक ही जगह ठीक करनी पड़ती है।\u003c/li\u003e\n\u003cli\u003e\u003cb\u003eपढ़ना आसान:\u003c/b\u003e बड़ा प्रोग्राम छोटे नामधारी टुकड़ों में बँट जाता है।\u003c/li\u003e\n\u003c/ul\u003e\n\n\u003c!-- ============ 2 ============ --\u003e\n\u003ch2\u003e2. पैरामीटर और आर्गुमेंट\u003c/h2\u003e\n\u003cpre\u003edef greet_user(username):\n    \"\"\"नाम लेकर अभिवादन करता है।\"\"\"\n    print(f\"नमस्ते, {username.title()}!\")\n\ngreet_user('ravi')\ngreet_user('sita')\u003c/pre\u003e\n\u003cspan class=\"lbl o\"\u003eआउटपुट\u003c/span\u003e\n\u003cpre class=\"out\"\u003eनमस्ते, Ravi!\nनमस्ते, Sita!\u003c/pre\u003e\n\n\u003cfigure\u003e\n\u003csvg viewBox=\"0 0 700 190\" width=\"700\" role=\"img\" aria-label=\"आर्गुमेंट पैरामीटर में जाता है\"\u003e\n\u003cdefs\u003e\u003cmarker id=\"g2\" markerWidth=\"10\" markerHeight=\"10\" refX=\"8\" refY=\"5\" orient=\"auto\"\u003e\u003cpath d=\"M0,0 L10,5 L0,10 z\" fill=\"#475569\"/\u003e\u003c/marker\u003e\u003c/defs\u003e\n\u003cg font-size=\"21\" font-family=\"monospace\"\u003e\n\u003crect x=\"20\" y=\"20\" width=\"400\" height=\"50\" rx=\"10\" fill=\"#fef3c7\" stroke=\"#f59e0b\" stroke-width=\"3\"/\u003e\n\u003ctext x=\"40\" y=\"53\"\u003edef greet_user(\u003ctspan font-weight=\"bold\" fill=\"#b45309\"\u003eusername\u003c/tspan\u003e):\u003c/text\u003e\n\u003crect x=\"20\" y=\"120\" width=\"400\" height=\"50\" rx=\"10\" fill=\"#dbeafe\" stroke=\"#3b82f6\" stroke-width=\"3\"/\u003e\n\u003ctext x=\"40\" y=\"153\"\u003egreet_user(\u003ctspan font-weight=\"bold\" fill=\"#1d4ed8\"\u003e'ravi'\u003c/tspan\u003e)\u003c/text\u003e\n\u003c/g\u003e\n\u003cpath d=\"M310 118 C310 100 250 90 250 72\" fill=\"none\" stroke=\"#475569\" stroke-width=\"3\" marker-end=\"url(#g2)\"/\u003e\n\u003ctext x=\"440\" y=\"50\" font-size=\"17\" fill=\"#b45309\" font-weight=\"bold\"\u003eपैरामीटर (Parameter)\u003c/text\u003e\n\u003ctext x=\"440\" y=\"72\" font-size=\"14\" fill=\"#475569\"\u003eफ़ंक्शन बनाते समय का नाम\u003c/text\u003e\n\u003ctext x=\"440\" y=\"148\" font-size=\"17\" fill=\"#1d4ed8\" font-weight=\"bold\"\u003eआर्गुमेंट (Argument)\u003c/text\u003e\n\u003ctext x=\"440\" y=\"170\" font-size=\"14\" fill=\"#475569\"\u003eबुलाते समय भेजी वैल्यू\u003c/text\u003e\n\u003c/svg\u003e\n\u003cfigcaption\u003eआर्गुमेंट की वैल्यू पैरामीटर में पहुँच जाती है।\u003c/figcaption\u003e\n\u003c/figure\u003e\n\n\u003cdiv class=\"box info\"\u003e\u003cb class=\"t\"\u003eदो शब्द, एक फ़र्क\u003c/b\u003e\n\u003ctable\u003e\n\u003ctr\u003e\u003cth\u003eपैरामीटर\u003c/th\u003e\u003cth\u003eआर्गुमेंट\u003c/th\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003eफ़ंक्शन की परिभाषा में लिखा नाम\u003c/td\u003e\u003ctd\u003eफ़ंक्शन बुलाते समय भेजी असली वैल्यू\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003e\u003ccode\u003eusername\u003c/code\u003e\u003c/td\u003e\u003ctd\u003e\u003ccode\u003e'ravi'\u003c/code\u003e\u003c/td\u003e\u003c/tr\u003e\n\u003c/table\u003e\nलोग दोनों शब्द आपस में बदलकर बोल देते हैं। चिंता मत कीजिए, मतलब समझ में आ जाता है।\u003c/div\u003e\n\n\u003cdiv class=\"ex\"\u003e\u003ch4\u003eअभ्यास 1\u003c/h4\u003e\n\u003col\u003e\n\u003cli\u003e\u003ccode\u003edisplay_message()\u003c/code\u003e फ़ंक्शन बनाइए जो छापे कि इस पाठ में आप क्या सीख रहे हैं। उसे बुलाइए।\u003c/li\u003e\n\u003cli\u003e\u003ccode\u003efavorite_book(title)\u003c/code\u003e बनाइए, जो \"मेरी पसंदीदा किताब ___ है\" छापे। तीन अलग किताबों के साथ बुलाइए।\u003c/li\u003e\n\u003c/ol\u003e\u003c/div\u003e\n\n\u003c!-- ============ 3 ============ --\u003e\n\u003ch2\u003e3. आर्गुमेंट भेजने के तरीके\u003c/h2\u003e\n\n\u003ch3\u003e3.1 क्रम से (Positional Arguments)\u003c/h3\u003e\n\u003cp\u003ePython आर्गुमेंट को \u003cb\u003eक्रम से\u003c/b\u003e पैरामीटर में रखता है। पहला आर्गुमेंट पहले पैरामीटर में, दूसरा दूसरे में।\u003c/p\u003e\n\u003cpre\u003edef describe_pet(animal_type, pet_name):\n    \"\"\"पालतू जानवर की जानकारी छापता है।\"\"\"\n    print(f\"\\nमेरे पास एक {animal_type} है।\")\n    print(f\"उसका नाम {pet_name.title()} है।\")\n\ndescribe_pet('hamster', 'harry')\ndescribe_pet('dog', 'willie')\u003c/pre\u003e\n\u003cspan class=\"lbl o\"\u003eआउटपुट\u003c/span\u003e\n\u003cpre class=\"out\"\u003e\nमेरे पास एक hamster है।\nउ���का नाम Harry है।\n\nमेरे पास एक dog है।\nउसका नाम Willie है।\u003c/pre\u003e\n\u003cdiv class=\"box warn\"\u003e\u003cb class=\"t\"\u003eक्रम उलटा हुआ तो\u003c/b\u003e\u003ccode\u003edescribe_pet('harry', 'hamster')\u003c/code\u003e लिखने पर कोई error नहीं आएगा, पर \"मेरे पास एक harry है। उसका नाम Hamster है।\" छपेगा। नतीजा गलत होता है, चेतावनी नहीं मिलती।\u003c/div\u003e\n\n\u003cfigure\u003e\n\u003csvg viewBox=\"0 0 700 170\" width=\"700\" role=\"img\" aria-label=\"क्रम से जुड़ाव\"\u003e\n\u003cdefs\u003e\u003cmarker id=\"g3\" markerWidth=\"10\" markerHeight=\"10\" refX=\"8\" refY=\"5\" orient=\"auto\"\u003e\u003cpath d=\"M0,0 L10,5 L0,10 z\" fill=\"#475569\"/\u003e\u003c/marker\u003e\u003c/defs\u003e\n\u003cg font-size=\"19\" font-family=\"monospace\" text-anchor=\"middle\"\u003e\n\u003ctext x=\"350\" y=\"26\" font-family=\"sans-serif\" font-size=\"16\" fill=\"#1b4d2e\" font-weight=\"bold\"\u003edescribe_pet(animal_type, pet_name)\u003c/text\u003e\n\u003crect x=\"140\" y=\"40\" width=\"170\" height=\"40\" rx=\"8\" fill=\"#fef3c7\" stroke=\"#f59e0b\" stroke-width=\"3\"/\u003e\u003ctext x=\"225\" y=\"67\"\u003eanimal_type\u003c/text\u003e\n\u003crect x=\"390\" y=\"40\" width=\"170\" height=\"40\" rx=\"8\" fill=\"#fef3c7\" stroke=\"#f59e0b\" stroke-width=\"3\"/\u003e\u003ctext x=\"475\" y=\"67\"\u003epet_name\u003c/text\u003e\n\u003crect x=\"140\" y=\"120\" width=\"170\" height=\"40\" rx=\"8\" fill=\"#dbeafe\" stroke=\"#3b82f6\" stroke-width=\"3\"/\u003e\u003ctext x=\"225\" y=\"147\"\u003e'hamster'\u003c/text\u003e\n\u003crect x=\"390\" y=\"120\" width=\"170\" height=\"40\" rx=\"8\" fill=\"#dbeafe\" stroke=\"#3b82f6\" stroke-width=\"3\"/\u003e\u003ctext x=\"475\" y=\"147\"\u003e'harry'\u003c/text\u003e\n\u003c/g\u003e\n\u003cline x1=\"225\" y1=\"118\" x2=\"225\" y2=\"84\" stroke=\"#475569\" stroke-width=\"3\" marker-end=\"url(#g3)\"/\u003e\n\u003cline x1=\"475\" y1=\"118\" x2=\"475\" y2=\"84\" stroke=\"#475569\" stroke-width=\"3\" marker-end=\"url(#g3)\"/\u003e\n\u003ctext x=\"120\" y=\"105\" font-size=\"14\" fill=\"#475569\" text-anchor=\"end\"\u003eपहला → पहला\u003c/text\u003e\n\u003ctext x=\"580\" y=\"105\" font-size=\"14\" fill=\"#475569\"\u003eदूसरा → दूसरा\u003c/text\u003e\n\u003c/svg\u003e\n\u003cfigcaption\u003eपहला आर्गुमेंट पहले पैरामीटर को, दूसरा दूसरे को मिलता है।\u003c/figcaption\u003e\n\u003c/figure\u003e\n\n\u003ch3\u003eआर्गुमेंट कम या ज़्यादा हुए तो\u003c/h3\u003e\n\u003cpre\u003edescribe_pet('hamster')\u003c/pre\u003e\n\u003cspan class=\"lbl e\"\u003eError\u003c/span\u003e\n\u003cpre class=\"err\"\u003eTypeError: describe_pet() missing 1 required positional argument: 'pet_name'\u003c/pre\u003e\n\u003cp\u003ePython साफ़ बताता है: फ़ंक्शन का नाम, कितने आर्गुमेंट कम हैं, और कौन-सा पैरामीटर खाली रह गया।\u003c/p\u003e\n\n\u003ch3\u003e3.2 नाम से (Keyword Arguments)\u003c/h3\u003e\n\u003cp\u003eहर आर्गुमेंट के साथ पैरामीटर का नाम लिख दीजिए। तब \u003cb\u003eक्रम मायने नहीं रखता\u003c/b\u003e।\u003c/p\u003e\n\u003cpre\u003edescribe_pet(animal_type='hamster', pet_name='harry')\ndescribe_pet(pet_name='harry', animal_type='hamster')\u003c/pre\u003e\n\u003cp\u003eदोनों लाइनों का नतीजा एक ही है। पैरामीटर के नाम बिल्कुल वही लिखिए जो \u003ccode\u003edef\u003c/code\u003e में हैं।\u003c/p\u003e\n\n\u003ch3\u003e3.3 डिफ़ॉल्ट वैल्यू (Default Values)\u003c/h3\u003e\n\u003cp\u003eपैरामीटर को पहले से एक वैल्यू दे सकते हैं। आर्गुमेंट न भेजा जाए तो वही वैल्यू चलती है।\u003c/p\u003e\n\u003cpre\u003edef describe_pet(pet_name, animal_type='dog'):\n    print(f\"\\nमेरे पास एक {animal_type} है।\")\n    print(f\"उसका नाम {pet_name.title()} है।\")\n\ndescribe_pet('willie')\ndescribe_pet('harry', 'hamster')\ndescribe_pet(pet_name='harry', animal_type='hamster')\u003c/pre\u003e\n\u003cspan class=\"lbl o\"\u003eआउटपुट\u003c/span\u003e\n\u003cpre class=\"out\"\u003e\nमेरे पास एक dog है।\nउसका नाम Willie है।\n\nमेरे पास एक hamster है।\nउसका नाम Harry है।\n\nमेरे पास एक hamster है।\nउसका नाम Harry है।\u003c/pre\u003e\n\u003cdiv class=\"box warn\"\u003e\u003cb class=\"t\"\u003eनियम\u003c/b\u003eडिफ़ॉल्ट वाले पैरामीटर \u003cb\u003eसबसे आख़िर में\u003c/b\u003e लिखिए। \u003ccode\u003edef describe_pet(animal_type='dog', pet_name)\u003c/code\u003e लिखने पर SyntaxError आता है।\u003c/div\u003e\n\n\u003ctable\u003e\n\u003ctr\u003e\u003cth\u003eतरीका\u003c/th\u003e\u003cth\u003eउदाहरण\u003c/th\u003e\u003cth\u003eकब चुनें\u003c/th\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003eक्रम से\u003c/td\u003e\u003ctd\u003e\u003ccode\u003ef('hamster', 'harry')\u003c/code\u003e\u003c/td\u003e\u003ctd\u003eआर्गुमेंट कम हों, क्रम साफ़ हो\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003eनाम से\u003c/td\u003e\u003ctd\u003e\u003ccode\u003ef(pet_name='harry', animal_type='hamster')\u003c/code\u003e\u003c/td\u003e\u003ctd\u003eकई आर्गुमेंट हों, पढ़ना साफ़ चाहिए\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003eडिफ़ॉल्ट\u003c/td\u003e\u003ctd\u003e\u003ccode\u003edef f(name, kind='dog')\u003c/code\u003e\u003c/td\u003e\u003ctd\u003eज़्यादातर एक ही वैल्यू चलती हो\u003c/td\u003e\u003c/tr\u003e\n\u003c/table\u003e\n\n\u003cdiv class=\"ex\"\u003e\u003ch4\u003eअभ्यास 2\u003c/h4\u003e\n\u003col\u003e\n\u003cli\u003e\u003ccode\u003emake_shirt(size, message)\u003c/code\u003e बनाइए, जो \"टी-शर्ट का साइज़ ___ है और उस पर ___ लिखा है\" छापे। क्रम से और नाम से, दोनों तरह बुलाइए।\u003c/li\u003e\n\u003cli\u003eउसी फ़ंक्शन में \u003ccode\u003esize\u003c/code\u003e की डिफ़ॉल्ट वैल्यू 'large' और \u003ccode\u003emessage\u003c/code\u003e की \"मुझे Python पसंद है\" रखिए। तीन तरह से बुलाइए।\u003c/li\u003e\n\u003cli\u003e\u003ccode\u003edescribe_city(city, country='भारत')\u003c/code\u003e बनाइए और तीन शहरों के लिए चलाइए, जिनमें एक दूसरे देश का हो।\u003c/li\u003e\n\u003c/ol\u003e\u003c/div\u003e\n\n\u003c!-- ============ 4 ============ --\u003e\n\u003ch2\u003e4. return: वैल्यू वापस पाना\u003c/h2\u003e\n\u003cp\u003eअब तक फ़ंक्शन ने सब कुछ \u003cb\u003eखुद छाप दिया\u003c/b\u003e। कई बार फ़ंक्शन से नतीजा \u003cb\u003eवापस चाहिए\u003c/b\u003e, ताकि आगे इस्तेमाल हो सके। इसके लिए \u003ccode\u003ereturn\u003c/code\u003e है।\u003c/p\u003e\n\u003cpre\u003edef get_formatted_name(first_name, last_name):\n    \"\"\"साफ़-सुथरा पूरा नाम लौटाता है।\"\"\"\n    full_name = f\"{first_name} {last_name}\"\n    return full_name.title()\n\nmusician = get_formatted_name('jimi', 'hendrix')\nprint(musician)\u003c/pre\u003e\n\u003cspan class=\"lbl o\"\u003eआउटपुट\u003c/span\u003e\n\u003cpre class=\"out\"\u003eJimi Hendrix\u003c/pre\u003e\n\n\u003cfigure\u003e\n\u003csvg viewBox=\"0 0 700 150\" width=\"700\" role=\"img\" aria-label=\"return से वैल्यू वापस\"\u003e\n\u003cdefs\u003e\u003cmarker id=\"g4\" markerWidth=\"10\" markerHeight=\"10\" refX=\"8\" refY=\"5\" orient=\"auto\"\u003e\u003cpath d=\"M0,0 L10,5 L0,10 z\" fill=\"#475569\"/\u003e\u003c/marker\u003e\u003c/defs\u003e\n\u003cg font-size=\"17\" text-anchor=\"middle\" font-family=\"monospace\"\u003e\n\u003crect x=\"10\" y=\"45\" width=\"230\" height=\"60\" rx=\"10\" fill=\"#dbeafe\" stroke=\"#3b82f6\" stroke-width=\"3\"/\u003e\u003ctext x=\"125\" y=\"82\" font-size=\"15\"\u003e'jimi', 'hendrix'\u003c/text\u003e\n\u003cline x1=\"240\" y1=\"75\" x2=\"285\" y2=\"75\" stroke=\"#475569\" stroke-width=\"3\" marker-end=\"url(#g4)\"/\u003e\n\u003crect x=\"290\" y=\"30\" width=\"180\" height=\"90\" rx=\"14\" fill=\"#1b4d2e\"/\u003e\u003ctext x=\"380\" y=\"68\" fill=\"#fff\" font-size=\"14\"\u003eget_formatted\u003c/text\u003e\u003ctext x=\"380\" y=\"88\" fill=\"#fff\" font-size=\"14\"\u003e_name()\u003c/text\u003e\n\u003cline x1=\"470\" y1=\"75\" x2=\"515\" y2=\"75\" stroke=\"#475569\" stroke-width=\"3\" marker-end=\"url(#g4)\"/\u003e\n\u003crect x=\"520\" y=\"45\" width=\"170\" height=\"60\" rx=\"10\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"3\"/\u003e\u003ctext x=\"605\" y=\"82\" font-size=\"15\"\u003e'Jimi Hendrix'\u003c/text\u003e\n\u003c/g\u003e\n\u003ctext x=\"350\" y=\"30\" text-anchor=\"middle\" font-size=\"14\" fill=\"#475569\" font-family=\"sans-serif\"\u003ereturn से यह वैल्यू बाहर आती है और \u003ctspan font-family=\"monospace\"\u003emusician\u003c/tspan\u003e में रखी जाती है\u003c/text\u003e\n\u003ctext x=\"350\" y=\"140\" text-anchor=\"middle\" font-size=\"15\" fill=\"#475569\"\u003ereturn के बाद फ़ंक्शन तुरंत खत्म हो जाता है।\u003c/text\u003e\n\u003c/svg\u003e\n\u003cfigcaption\u003eफ़ंक्शन काम करके नतीजा लौटाता है और बुलाने वाली लाइन उसे वेरिएबल में ले लेती है।\u003c/figcaption\u003e\n\u003c/figure\u003e\n\n\u003cdiv class=\"box info\"\u003e\u003cb class=\"t\"\u003eprint और return का फ़र्क\u003c/b\u003e\n\u003ctable\u003e\n\u003ctr\u003e\u003cth\u003e\u003ccode\u003eprint()\u003c/code\u003e\u003c/th\u003e\u003cth\u003e\u003ccode\u003ereturn\u003c/code\u003e\u003c/th\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003eस्क्रीन पर दिखाता है\u003c/td\u003e\u003ctd\u003eवैल्यू फ़ंक्शन के बाहर भेजता है\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003eआगे उस वैल्यू का इस्तेमाल नहीं हो सकता\u003c/td\u003e\u003ctd\u003eवेरिएबल में रखकर आगे इस्तेमाल हो सकता है\u003c/td\u003e\u003c/tr\u003e\n\u003c/table\u003e\nreturn न लिखा हो तो फ़ंक्शन अपने आप \u003ccode\u003eNone\u003c/code\u003e लौटाता है।\u003c/div\u003e\n\n\u003ch3\u003eवैकल्पिक (Optional) आर्गुमेंट\u003c/h3\u003e\n\u003cpre\u003edef get_formatted_name(first_name, last_name, middle_name=''):\n    if middle_name:\n        full_name = f\"{first_name} {middle_name} {last_name}\"\n    else:\n        full_name = f\"{first_name} {last_name}\"\n    return full_name.title()\n\nprint(get_formatted_name('jimi', 'hendrix'))\nprint(get_formatted_name('john', 'hooker', 'lee'))\u003c/pre\u003e\n\u003cspan class=\"lbl o\"\u003eआउटपुट\u003c/span\u003e\n\u003cpre class=\"out\"\u003eJimi Hendrix\nJohn Lee Hooker\u003c/pre\u003e\n\u003cp\u003eखाली स्ट्रिंग \u003ccode\u003e''\u003c/code\u003e को Python \u003ccode\u003eFalse\u003c/code\u003e मानता है (पाठ 4 में Truthiness देखा था), इसलिए \u003ccode\u003eif middle_name:\u003c/code\u003e तभी चलता है जब बीच का नाम दिया गया हो।\u003c/p\u003e\n\n\u003ch3\u003eडिक्शनरी लौटाना\u003c/h3\u003e\n\u003cpre\u003edef build_person(first_name, last_name, age=None):\n    \"\"\"व्यक्ति की जानकारी की डिक्शनरी लौटाता है।\"\"\"\n    person = {'first': first_name, 'last': last_name}\n    if age:\n        person['age'] = age\n    return person\n\nmusician = build_person('jimi', 'hendrix', age=27)\nprint(musician)\u003c/pre\u003e\n\u003cspan class=\"lbl o\"\u003eआउटपुट\u003c/span\u003e\n\u003cpre class=\"out\"\u003e{'first': 'jimi', 'last': 'hendrix', 'age': 27}\u003c/pre\u003e\n\u003cp\u003e\u003ccode\u003eNone\u003c/code\u003e का मतलब है \"कोई वैल्यू नहीं\", जैसे खाली जगह का निशान।\u003c/p\u003e\n\n\u003ch3\u003eफ़ंक्शन को while लूप के साथ\u003c/h3\u003e\n\u003cpre\u003edef get_formatted_name(first_name, last_name):\n    return f\"{first_name} {last_name}\".title()\n\nwhile True:\n    print(\"\\nअपना नाम बताइए (रुकने के लिए किसी भी समय 'q' लिखिए)\")\n    f_name = input(\"पहला नाम: \")\n    if f_name == 'q':\n        break\n    l_name = input(\"आख़िरी नाम: \")\n    if l_name == 'q':\n        break\n    formatted_name = get_formatted_name(f_name, l_name)\n    print(f\"\\nनमस्ते, {formatted_name}!\")\u003c/pre\u003e\n\n\u003cdiv class=\"ex\"\u003e\u003ch4\u003eअभ्यास 3\u003c/h4\u003e\n\u003col\u003e\n\u003cli\u003e\u003ccode\u003ecity_country(city, country)\u003c/code\u003e बनाइए जो \u003ccode\u003e\"Varanasi, India\"\u003c/code\u003e जैसी स्ट्रिंग लौटाए। तीन शहरों के लिए बुलाकर नतीजे छापिए।\u003c/li\u003e\n\u003cli\u003e\u003ccode\u003emake_album(artist, title)\u003c/code\u003e बनाइए जो डिक्शनरी लौटाए। उसमें वैकल्पिक \u003ccode\u003etracks\u003c/code\u003e जोड़िए, जो दिया जाए तभी डिक्शनरी में आए।\u003c/li\u003e\n\u003cli\u003e\u003ccode\u003esquare(n)\u003c/code\u003e बनाइए जो वर्ग लौटाए। फिर \u003ccode\u003esquare(square(3))\u003c/code\u003e चलाकर देखिए और समझाइए कि 81 क्यों आया।\u003c/li\u003e\n\u003cli\u003eऊपर के \u003ccode\u003emake_album\u003c/code\u003e को while लूप में रखकर यूज़र से कलाकार और एल्बम पूछिए।\u003c/li\u003e\n\u003c/ol\u003e\u003c/div\u003e\n\n\u003c!-- ============ 5 ============ --\u003e\n\u003ch2\u003e5. फ़ंक्शन में लिस्ट भेजना\u003c/h2\u003e\n\u003cpre\u003edef greet_users(names):\n    \"\"\"हर यूज़र का अभिवादन करता है।\"\"\"\n    for name in names:\n        msg = f\"नमस्ते, {name.title()}!\"\n        print(msg)\n\nusernames = ['hannah', 'ty', 'margot']\ngreet_users(usernames)\u003c/pre\u003e\n\u003cspan class=\"lbl o\"\u003eआउटपुट\u003c/span\u003e\n\u003cpre class=\"out\"\u003eनमस्ते, Hannah!\nनमस्ते, Ty!\nनमस्ते, Margot!\u003c/pre\u003e\n\n\u003ch3\u003eफ़ंक्शन में लिस्ट बदलना\u003c/h3\u003e\n\u003cp\u003eफ़ंक्शन को जो लिस्ट भेजी जाती है, उसमें बदलाव \u003cb\u003eअसली लिस्ट में\u003c/b\u003e होता है। (पाठ 3 का वही \"एक लिस्ट, दो नाम\" वाला सिद्धांत।)\u003c/p\u003e\n\u003cpre\u003edef print_models(unprinted_designs, completed_models):\n    \"\"\"डिज़ाइन एक-एक करके छापता है और पूरे हुए मॉडल की लिस्ट में ले जाता है।\"\"\"\n    while unprinted_designs:\n        current_design = unprinted_designs.pop()\n        print(f\"मॉडल छप रहा है: {current_design}\")\n        completed_models.append(current_design)\n\ndef show_completed_models(completed_models):\n    print(\"\\nछपे हुए मॉडल:\")\n    for completed_model in completed_models:\n        print(completed_model)\n\nunprinted_designs = ['phone case', 'robot pendant', 'dodecahedron']\ncompleted_models = []\n\nprint_models(unprinted_designs, completed_models)\nshow_completed_models(completed_models)\u003c/pre\u003e\n\u003cspan class=\"lbl o\"\u003eआउटपुट\u003c/span\u003e\n\u003cpre class=\"out\"\u003eमॉडल छप रहा है: dodecahedron\nमॉडल छप रहा है: robot pendant\nमॉडल छप रहा है: phone case\n\nछपे हुए मॉडल:\ndodecahedron\nrobot pendant\nphone case\u003c/pre\u003e\n\n\u003cfigure\u003e\n\u003csvg viewBox=\"0 0 700 220\" width=\"700\" role=\"img\" aria-label=\"दो फ़ंक्शन, हर एक का एक काम\"\u003e\n\u003cdefs\u003e\u003cmarker id=\"g5\" markerWidth=\"10\" markerHeight=\"10\" refX=\"8\" refY=\"5\" orient=\"auto\"\u003e\u003cpath d=\"M0,0 L10,5 L0,10 z\" fill=\"#475569\"/\u003e\u003c/marker\u003e\u003c/defs\u003e\n\u003cg font-size=\"16\" text-anchor=\"middle\"\u003e\n\u003crect x=\"20\" y=\"70\" width=\"140\" height=\"80\" rx=\"10\" fill=\"#dbeafe\" stroke=\"#3b82f6\" stroke-width=\"3\"/\u003e\u003ctext x=\"90\" y=\"105\" font-family=\"monospace\" font-size=\"14\"\u003eunprinted_designs\u003c/text\u003e\u003ctext x=\"90\" y=\"130\" font-size=\"13\" fill=\"#475569\"\u003e3 डिज़ाइन\u003c/text\u003e\n\u003cline x1=\"160\" y1=\"110\" x2=\"230\" y2=\"110\" stroke=\"#475569\" stroke-width=\"3\" marker-end=\"url(#g5)\"/\u003e\n\u003crect x=\"235\" y=\"60\" width=\"200\" height=\"100\" rx=\"14\" fill=\"#1b4d2e\"/\u003e\u003ctext x=\"335\" y=\"98\" fill=\"#fff\" font-family=\"monospace\" font-size=\"16\"\u003eprint_models()\u003c/text\u003e\u003ctext x=\"335\" y=\"125\" fill=\"#d1fae5\" font-size=\"14\"\u003eएक-एक करके छापता है\u003c/text\u003e\n\u003cline x1=\"435\" y1=\"110\" x2=\"505\" y2=\"110\" stroke=\"#475569\" stroke-width=\"3\" marker-end=\"url(#g5)\"/\u003e\n\u003crect x=\"510\" y=\"70\" width=\"170\" height=\"80\" rx=\"10\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"3\"/\u003e\u003ctext x=\"595\" y=\"105\" font-family=\"monospace\" font-size=\"14\"\u003ecompleted_models\u003c/text\u003e\u003ctext x=\"595\" y=\"130\" font-size=\"13\" fill=\"#475569\"\u003e3 मॉडल\u003c/text\u003e\n\u003c/g\u003e\n\u003ctext x=\"350\" y=\"30\" text-anchor=\"middle\" font-size=\"17\" fill=\"#1b4d2e\" font-weight=\"bold\"\u003eएक फ़ंक्शन, एक काम\u003c/text\u003e\n\u003ctext x=\"350\" y=\"195\" text-anchor=\"middle\" font-size=\"15\" fill=\"#475569\"\u003eछापना एक फ़ंक्शन, दिखाना दूसरा। इस तरह कोड सँभालना आसान रहता है।\u003c/text\u003e\n\u003c/svg\u003e\n\u003cfigcaption\u003eहर फ़ंक्शन का एक ही काम रखिए।\u003c/figcaption\u003e\n\u003c/figure\u003e\n\n\u003ch3\u003eमूल लिस्ट को बचाना\u003c/h3\u003e\n\u003cp\u003eअसली लिस्ट खाली नहीं करनी, तो नकल भेजिए: \u003ccode\u003e[:]\u003c/code\u003e।\u003c/p\u003e\n\u003cpre\u003eprint_models(unprinted_designs[:], completed_models)\u003c/pre\u003e\n\u003cp\u003eअब \u003ccode\u003eunprinted_designs\u003c/code\u003e जैसी थी वैसी रहेगी। पर इसमें समय और मेमोरी ज़्यादा लगती है, इसलिए ज़रूरत हो तभी कीजिए।\u003c/p\u003e\n\n\u003cdiv class=\"ex\"\u003e\u003ch4\u003eअभ्यास 4\u003c/h4\u003e\n\u003col\u003e\n\u003cli\u003eजादूगरों के नामों की लिस्ट बनाइए। \u003ccode\u003eshow_magicians(magicians)\u003c/code\u003e से सब छापिए।\u003c/li\u003e\n\u003cli\u003e\u003ccode\u003emake_great(magicians)\u003c/code\u003e बनाइए जो हर नाम में \"the Great\" जोड़ दे। (संकेत: नई लिस्ट बनाकर लौटाइए, या मूल लिस्ट में बदलाव कीजिए।) \u003ccode\u003eshow_magicians\u003c/code\u003e दोबारा चलाइए।\u003c/li\u003e\n\u003cli\u003eअब \u003ccode\u003emake_great(magicians[:])\u003c/code\u003e से बुलाइए और दिखाइए कि मूल लिस्ट वैसी की वैसी है।\u003c/li\u003e\n\u003c/ol\u003e\u003c/div\u003e\n\n\u003c!-- ============ 6 ============ --\u003e\n\u003ch2\u003e6. कितने भी आर्गुमेंट\u003c/h2\u003e\n\n\u003ch3\u003e6.1 \u003ccode\u003e*args\u003c/code\u003e: कितने भी क्रम वाले आर्गुमेंट\u003c/h3\u003e\n\u003cpre\u003edef make_pizza(*toppings):\n    print(toppings)\n\nmake_pizza('pepperoni')\nmake_pizza('mushrooms', 'green peppers', 'extra cheese')\u003c/pre\u003e\n\u003cspan class=\"lbl o\"\u003eआउटपुट\u003c/span\u003e\n\u003cpre class=\"out\"\u003e('pepperoni',)\n('mushrooms', 'green peppers', 'extra cheese')\u003c/pre\u003e\n\u003cp\u003e\u003ccode\u003e*toppings\u003c/code\u003e में तारा (\u003ccode\u003e*\u003c/code\u003e) Python से कहता है: \"जितने आर्गुमेंट आएँ, सब एक \u003cb\u003eटपल\u003c/b\u003e में रख लो।\"\u003c/p\u003e\n\u003cpre\u003edef make_pizza(size, *toppings):\n    print(f\"\\n{size} इंच का पिज़्ज़ा, इन टॉपिंग के साथ:\")\n    for topping in toppings:\n        print(f\"- {topping}\")\n\nmake_pizza(16, 'pepperoni')\nmake_pizza(12, 'mushrooms', 'green peppers', 'extra cheese')\u003c/pre\u003e\n\u003cdiv class=\"box warn\"\u003e\u003cb class=\"t\"\u003eक्रम का नियम\u003c/b\u003e\u003ccode\u003e*toppings\u003c/code\u003e जैसा पैरामीटर हमेशा \u003cb\u003eसबसे आख़िर में\u003c/b\u003e रखिए। ऊपर \u003ccode\u003esize\u003c/code\u003e पहले आया।\u003c/div\u003e\n\n\u003ch3\u003e6.2 \u003ccode\u003e**kwargs\u003c/code\u003e: कितने भी नाम वाले आर्गुमेंट\u003c/h3\u003e\n\u003cpre\u003edef build_profile(first, last, **user_info):\n    \"\"\"यूज़र की जानकारी की डिक्शनरी बनाता है।\"\"\"\n    user_info['first_name'] = first\n    user_info['last_name'] = last\n    return user_info\n\nuser_profile = build_profile('albert', 'einstein',\n                             location='princeton',\n                             field='physics')\nprint(user_profile)\u003c/pre\u003e\n\u003cspan class=\"lbl o\"\u003eआउटपुट\u003c/span\u003e\n\u003cpre class=\"out\"\u003e{'location': 'princeton', 'field': 'physics', 'first_name': 'albert', 'last_name': 'einstein'}\u003c/pre\u003e\n\u003cp\u003e\u003ccode\u003e**user_info\u003c/code\u003e में दो तारे हैं। इसका मतलब है: \"जितने भी नाम=वैल्यू वाले आर्गुमेंट आएँ, सब एक \u003cb\u003eडिक्शनरी\u003c/b\u003e में रख लो।\"\u003c/p\u003e\n\n\u003ctable\u003e\n\u003ctr\u003e\u003cth\u003eलिखावट\u003c/th\u003e\u003cth\u003eक्या बनता है\u003c/th\u003e\u003cth\u003eकैसे बुलाएँ\u003c/th\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003e\u003ccode\u003e*args\u003c/code\u003e\u003c/td\u003e\u003ctd\u003eटपल\u003c/td\u003e\u003ctd\u003e\u003ccode\u003ef(1, 2, 3)\u003c/code\u003e\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003e\u003ccode\u003e**kwargs\u003c/code\u003e\u003c/td\u003e\u003ctd\u003eडिक्शनरी\u003c/td\u003e\u003ctd\u003e\u003ccode\u003ef(a=1, b=2)\u003c/code\u003e\u003c/td\u003e\u003c/tr\u003e\n\u003c/table\u003e\n\u003cp\u003e\u003ccode\u003eargs\u003c/code\u003e और \u003ccode\u003ekwargs\u003c/code\u003e सिर्फ चलन के नाम हैं। \u003ccode\u003e*toppings\u003c/code\u003e और \u003ccode\u003e**user_info\u003c/code\u003e जैसे सार्थक नाम बेहतर हैं।\u003c/p\u003e\n\n\u003cdiv class=\"ex\"\u003e\u003ch4\u003eअभ्यास 5\u003c/h4\u003e\n\u003col\u003e\n\u003cli\u003e\u003ccode\u003emake_sandwich(*items)\u003c/code\u003e बनाइए जो हर सामग्री छापे। तीन अलग संख्या वाले आर्गुमेंट से बुलाइए।\u003c/li\u003e\n\u003cli\u003e\u003ccode\u003ebuild_profile\u003c/code\u003e में अपनी जानकारी (नाम, शहर, पेशा, शौक) भेजकर डिक्शनरी छापिए।\u003c/li\u003e\n\u003cli\u003e\u003ccode\u003eadd_all(*numbers)\u003c/code\u003e बनाइए जो सारी संख्याओं का जोड़ लौटाए। (संकेत: \u003ccode\u003esum()\u003c/code\u003e काम आएगा।)\u003c/li\u003e\n\u003c/ol\u003e\u003c/div\u003e\n\n\u003c!-- ============ 7 ============ --\u003e\n\u003ch2\u003e7. वेरिएबल की पहुँच (Scope)\u003c/h2\u003e\n\u003cp\u003eफ़ंक्शन के \u003cb\u003eअंदर\u003c/b\u003e बने वेरिएबल सिर्फ फ़ंक्शन के भीतर जीते हैं। फ़ंक्शन खत्म होते ही वे मिट जाते हैं। इन्हें \u003cb\u003eलोकल (Local)\u003c/b\u003e वेरिएबल कहते हैं।\u003c/p\u003e\n\u003cpre\u003edef make_greeting():\n    message = \"नमस्ते\"     # लोकल वेरिएबल\n    print(message)\n\nmake_greeting()\nprint(message)\u003c/pre\u003e\n\u003cspan class=\"lbl e\"\u003eError\u003c/span\u003e\n\u003cpre class=\"err\"\u003eनमस्ते\nTraceback (most recent call last):\n  File \"practise.py\", line 6, in \u0026lt;module\u0026gt;\n    print(message)\nNameError: name 'message' is not defined\u003c/pre\u003e\n\n\u003cfigure\u003e\n\u003csvg viewBox=\"0 0 700 270\" width=\"700\" role=\"img\" aria-label=\"लोकल और ग्लोबल पहुँच\"\u003e\n\u003cg font-size=\"17\" text-anchor=\"middle\"\u003e\n\u003crect x=\"20\" y=\"15\" width=\"660\" height=\"240\" rx=\"14\" fill=\"#f9fbf9\" stroke=\"#1b4d2e\" stroke-width=\"3\"/\u003e\n\u003ctext x=\"130\" y=\"42\" font-weight=\"bold\" fill=\"#1b4d2e\"\u003eबाहर की दुनिया (Global)\u003c/text\u003e\n\u003ctext x=\"350\" y=\"78\" font-family=\"monospace\" font-size=\"18\"\u003esite_name = \"निशांत सॉफ्टवेयर्स\"\u003c/text\u003e\n\u003crect x=\"60\" y=\"95\" width=\"580\" height=\"140\" rx=\"12\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"3\"/\u003e\n\u003ctext x=\"200\" y=\"122\" font-weight=\"bold\" fill=\"#15803d\"\u003eफ़ंक्शन के अंदर (Local)\u003c/text\u003e\n\u003ctext x=\"350\" y=\"160\" font-family=\"monospace\" font-size=\"18\"\u003emessage = \"नमस्ते\"\u003c/text\u003e\n\u003ctext x=\"350\" y=\"190\" font-size=\"15\" fill=\"#15803d\"\u003eभीतर से बाहर वाला site_name दिखता है ✓\u003c/text\u003e\n\u003ctext x=\"350\" y=\"218\" font-size=\"15\" fill=\"#b91c1c\"\u003eबाहर से भीतर वाला message नहीं दिखता ✗\u003c/text\u003e\n\u003c/g\u003e\n\u003c/svg\u003e\n\u003cfigcaption\u003eअंदर वाला बाहर का देख सकता है, पर बाहर वाला अंदर का नहीं।\u003c/figcaption\u003e\n\u003c/figure\u003e\n\n\u003cdiv class=\"box good\"\u003e\u003cb class=\"t\"\u003eआदत\u003c/b\u003eफ़ंक्शन को जो चाहिए, वह \u003cb\u003eपैरामीटर\u003c/b\u003e से भेजिए और नतीजा \u003ccode\u003ereturn\u003c/code\u003e से लीजिए। बाहर के वेरिएबल पर निर्भर रहने वाला फ़ंक्शन आगे चलकर गड़बड़ पैदा करता है।\u003c/div\u003e\n\n\u003c!-- ============ 8 ============ --\u003e\n\u003ch2\u003e8. फ़ंक्शन को मॉड्यूल में रखना\u003c/h2\u003e\n\u003cp\u003eफ़ंक्शन अलग फ़ाइल में रखे जा सकते हैं। ऐसी \u003ccode\u003e.py\u003c/code\u003e फ़ाइल को \u003cb\u003eमॉड्यूल (Module)\u003c/b\u003e कहते हैं। इससे मुख्य प्रोग्राम छोटा और साफ़ रहता है, और वही फ़ंक्शन कई प्रोग्रामों में इस्तेमाल हो सकते हैं।\u003c/p\u003e\n\n\u003cp\u003e\u003cb\u003eफ़ाइल 1:\u003c/b\u003e \u003ccode\u003epizza.py\u003c/code\u003e\u003c/p\u003e\n\u003cpre\u003edef make_pizza(size, *toppings):\n    \"\"\"पिज़्ज़ा का सार छापता है।\"\"\"\n    print(f\"\\n{size} इंच का पिज़्ज़ा:\")\n    for topping in toppings:\n        print(f\"- {topping}\")\u003c/pre\u003e\n\u003cp\u003e\u003cb\u003eफ़ाइल 2:\u003c/b\u003e \u003ccode\u003emaking_pizzas.py\u003c/code\u003e (उसी फ़ोल्डर में)\u003c/p\u003e\n\u003cpre\u003eimport pizza\n\npizza.make_pizza(16, 'pepperoni')\npizza.make_pizza(12, 'mushrooms', 'green peppers', 'extra cheese')\u003c/pre\u003e\n\n\u003cfigure\u003e\n\u003csvg viewBox=\"0 0 700 190\" width=\"700\" role=\"img\" aria-label=\"मॉड्यूल इम्पोर्ट\"\u003e\n\u003cdefs\u003e\u003cmarker id=\"g6\" markerWidth=\"10\" markerHeight=\"10\" refX=\"8\" refY=\"5\" orient=\"auto\"\u003e\u003cpath d=\"M0,0 L10,5 L0,10 z\" fill=\"#475569\"/\u003e\u003c/marker\u003e\u003c/defs\u003e\n\u003cg font-size=\"17\" text-anchor=\"middle\"\u003e\n\u003crect x=\"20\" y=\"40\" width=\"240\" height=\"100\" rx=\"12\" fill=\"#fef3c7\" stroke=\"#f59e0b\" stroke-width=\"3\"/\u003e\n\u003ctext x=\"140\" y=\"75\" font-weight=\"bold\"\u003epizza.py\u003c/text\u003e\u003ctext x=\"140\" y=\"105\" font-family=\"monospace\" font-size=\"15\"\u003edef make_pizza(...)\u003c/text\u003e\u003ctext x=\"140\" y=\"127\" font-size=\"13\" fill=\"#475569\"\u003eमॉड्यूल (फ़ंक्शनों की पेटी)\u003c/text\u003e\n\u003cline x1=\"260\" y1=\"90\" x2=\"430\" y2=\"90\" stroke=\"#475569\" stroke-width=\"3\" marker-end=\"url(#g6)\"/\u003e\n\u003ctext x=\"345\" y=\"80\" font-family=\"monospace\" font-size=\"15\" fill=\"#1d4ed8\"\u003eimport pizza\u003c/text\u003e\n\u003crect x=\"435\" y=\"40\" width=\"245\" height=\"100\" rx=\"12\" fill=\"#dbeafe\" stroke=\"#3b82f6\" stroke-width=\"3\"/\u003e\n\u003ctext x=\"557\" y=\"75\" font-weight=\"bold\"\u003emaking_pizzas.py\u003c/text\u003e\u003ctext x=\"557\" y=\"105\" font-family=\"monospace\" font-size=\"15\"\u003epizza.make_pizza(...)\u003c/text\u003e\u003ctext x=\"557\" y=\"127\" font-size=\"13\" fill=\"#475569\"\u003eमुख्य प्रोग्राम\u003c/text\u003e\n\u003c/g\u003e\n\u003c/svg\u003e\n\u003cfigcaption\u003eमॉड्यूल की फ़ाइल में फ़ंक्शन रहते हैं, और मुख्य फ़ाइल उन्हें \u003ccode\u003eimport\u003c/code\u003e करके इस्तेमाल करती है।\u003c/figcaption\u003e\n\u003c/figure\u003e\n\n\u003ch3\u003eइम्पोर्ट के पाँच तरीके\u003c/h3\u003e\n\u003ctable\u003e\n\u003ctr\u003e\u003cth\u003eतरीका\u003c/th\u003e\u003cth\u003eकैसे बुलाएँ\u003c/th\u003e\u003cth\u003eकब\u003c/th\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003e\u003ccode\u003eimport pizza\u003c/code\u003e\u003c/td\u003e\u003ctd\u003e\u003ccode\u003epizza.make_pizza(...)\u003c/code\u003e\u003c/td\u003e\u003ctd\u003eसबसे साफ़ और सुरक्षित। पता रहता है फ़ंक्शन कहाँ से आया\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003e\u003ccode\u003efrom pizza import make_pizza\u003c/code\u003e\u003c/td\u003e\u003ctd\u003e\u003ccode\u003emake_pizza(...)\u003c/code\u003e\u003c/td\u003e\u003ctd\u003eसिर्फ एक फ़ंक्शन चाहिए\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003e\u003ccode\u003efrom pizza import make_pizza, other\u003c/code\u003e\u003c/td\u003e\u003ctd\u003eसीधे नाम से\u003c/td\u003e\u003ctd\u003eकुछ फ़ंक्शन चाहिए\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003e\u003ccode\u003efrom pizza import make_pizza as mp\u003c/code\u003e\u003c/td\u003e\u003ctd\u003e\u003ccode\u003emp(...)\u003c/code\u003e\u003c/td\u003e\u003ctd\u003eनाम लंबा हो या टकराए\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003e\u003ccode\u003eimport pizza as p\u003c/code\u003e\u003c/td\u003e\u003ctd\u003e\u003ccode\u003ep.make_pizza(...)\u003c/code\u003e\u003c/td\u003e\u003ctd\u003eमॉड्यूल का नाम लंबा हो\u003c/td\u003e\u003c/tr\u003e\n\u003c/table\u003e\n\u003cdiv class=\"box bad\"\u003e\u003cb class=\"t\"\u003eतारे वाला इम्पोर्ट: बचिए\u003c/b\u003e\u003ccode\u003efrom pizza import *\u003c/code\u003e सब कुछ ले आता है। पर तब पता नहीं चलता कौन-सा नाम कहाँ से आया, और आपके अपने ना���ों से टकराने का ख़तरा रहता है।\u003c/div\u003e\n\n\u003ch3\u003ePython का अपना मॉड्यूल: \u003ccode\u003erandom\u003c/code\u003e\u003c/h3\u003e\n\u003cpre\u003eimport random\nprint(random.randint(1, 6))        # 1 से 6 के बीच कोई भी संख्या\nprint(random.choice(['लाल', 'हरा', 'नीला']))\u003c/pre\u003e\n\u003cp\u003ePython के साथ आने वाले ऐसे सैकड़ों मॉड्यूल को \u003cb\u003eस्टैंडर्ड लाइब्रेरी\u003c/b\u003e कहते हैं, और उनके बारे में आगे अलग पाठ है।\u003c/p\u003e\n\n\u003ch2\u003e9. फ़ंक्शन लिखने की शैली\u003c/h2\u003e\n\u003ctable\u003e\n\u003ctr\u003e\u003cth\u003eनियम\u003c/th\u003e\u003cth\u003eउदाहरण\u003c/th\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003eनाम सार्थक, छोटे अक्षर और \u003ccode\u003e_\u003c/code\u003e\u003c/td\u003e\u003ctd\u003e\u003ccode\u003eget_formatted_name\u003c/code\u003e, \u003ccode\u003ef1\u003c/code\u003e नहीं\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003eहर फ़ंक्शन में डॉकस्ट्रिंग\u003c/td\u003e\u003ctd\u003e\u003ccode\u003e\"\"\"काम का एक वाक्य।\"\"\"\u003c/code\u003e\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003eडिफ़ॉल्ट में \u003ccode\u003e=\u003c/code\u003e के आसपास space नहीं\u003c/td\u003e\u003ctd\u003e\u003ccode\u003edef f(a, b=5)\u003c/code\u003e, और बुलाते समय \u003ccode\u003ef(1, b=2)\u003c/code\u003e\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003eदो फ़ंक्शन के बीच दो खाली लाइनें\u003c/td\u003e\u003ctd\u003eफ़ंक्शन अलग से दिखते हैं\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003eसारे \u003ccode\u003eimport\u003c/code\u003e फ़ाइल के शुरू में\u003c/td\u003e\u003ctd\u003eऊपर एक ही जगह\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003eएक फ़ंक्शन, एक काम\u003c/td\u003e\u003ctd\u003eछापना और हिसाब, अलग फ़ंक्शन में\u003c/td\u003e\u003c/tr\u003e\n\u003c/table\u003e\n\n\u003cdiv class=\"ex\"\u003e\u003ch4\u003eअभ्यास 6\u003c/h4\u003e\n\u003col\u003e\n\u003cli\u003eअपने किसी पुराने प्रोग्राम को फ़ंक्शन में तोड़िए। हर फ़ंक्शन में डॉकस्ट्रिंग लिखिए।\u003c/li\u003e\n\u003cli\u003e\u003ccode\u003emy_tools.py\u003c/code\u003e मॉड्यूल बनाइए जिसमें \u003ccode\u003esquare(n)\u003c/code\u003e और \u003ccode\u003ecube(n)\u003c/code\u003e हों। दूसरी फ़ाइल से उन्हें पाँचों तरीकों से इम्पोर्ट कीजिए (तारे वाले को छोड़कर चार)।\u003c/li\u003e\n\u003cli\u003e\u003ccode\u003erandom.randint()\u003c/code\u003e से पासा फेंकने वाला फ़ंक्शन \u003ccode\u003eroll_die()\u003c/code\u003e बनाइए।\u003c/li\u003e\n\u003c/ol\u003e\u003c/div\u003e\n\n\u003ch2\u003eसारांश\u003c/h2\u003e\n\u003ctable\u003e\n\u003ctr\u003e\u003cth\u003eविषय\u003c/th\u003e\u003cth\u003eयाद रखने की बात\u003c/th\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003eबनाना\u003c/td\u003e\u003ctd\u003e\u003ccode\u003edef नाम(पैरामीटर):\u003c/code\u003e और भीतर इंडेंट\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003eबुलाना\u003c/td\u003e\u003ctd\u003e\u003ccode\u003eनाम(आर्गुमेंट)\u003c/code\u003e\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003eआर्गुमेंट\u003c/td\u003e\u003ctd\u003eक्रम से, नाम से, डिफ़ॉल्ट\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003e\u003ccode\u003ereturn\u003c/code\u003e\u003c/td\u003e\u003ctd\u003eवैल्यू वापस देता है और फ़ंक्शन को खत्म करता है\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003e\u003ccode\u003e*args\u003c/code\u003e, \u003ccode\u003e**kwargs\u003c/code\u003e\u003c/td\u003e\u003ctd\u003eटपल और डिक्शनरी\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003eScope\u003c/td\u003e\u003ctd\u003eफ़ंक्शन के भीतर के वेरिएबल बाहर नहीं दिखते\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003eमॉड्यूल\u003c/td\u003e\u003ctd\u003e\u003ccode\u003e.py\u003c/code\u003e फ़ाइल, \u003ccode\u003eimport\u003c/code\u003e से इस्तेमाल\u003c/td\u003e\u003c/tr\u003e\n\u003c/table\u003e\n\n\u003cdiv class=\"box good\"\u003e\u003cb class=\"t\"\u003eअगला पाठ\u003c/b\u003eक्लास (Classes): वस्तुएँ बनाना और ऑब्जेक्ट-ओरिएंटेड प्रोग्रामिंग\u003c/div\u003e\n\n\u003c/div\u003ec:[\"$\",\"$L19\",null,{\"chapter\":{\"title\":\"अध्याय 7: Defining Functions\",\"slug\":\"adhyaaya-6-defining-functions-20261215131944\",\"subject\":\"lang-python\",\"content\":\"$1a\"}}]\n12:[[\"$\",\"meta\",\"0\",{\"charSet\":\"utf-8\"}],[\"$\",\"meta\",\"1\",{\"name\":\"viewport\",\"content\":\"width=device-width, initial-scale=1\"}]]\nf:null\n15:[[\"$\",\"title\",\"0\",{\"children\":\"अध्याय 7: Defining Functions — निशांत सॉफ्टवेयर्स\"}],[\"$\",\"meta\",\"1\",{\"name\":\"description\",\"content\":\"कक्षा 10 तक का गणित, DSA और डेटा साइंस का गणित, और एक्सेल — सब कुछ हिंदी में।\"}]]\n"])</script></body></html>

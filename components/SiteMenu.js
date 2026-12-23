@@ -4,7 +4,7 @@ import { useState } from "react";
 import { categories } from "../lib/categories";
 
 function categoryHref(id) {
-  return `/category.html?c=${encodeURIComponent(id)}`;
+  return `/category/${id}.html`;
 }
 
 export default function SiteMenu() {

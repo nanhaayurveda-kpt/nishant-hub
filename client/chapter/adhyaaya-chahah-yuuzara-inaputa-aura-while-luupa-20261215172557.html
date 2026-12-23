@@ -1,0 +1,446 @@
+<!DOCTYPE html><html lang="hi" class="x2d0LG_className"><head><meta charSet="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><link rel="preload" href="/_next/static/media/896f877212e69066-s.p.1rzgyqoc5r_1p.woff2" as="font" crossorigin="" type="font/woff2"/><link rel="preload" href="/_next/static/media/a582cd8757547b1f-s.p.2oqonvbxcl6a7.woff2" as="font" crossorigin="" type="font/woff2"/><link rel="stylesheet" href="/_next/static/chunks/18ol4zjto7ugx.css" data-precedence="next"/><link rel="preload" as="script" fetchPriority="low" href="/_next/static/chunks/0uk63h0tuavo5.js"/><script src="/_next/static/chunks/3udjzrxbvyztg.js" async=""></script><script src="/_next/static/chunks/3lbm-r_1xmrrq.js" async=""></script><script src="/_next/static/chunks/2qqsz3buwhjsm.js" async=""></script><script src="/_next/static/chunks/turbopack-2u1d16houkiyo.js" async=""></script><script src="/_next/static/chunks/2vv8g_cw36x22.js" async=""></script><script src="/_next/static/chunks/2rj8j0b4m1rtv.js" async=""></script><script src="/_next/static/chunks/3-65535pun1c4.js" async=""></script><link rel="preload" href="https://www.googletagmanager.com/gtag/js?id=G-FKX0BH3EQ5" as="script"/><title>अध्याय छहः यूज़र इनपुट और while लूप — निशांत सॉफ्टवेयर्स</title><meta name="description" content="कक्षा 10 तक का गणित, DSA और डेटा साइंस का गणित, और एक्सेल — सब कुछ हिंदी में।"/><meta name="next-size-adjust" content=""/><script src="/_next/static/chunks/0cz1d0mv5g_q7.js" noModule=""></script></head><body class="bg-white text-gray-900 min-h-screen"><div hidden=""><!--$--><!--/$--></div><div class="border-b border-gray-100 bg-white px-4 py-4 text-center"><a href="/" class="text-3xl font-bold text-blue-700">निशांत कोचिंग सेंटर</a><p class="mt-1 text-sm text-gray-600">हम सॉफ्टवेयर और वेबसाइट भी बनाते हैं</p></div><nav class="sticky top-0 z-50 border-b border-gray-200 bg-white"><div class="mx-auto hidden max-w-6xl items-center justify-center gap-1 px-4 py-1 md:flex"><a href="/" class="rounded px-3 py-2 text-sm font-semibold text-gray-800 hover:bg-gray-100">होम</a><div class="group relative"><a href="/category/excel.html" class="block rounded px-3 py-2 text-sm font-semibold text-gray-800 hover:bg-gray-100">एक्सेल सीखें</a></div><div class="group relative"><a href="/category/cs.html" class="block rounded px-3 py-2 text-sm font-semibold text-gray-800 hover:bg-gray-100">कंप्यूटर साइंस<!-- --> ▾</a><div class="absolute left-0 top-full hidden min-w-44 rounded border border-gray-200 bg-white py-1 shadow-lg group-hover:block"><a href="/category/cs-hardware.html" class="block px-4 py-2 text-sm text-gray-800 hover:bg-gray-100">हार्डवेयर</a><a href="/category/cs-software.html" class="block px-4 py-2 text-sm text-gray-800 hover:bg-gray-100">सॉफ़्टवेयर</a><a href="/category/cs-network.html" class="block px-4 py-2 text-sm text-gray-800 hover:bg-gray-100">नेटवर्क और सुरक्षा</a></div></div><div class="group relative"><a href="/category/number-system.html" class="block rounded px-3 py-2 text-sm font-semibold text-gray-800 hover:bg-gray-100">कंप्यूटर में नंबर सिस्टम</a></div><div class="group relative"><a href="/category/database.html" class="block rounded px-3 py-2 text-sm font-semibold text-gray-800 hover:bg-gray-100">डेटाबेस</a></div><div class="group relative"><a href="/category/lang.html" class="block rounded px-3 py-2 text-sm font-semibold text-gray-800 hover:bg-gray-100">कंप्यूटर भाषाएं<!-- --> ▾</a><div class="absolute left-0 top-full hidden min-w-44 rounded border border-gray-200 bg-white py-1 shadow-lg group-hover:block"><a href="/category/lang-c.html" class="block px-4 py-2 text-sm text-gray-800 hover:bg-gray-100">सी</a><a href="/category/lang-python.html" class="block px-4 py-2 text-sm text-gray-800 hover:bg-gray-100">पायथन</a><a href="/category/lang-js.html" class="block px-4 py-2 text-sm text-gray-800 hover:bg-gray-100">जावास्क्रिप्ट</a><a href="/category/lang-go.html" class="block px-4 py-2 text-sm text-gray-800 hover:bg-gray-100">गो</a></div></div><div class="group relative"><a href="/category/dsa.html" class="block rounded px-3 py-2 text-sm font-semibold text-gray-800 hover:bg-gray-100">डीएसए</a></div><div class="group relative"><a href="/category/math.html" class="block rounded px-3 py-2 text-sm font-semibold text-gray-800 hover:bg-gray-100">गणित<!-- --> ▾</a><div class="absolute left-0 top-full hidden min-w-44 rounded border border-gray-200 bg-white py-1 shadow-lg group-hover:block"><a href="/category/math-6-8.html" class="block px-4 py-2 text-sm text-gray-800 hover:bg-gray-100">क्लास 6-8</a><a href="/category/math-9-10.html" class="block px-4 py-2 text-sm text-gray-800 hover:bg-gray-100">क्लास 9-10</a></div></div><div class="group relative"><a href="/category/misc.html" class="block rounded px-3 py-2 text-sm font-semibold text-gray-800 hover:bg-gray-100">विविध</a></div></div><div class="flex justify-center px-4 py-2 md:hidden"><button class="rounded border border-gray-300 px-4 py-1 text-sm font-semibold">Menu</button></div></nav><main class="mx-auto max-w-5xl px-3 py-6"><p class="mb-3 px-2 text-sm text-gray-500"><a href="/" class="text-blue-700 underline">होम</a><span> › <!-- -->कंप्यूटर भाषाएं</span><span> › <!-- -->पायथन</span></p><a href="/dashboard.html?slug=adhyaaya-chahah-yuuzara-inaputa-aura-while-luupa-20261215172557" class="ml-4 text-blue-700 underline">Edit</a><button class="ml-4 text-blue-700 underline">पढ़ाने का लिंक कॉपी करें</button><iframe title="अध्याय छहः यूज़र इनपुट और while लूप" srcDoc="&lt;!DOCTYPE html&gt;&lt;html lang=&quot;hi&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;&lt;base target=&quot;_blank&quot;&gt;&lt;style&gt;body{max-width:46rem!important;margin-left:auto!important;margin-right:auto!important;padding-left:1rem!important;padding-right:1rem!important}p,li{line-height:1.9!important}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;style&gt;
+.nsw{font-family:inherit;font-size:21px;line-height:1.9;color:#1f2937}
+.nsw h2{font-size:1.5em;color:#1b4d2e;border-bottom:4px solid #1b4d2e;padding-bottom:6px;margin-top:2.2em}
+.nsw h3{font-size:1.25em;color:#1b4d2e;margin-top:1.7em}
+.nsw code{background:#eef2ee;padding:1px 7px;border-radius:4px;font-family:Consolas,&quot;Courier New&quot;,monospace;font-size:.95em}
+.nsw pre{background:#f6f8f6;border:1px solid #cfd8cf;border-left:6px solid #1b4d2e;border-radius:8px;padding:14px 16px;overflow-x:auto;font-family:Consolas,&quot;Courier New&quot;,monospace;font-size:.95em;line-height:1.65;margin:12px 0}
+.nsw pre.out{background:#ecfdf3;border-left-color:#16a34a}
+.nsw pre.err{background:#fff1f0;border-left-color:#dc2626}
+.nsw .lbl{display:inline-block;font-size:.8em;font-weight:bold;color:#fff;background:#1b4d2e;padding:1px 12px;border-radius:12px;margin-top:6px}
+.nsw .lbl.o{background:#16a34a}.nsw .lbl.e{background:#dc2626}
+.nsw table{border-collapse:collapse;width:100%;margin:14px 0;background:#fff;border:1px solid #cfd8cf}
+.nsw th{background:#1b4d2e;color:#fff;text-align:left;padding:10px 14px}
+.nsw td{padding:10px 14px;border-top:1px solid #dbe4db;vertical-align:top}
+.nsw tr:nth-child(even) td{background:#f3f8f3}
+.nsw .box{border-radius:10px;padding:14px 18px;margin:16px 0;border:1px solid}
+.nsw .info{background:#dbeafe;border-color:#93c5fd}
+.nsw .warn{background:#fef3c7;border-color:#fcd34d}
+.nsw .good{background:#dcfce7;border-color:#86efac}
+.nsw .bad{background:#fee2e2;border-color:#fca5a5}
+.nsw .box b.t{display:block;margin-bottom:4px}
+.nsw figure{margin:18px 0;text-align:center;background:#f9fbf9;border:1px solid #cfd8cf;border-radius:10px;padding:12px}
+.nsw figure svg{max-width:100%;height:auto}
+.nsw figcaption{font-size:.85em;color:#4b5563;margin-top:6px}
+.nsw .toc{background:#f3f8f3;border:1px solid #cfd8cf;border-radius:10px;padding:10px 24px}
+.nsw .ex{background:#fffbeb;border:2px dashed #f59e0b;border-radius:10px;padding:10px 20px;margin:16px 0}
+.nsw .ex h4{margin:0 0 6px;color:#b45309;font-size:1.1em}
+.nsw .hl-r{background:#fecaca;padding:0 3px;border-radius:3px}
+.nsw .hl-b{background:#bfdbfe;padding:0 3px;border-radius:3px}
+.nsw .hl-g{background:#bbf7d0;padding:0 3px;border-radius:3px}
+&lt;/style&gt;
+&lt;div class=&quot;nsw&quot;&gt;
+
+&lt;div class=&quot;box info&quot;&gt;&lt;b class=&quot;t&quot;&gt;यह पाठ किस आधार पर है&lt;/b&gt;
+Python की अधिकृत Tutorial (docs.python.org/3/tutorial) के अध्याय 4.1, 4.5 और 5.1 तथा Eric Matthes की &lt;i&gt;Python Crash Course&lt;/i&gt; के विषय-क्रम पर आधारित है। यह अनुवाद नहीं, लिप्यंतरण है। व्याख्या, उदाहरण और अभ्यास नए लिखे गए हैं।&lt;/div&gt;
+
+&lt;div class=&quot;box warn&quot;&gt;&lt;b class=&quot;t&quot;&gt;इस पाठ के कोड कैसे चलाएँ&lt;/b&gt;इस पाठ में प्रोग्राम आपसे कुछ पूछता है और आप टाइप करके जवाब देते हैं। इसलिए फ़ाइल (जैसे &lt;code&gt;practise.py&lt;/code&gt;) को &lt;b&gt;टर्मिनल में&lt;/b&gt; चलाइए: &lt;code&gt;python3 practise.py&lt;/code&gt;। जब प्रोग्राम रुककर इंतज़ार करे, तब अपना जवाब लिखकर Enter दबाइए।&lt;/div&gt;
+
+&lt;h2&gt;इस पाठ में क्या सीखेंगे&lt;/h2&gt;
+&lt;div class=&quot;toc&quot;&gt;&lt;ol&gt;
+&lt;li&gt;input(): यूज़र से जवाब लेना&lt;/li&gt;
+&lt;li&gt;int(): संख्या के रूप में इनपुट लेना&lt;/li&gt;
+&lt;li&gt;मॉड्यूलो (%) चिह्न&lt;/li&gt;
+&lt;li&gt;while लूप&lt;/li&gt;
+&lt;li&gt;लूप को रोकने के तरीके: शर्त, फ़्लैग, break, continue&lt;/li&gt;
+&lt;li&gt;अनंत लूप (Infinite Loop) से बचना&lt;/li&gt;
+&lt;li&gt;while लूप के साथ लिस्ट और डिक्शनरी&lt;/li&gt;
+&lt;/ol&gt;&lt;/div&gt;
+
+&lt;!-- ============ 1 ============ --&gt;
+&lt;h2&gt;1. input(): यूज़र से जवाब लेना&lt;/h2&gt;
+&lt;p&gt;अब तक प्रोग्राम में सारी वैल्यू हम खुद लिखते थे। &lt;code&gt;input()&lt;/code&gt; प्रोग्राम को &lt;b&gt;रोककर&lt;/b&gt; यूज़र से पाठ माँगता है, और जो भी यूज़र लिखता है उसे वापस दे देता है।&lt;/p&gt;
+&lt;pre&gt;message = input(&quot;कुछ लिखिए, मैं उसे दोहराऊँगा: &quot;)
+print(message)&lt;/pre&gt;
+&lt;span class=&quot;lbl o&quot;&gt;चलने पर (नीला हिस्सा आप टाइप करते हैं)&lt;/span&gt;
+&lt;pre class=&quot;out&quot;&gt;कुछ लिखिए, मैं उसे दोहराऊँगा: &lt;span class=&quot;hl-b&quot;&gt;नमस्ते Python&lt;/span&gt;
+नमस्ते Python&lt;/pre&gt;
+
+&lt;figure&gt;
+&lt;svg viewBox=&quot;0 0 700 170&quot; width=&quot;700&quot; role=&quot;img&quot; aria-label=&quot;input() का काम&quot;&gt;
+&lt;defs&gt;&lt;marker id=&quot;f1&quot; markerWidth=&quot;10&quot; markerHeight=&quot;10&quot; refX=&quot;8&quot; refY=&quot;5&quot; orient=&quot;auto&quot;&gt;&lt;path d=&quot;M0,0 L10,5 L0,10 z&quot; fill=&quot;#475569&quot;/&gt;&lt;/marker&gt;&lt;/defs&gt;
+&lt;g font-size=&quot;17&quot; text-anchor=&quot;middle&quot;&gt;
+&lt;rect x=&quot;15&quot; y=&quot;50&quot; width=&quot;150&quot; height=&quot;70&quot; rx=&quot;12&quot; fill=&quot;#dbeafe&quot; stroke=&quot;#3b82f6&quot; stroke-width=&quot;3&quot;/&gt;
+&lt;text x=&quot;90&quot; y=&quot;80&quot; font-family=&quot;monospace&quot;&gt;input(&quot;...&quot;)&lt;/text&gt;&lt;text x=&quot;90&quot; y=&quot;104&quot; font-size=&quot;14&quot; fill=&quot;#475569&quot;&gt;सवाल दिखाता है&lt;/text&gt;
+&lt;line x1=&quot;165&quot; y1=&quot;85&quot; x2=&quot;215&quot; y2=&quot;85&quot; stroke=&quot;#475569&quot; stroke-width=&quot;3&quot; marker-end=&quot;url(#f1)&quot;/&gt;
+&lt;rect x=&quot;220&quot; y=&quot;50&quot; width=&quot;150&quot; height=&quot;70&quot; rx=&quot;35&quot; fill=&quot;#fde68a&quot; stroke=&quot;#f59e0b&quot; stroke-width=&quot;3&quot;/&gt;
+&lt;text x=&quot;295&quot; y=&quot;80&quot;&gt;रुककर&lt;/text&gt;&lt;text x=&quot;295&quot; y=&quot;104&quot;&gt;इंतज़ार&lt;/text&gt;
+&lt;line x1=&quot;370&quot; y1=&quot;85&quot; x2=&quot;420&quot; y2=&quot;85&quot; stroke=&quot;#475569&quot; stroke-width=&quot;3&quot; marker-end=&quot;url(#f1)&quot;/&gt;
+&lt;rect x=&quot;425&quot; y=&quot;50&quot; width=&quot;130&quot; height=&quot;70&quot; rx=&quot;12&quot; fill=&quot;#fff&quot; stroke=&quot;#9ca3af&quot; stroke-width=&quot;3&quot;/&gt;
+&lt;text x=&quot;490&quot; y=&quot;80&quot;&gt;यूज़र टाइप&lt;/text&gt;&lt;text x=&quot;490&quot; y=&quot;104&quot;&gt;+ Enter&lt;/text&gt;
+&lt;line x1=&quot;555&quot; y1=&quot;85&quot; x2=&quot;590&quot; y2=&quot;85&quot; stroke=&quot;#475569&quot; stroke-width=&quot;3&quot; marker-end=&quot;url(#f1)&quot;/&gt;
+&lt;rect x=&quot;595&quot; y=&quot;50&quot; width=&quot;95&quot; height=&quot;70&quot; rx=&quot;12&quot; fill=&quot;#dcfce7&quot; stroke=&quot;#16a34a&quot; stroke-width=&quot;3&quot;/&gt;
+&lt;text x=&quot;642&quot; y=&quot;80&quot; font-family=&quot;monospace&quot; font-size=&quot;15&quot;&gt;message&lt;/text&gt;&lt;text x=&quot;642&quot; y=&quot;104&quot; font-size=&quot;13&quot; fill=&quot;#475569&quot;&gt;में रखा गया&lt;/text&gt;
+&lt;/g&gt;
+&lt;/svg&gt;
+&lt;figcaption&gt;सवाल दिखता है, प्रोग्राम रुकता है, यूज़र का जवाब वेरिएबल में चला जाता है।&lt;/figcaption&gt;
+&lt;/figure&gt;
+
+&lt;h3&gt;साफ़ सवाल पूछिए&lt;/h3&gt;
+&lt;pre&gt;name = input(&quot;आपका नाम क्या है? &quot;)
+print(f&quot;नमस्ते, {name}!&quot;)&lt;/pre&gt;
+&lt;div class=&quot;box good&quot;&gt;&lt;b class=&quot;t&quot;&gt;आदत&lt;/b&gt;सवाल के अंत में एक &lt;b&gt;space&lt;/b&gt; रखिए, ताकि यूज़र का जवाब सवाल से चिपककर न दिखे।&lt;/div&gt;
+
+&lt;h3&gt;लंबा सवाल&lt;/h3&gt;
+&lt;pre&gt;prompt = &quot;हम आपको पहचानना चाहते हैं।&quot;
+prompt += &quot;\nकृपया अपना नाम बताइए: &quot;
+name = input(prompt)
+print(f&quot;\nनमस्ते, {name}!&quot;)&lt;/pre&gt;
+&lt;p&gt;&lt;code&gt;+=&lt;/code&gt; पुरानी स्ट्रिंग के आगे नया पाठ जोड़ देता है। &lt;code&gt;prompt += &quot;...&quot;&lt;/code&gt; और &lt;code&gt;prompt = prompt + &quot;...&quot;&lt;/code&gt; एक ही बात हैं।&lt;/p&gt;
+
+&lt;!-- ============ 2 ============ --&gt;
+&lt;h2&gt;2. int(): संख्या के रूप में इनपुट&lt;/h2&gt;
+&lt;div class=&quot;box bad&quot;&gt;&lt;b class=&quot;t&quot;&gt;सबसे बड़ी गलतफ़हमी&lt;/b&gt;&lt;code&gt;input()&lt;/code&gt; हमेशा &lt;b&gt;स्ट्रिंग&lt;/b&gt; देता है। यूज़र &lt;code&gt;21&lt;/code&gt; लिखे तो भी Python को वह पाठ &lt;code&gt;&quot;21&quot;&lt;/code&gt; मिलता है, संख्या 21 नहीं।&lt;/div&gt;
+&lt;pre&gt;age = input(&quot;आपकी उम्र क्या है? &quot;)
+if age &gt;= 18:
+    print(&quot;आप बालिग हैं।&quot;)&lt;/pre&gt;
+&lt;span class=&quot;lbl e&quot;&gt;Error&lt;/span&gt;
+&lt;pre class=&quot;err&quot;&gt;TypeError: &#x27;&gt;=&#x27; not supported between instances of &#x27;str&#x27; and &#x27;int&#x27;&lt;/pre&gt;
+&lt;p&gt;स्ट्रिंग की संख्या से तुलना नहीं हो सकती। पहले &lt;code&gt;int()&lt;/code&gt; से संख्या बनाइए:&lt;/p&gt;
+&lt;pre&gt;age = input(&quot;आपकी उम्र क्या है? &quot;)
+age = int(age)
+if age &gt;= 18:
+    print(&quot;आप बालिग हैं।&quot;)
+else:
+    print(&quot;आप अभी नाबालिग हैं।&quot;)&lt;/pre&gt;
+
+&lt;figure&gt;
+&lt;svg viewBox=&quot;0 0 700 150&quot; width=&quot;700&quot; role=&quot;img&quot; aria-label=&quot;स्ट्रिंग से संख्या&quot;&gt;
+&lt;defs&gt;&lt;marker id=&quot;f2&quot; markerWidth=&quot;10&quot; markerHeight=&quot;10&quot; refX=&quot;8&quot; refY=&quot;5&quot; orient=&quot;auto&quot;&gt;&lt;path d=&quot;M0,0 L10,5 L0,10 z&quot; fill=&quot;#475569&quot;/&gt;&lt;/marker&gt;&lt;/defs&gt;
+&lt;g font-size=&quot;20&quot; text-anchor=&quot;middle&quot; font-family=&quot;monospace&quot;&gt;
+&lt;rect x=&quot;20&quot; y=&quot;40&quot; width=&quot;170&quot; height=&quot;60&quot; rx=&quot;10&quot; fill=&quot;#fde68a&quot; stroke=&quot;#f59e0b&quot; stroke-width=&quot;3&quot;/&gt;&lt;text x=&quot;105&quot; y=&quot;78&quot;&gt;&quot;21&quot;&lt;/text&gt;
+&lt;text x=&quot;105&quot; y=&quot;125&quot; font-size=&quot;15&quot; font-family=&quot;sans-serif&quot; fill=&quot;#475569&quot;&gt;स्ट्रिंग (पाठ)&lt;/text&gt;
+&lt;line x1=&quot;190&quot; y1=&quot;70&quot; x2=&quot;270&quot; y2=&quot;70&quot; stroke=&quot;#475569&quot; stroke-width=&quot;3&quot; marker-end=&quot;url(#f2)&quot;/&gt;
+&lt;rect x=&quot;275&quot; y=&quot;40&quot; width=&quot;150&quot; height=&quot;60&quot; rx=&quot;30&quot; fill=&quot;#1b4d2e&quot;/&gt;&lt;text x=&quot;350&quot; y=&quot;78&quot; fill=&quot;#fff&quot;&gt;int( )&lt;/text&gt;
+&lt;line x1=&quot;425&quot; y1=&quot;70&quot; x2=&quot;505&quot; y2=&quot;70&quot; stroke=&quot;#475569&quot; stroke-width=&quot;3&quot; marker-end=&quot;url(#f2)&quot;/&gt;
+&lt;rect x=&quot;510&quot; y=&quot;40&quot; width=&quot;170&quot; height=&quot;60&quot; rx=&quot;10&quot; fill=&quot;#bbf7d0&quot; stroke=&quot;#16a34a&quot; stroke-width=&quot;3&quot;/&gt;&lt;text x=&quot;595&quot; y=&quot;78&quot;&gt;21&lt;/text&gt;
+&lt;text x=&quot;595&quot; y=&quot;125&quot; font-size=&quot;15&quot; font-family=&quot;sans-serif&quot; fill=&quot;#475569&quot;&gt;इंटीजर (संख्या)&lt;/text&gt;
+&lt;/g&gt;
+&lt;/svg&gt;
+&lt;figcaption&gt;&lt;code&gt;int()&lt;/code&gt; पाठ को संख्या में बदल देता है।&lt;/figcaption&gt;
+&lt;/figure&gt;
+
+&lt;h3&gt;दशमलव वाली संख्या: &lt;code&gt;float()&lt;/code&gt;&lt;/h3&gt;
+&lt;pre&gt;height = float(input(&quot;आपकी ऊँचाई मीटर में: &quot;))
+print(f&quot;आपकी ऊँचाई {height} मीटर है।&quot;)&lt;/pre&gt;
+
+&lt;h3&gt;जब यूज़र संख्या की जगह कुछ और लिख दे&lt;/h3&gt;
+&lt;pre&gt;age = int(&quot;abc&quot;)&lt;/pre&gt;
+&lt;pre class=&quot;err&quot;&gt;ValueError: invalid literal for int() with base 10: &#x27;abc&#x27;&lt;/pre&gt;
+&lt;p&gt;इस गलती को सँभालना हम अगले पाठों में (Exceptions) सीखेंगे। अभी सिर्फ पहचानिए कि इसका मतलब है &quot;यह पाठ संख्या में नहीं बदल सकता।&quot;&lt;/p&gt;
+
+&lt;h3&gt;उदाहरण: रोलर कोस्टर&lt;/h3&gt;
+&lt;pre&gt;height = input(&quot;आपकी ऊँचाई सेंटीमीटर में कितनी है? &quot;)
+height = int(height)
+if height &gt;= 120:
+    print(&quot;\nआप सवारी कर सकते हैं!&quot;)
+else:
+    print(&quot;\nमाफ़ कीजिए, अभी आप छोटे हैं।&quot;)&lt;/pre&gt;
+
+&lt;div class=&quot;ex&quot;&gt;&lt;h4&gt;अभ्यास 1&lt;/h4&gt;
+&lt;ol&gt;
+&lt;li&gt;यूज़र से पूछिए कि वह कौन-सी कार किराये पर लेना चाहता है, और &quot;मैं देखता हूँ ___ मिलती है या नहीं&quot; छापिए।&lt;/li&gt;
+&lt;li&gt;रेस्तरां की बुकिंग: पूछिए कितने लोग खाना खाएँगे। 8 से ज़्यादा हों तो &quot;इंतज़ार करना होगा&quot;, नहीं तो &quot;टेबल तैयार है&quot; छापिए।&lt;/li&gt;
+&lt;li&gt;यूज़र से दो संख्याएँ माँगकर उनका जोड़ छापिए। (संकेत: &lt;code&gt;int()&lt;/code&gt; मत भूलिए।)&lt;/li&gt;
+&lt;/ol&gt;&lt;/div&gt;
+
+&lt;!-- ============ 3 ============ --&gt;
+&lt;h2&gt;3. मॉड्यूलो चिह्न (%)&lt;/h2&gt;
+&lt;p&gt;% भाग देता है, पर &lt;b&gt;भागफल नहीं, शेषफल (remainder)&lt;/b&gt; बताता है।&lt;/p&gt;
+&lt;pre&gt;print(4 % 3)    # 1
+print(5 % 3)    # 2
+print(6 % 3)    # 0
+print(7 % 3)    # 1&lt;/pre&gt;
+&lt;table&gt;
+&lt;tr&gt;&lt;th&gt;कोड&lt;/th&gt;&lt;th&gt;हिसाब&lt;/th&gt;&lt;th&gt;शेषफल&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;code&gt;7 % 3&lt;/code&gt;&lt;/td&gt;&lt;td&gt;7 = 3 × 2 + &lt;b&gt;1&lt;/b&gt;&lt;/td&gt;&lt;td&gt;1&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;code&gt;6 % 3&lt;/code&gt;&lt;/td&gt;&lt;td&gt;6 = 3 × 2 + &lt;b&gt;0&lt;/b&gt;&lt;/td&gt;&lt;td&gt;0&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;code&gt;10 % 4&lt;/code&gt;&lt;/td&gt;&lt;td&gt;10 = 4 × 2 + &lt;b&gt;2&lt;/b&gt;&lt;/td&gt;&lt;td&gt;2&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;
+&lt;p&gt;सबसे आम इस्तेमाल: &lt;b&gt;सम या विषम&lt;/b&gt; जाँचना। शेषफल 0 हो तो संख्या 2 से पूरी बँटती है, यानी सम है।&lt;/p&gt;
+&lt;pre&gt;number = int(input(&quot;एक संख्या लिखिए, मैं बताऊँगा सम है या विषम: &quot;))
+if number % 2 == 0:
+    print(f&quot;{number} सम है।&quot;)
+else:
+    print(f&quot;{number} विषम है।&quot;)&lt;/pre&gt;
+
+&lt;!-- ============ 4 ============ --&gt;
+&lt;h2&gt;4. while लूप&lt;/h2&gt;
+&lt;p&gt;&lt;code&gt;for&lt;/code&gt; लूप लिस्ट की हर वैल्यू के लिए चलता है। &lt;code&gt;while&lt;/code&gt; लूप &lt;b&gt;तब तक चलता है जब तक शर्त सही (True) है।&lt;/b&gt; इसमें पहले से पता होना ज़रूरी नहीं कि कितनी बार चलेगा।&lt;/p&gt;
+&lt;pre&gt;current_number = 1
+while current_number &amp;lt;= 5:
+    print(current_number)
+    current_number += 1&lt;/pre&gt;
+&lt;span class=&quot;lbl o&quot;&gt;आउटपुट (Output)&lt;/span&gt;
+&lt;pre class=&quot;out&quot;&gt;1
+2
+3
+4
+5&lt;/pre&gt;
+
+&lt;figure&gt;
+&lt;svg viewBox=&quot;0 0 700 330&quot; width=&quot;700&quot; role=&quot;img&quot; aria-label=&quot;while लूप का फ्लोचार्ट&quot;&gt;
+&lt;defs&gt;&lt;marker id=&quot;f3&quot; markerWidth=&quot;10&quot; markerHeight=&quot;10&quot; refX=&quot;8&quot; refY=&quot;5&quot; orient=&quot;auto&quot;&gt;&lt;path d=&quot;M0,0 L10,5 L0,10 z&quot; fill=&quot;#475569&quot;/&gt;&lt;/marker&gt;&lt;/defs&gt;
+&lt;rect x=&quot;260&quot; y=&quot;8&quot; width=&quot;180&quot; height=&quot;40&quot; rx=&quot;20&quot; fill=&quot;#1b4d2e&quot;/&gt;&lt;text x=&quot;350&quot; y=&quot;34&quot; text-anchor=&quot;middle&quot; font-size=&quot;17&quot; font-weight=&quot;bold&quot; fill=&quot;#fff&quot; font-family=&quot;monospace&quot;&gt;current = 1&lt;/text&gt;
+&lt;line x1=&quot;350&quot; y1=&quot;48&quot; x2=&quot;350&quot; y2=&quot;72&quot; stroke=&quot;#475569&quot; stroke-width=&quot;3&quot; marker-end=&quot;url(#f3)&quot;/&gt;
+&lt;polygon points=&quot;350,75 470,115 350,155 230,115&quot; fill=&quot;#fef3c7&quot; stroke=&quot;#f59e0b&quot; stroke-width=&quot;3&quot;/&gt;
+&lt;text x=&quot;350&quot; y=&quot;122&quot; text-anchor=&quot;middle&quot; font-size=&quot;18&quot; font-family=&quot;monospace&quot;&gt;current &amp;lt;= 5 ?&lt;/text&gt;
+&lt;line x1=&quot;350&quot; y1=&quot;155&quot; x2=&quot;350&quot; y2=&quot;190&quot; stroke=&quot;#475569&quot; stroke-width=&quot;3&quot; marker-end=&quot;url(#f3)&quot;/&gt;
+&lt;text x=&quot;362&quot; y=&quot;178&quot; font-size=&quot;15&quot; fill=&quot;#16a34a&quot; font-weight=&quot;bold&quot;&gt;True&lt;/text&gt;
+&lt;rect x=&quot;250&quot; y=&quot;193&quot; width=&quot;200&quot; height=&quot;40&quot; rx=&quot;10&quot; fill=&quot;#dbeafe&quot; stroke=&quot;#3b82f6&quot; stroke-width=&quot;3&quot;/&gt;&lt;text x=&quot;350&quot; y=&quot;219&quot; text-anchor=&quot;middle&quot; font-size=&quot;17&quot; font-family=&quot;monospace&quot;&gt;print(current)&lt;/text&gt;
+&lt;line x1=&quot;350&quot; y1=&quot;233&quot; x2=&quot;350&quot; y2=&quot;255&quot; stroke=&quot;#475569&quot; stroke-width=&quot;3&quot; marker-end=&quot;url(#f3)&quot;/&gt;
+&lt;rect x=&quot;250&quot; y=&quot;258&quot; width=&quot;200&quot; height=&quot;40&quot; rx=&quot;10&quot; fill=&quot;#dbeafe&quot; stroke=&quot;#3b82f6&quot; stroke-width=&quot;3&quot;/&gt;&lt;text x=&quot;350&quot; y=&quot;284&quot; text-anchor=&quot;middle&quot; font-size=&quot;17&quot; font-family=&quot;monospace&quot;&gt;current += 1&lt;/text&gt;
+&lt;path d=&quot;M250 278 L120 278 L120 115 L228 115&quot; fill=&quot;none&quot; stroke=&quot;#475569&quot; stroke-width=&quot;3&quot; marker-end=&quot;url(#f3)&quot;/&gt;
+&lt;text x=&quot;130&quot; y=&quot;200&quot; font-size=&quot;15&quot; fill=&quot;#475569&quot;&gt;शर्त फिर से जाँचो&lt;/text&gt;
+&lt;path d=&quot;M470 115 L600 115 L600 300&quot; fill=&quot;none&quot; stroke=&quot;#475569&quot; stroke-width=&quot;3&quot; marker-end=&quot;url(#f3)&quot;/&gt;
+&lt;text x=&quot;520&quot; y=&quot;105&quot; font-size=&quot;15&quot; fill=&quot;#dc2626&quot; font-weight=&quot;bold&quot;&gt;False&lt;/text&gt;
+&lt;rect x=&quot;520&quot; y=&quot;302&quot; width=&quot;160&quot; height=&quot;26&quot; rx=&quot;13&quot; fill=&quot;#fee2e2&quot; stroke=&quot;#ef4444&quot; stroke-width=&quot;2&quot;/&gt;&lt;text x=&quot;600&quot; y=&quot;321&quot; text-anchor=&quot;middle&quot; font-size=&quot;14&quot;&gt;लूप खत्म&lt;/text&gt;
+&lt;/svg&gt;
+&lt;figcaption&gt;हर चक्कर से पहले शर्त जाँची जाती है। False होते ही लूप रुक जाता है।&lt;/figcaption&gt;
+&lt;/figure&gt;
+
+&lt;h3&gt;कदम-दर-कदम&lt;/h3&gt;
+&lt;table&gt;
+&lt;tr&gt;&lt;th&gt;चक्कर&lt;/th&gt;&lt;th&gt;&lt;code&gt;current&lt;/code&gt; (शर्त जाँचते समय)&lt;/th&gt;&lt;th&gt;&lt;code&gt;current &amp;lt;= 5&lt;/code&gt;&lt;/th&gt;&lt;th&gt;काम&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;1&lt;/td&gt;&lt;td&gt;1&lt;/td&gt;&lt;td&gt;True&lt;/td&gt;&lt;td&gt;1 छापा, current = 2&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;2&lt;/td&gt;&lt;td&gt;2&lt;/td&gt;&lt;td&gt;True&lt;/td&gt;&lt;td&gt;2 छापा, current = 3&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;3&lt;/td&gt;&lt;td&gt;3&lt;/td&gt;&lt;td&gt;True&lt;/td&gt;&lt;td&gt;3 छापा, current = 4&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;4&lt;/td&gt;&lt;td&gt;4&lt;/td&gt;&lt;td&gt;True&lt;/td&gt;&lt;td&gt;4 छापा, current = 5&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;5&lt;/td&gt;&lt;td&gt;5&lt;/td&gt;&lt;td&gt;True&lt;/td&gt;&lt;td&gt;5 छापा, current = 6&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;6&lt;/td&gt;&lt;td&gt;6&lt;/td&gt;&lt;td&gt;False&lt;/td&gt;&lt;td&gt;लूप खत्म&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;
+
+&lt;div class=&quot;box info&quot;&gt;&lt;b class=&quot;t&quot;&gt;for और while में चुनाव&lt;/b&gt;
+&lt;table&gt;
+&lt;tr&gt;&lt;th&gt;for&lt;/th&gt;&lt;th&gt;while&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;कितनी बार चलना है, पहले से पता है&lt;/td&gt;&lt;td&gt;कब रुकना है, यह हालात पर निर्भर है&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;लिस्ट, range, डिक्शनरी पर&lt;/td&gt;&lt;td&gt;यूज़र के जवाब, किसी शर्त के बदलने पर&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;&lt;/div&gt;
+
+&lt;!-- ============ 5 ============ --&gt;
+&lt;h2&gt;5. लूप को रोकने के तरीके&lt;/h2&gt;
+
+&lt;h3&gt;5.1 शर्त से: यूज़र खुद बताए कब रुकना है&lt;/h3&gt;
+&lt;pre&gt;prompt = &quot;\nमैं आपकी बात दोहराऊँगा। रुकने के लिए &#x27;quit&#x27; लिखिए: &quot;
+message = &quot;&quot;
+while message != &#x27;quit&#x27;:
+    message = input(prompt)
+    print(message)&lt;/pre&gt;
+&lt;span class=&quot;lbl o&quot;&gt;चलने पर&lt;/span&gt;
+&lt;pre class=&quot;out&quot;&gt;मैं आपकी बात दोहराऊँगा। रुकने के लिए &#x27;quit&#x27; लिखिए: &lt;span class=&quot;hl-b&quot;&gt;नमस्ते&lt;/span&gt;
+नमस्ते
+
+मैं आपकी बात दोहराऊँगा। रुकने के लिए &#x27;quit&#x27; लिखिए: &lt;span class=&quot;hl-b&quot;&gt;quit&lt;/span&gt;
+quit&lt;/pre&gt;
+&lt;p&gt;आख़िर में &lt;code&gt;quit&lt;/code&gt; भी छप गया। इसे ठीक करने के लिए:&lt;/p&gt;
+&lt;pre&gt;while message != &#x27;quit&#x27;:
+    message = input(prompt)
+    if message != &#x27;quit&#x27;:
+        print(message)&lt;/pre&gt;
+
+&lt;h3&gt;5.2 फ़्लैग (Flag) से&lt;/h3&gt;
+&lt;p&gt;जब रुकने की कई वजहें हों, तो एक वेरिएबल रखिए जो बताए कि प्रोग्राम चलता रहे या नहीं। इसे &lt;b&gt;फ़्लैग&lt;/b&gt; कहते हैं।&lt;/p&gt;
+&lt;pre&gt;active = True
+while active:
+    message = input(prompt)
+    if message == &#x27;quit&#x27;:
+        active = False
+    else:
+        print(message)&lt;/pre&gt;
+&lt;p&gt;रुकने की कोई भी वजह मिले, बस &lt;code&gt;active = False&lt;/code&gt; कर दीजिए। लूप की शर्त सरल ही रहती है।&lt;/p&gt;
+
+&lt;h3&gt;5.3 &lt;code&gt;break&lt;/code&gt;: तुरंत लूप से बाहर&lt;/h3&gt;
+&lt;pre&gt;prompt = &quot;\nजिन शहरों में आप गए हैं, उनके नाम बताइए। (रुकने के लिए &#x27;quit&#x27;): &quot;
+while True:
+    city = input(prompt)
+    if city == &#x27;quit&#x27;:
+        break
+    else:
+        print(f&quot;मुझे {city.title()} जाना पसंद आएगा!&quot;)&lt;/pre&gt;
+&lt;div class=&quot;box info&quot;&gt;&lt;b class=&quot;t&quot;&gt;while True&lt;/b&gt;&lt;code&gt;while True:&lt;/code&gt; शर्त हमेशा सही है, इसलिए लूप कभी अपने आप नहीं रुकता। अंदर &lt;code&gt;break&lt;/code&gt; ही उसे रोकता है। यह आम और ठीक तरीका है, बशर्ते &lt;code&gt;break&lt;/code&gt; तक पहुँचने का रास्ता हो।&lt;/div&gt;
+
+&lt;h3&gt;5.4 &lt;code&gt;continue&lt;/code&gt;: इस चक्कर को छोड़कर अगले पर&lt;/h3&gt;
+&lt;pre&gt;current_number = 0
+while current_number &amp;lt; 10:
+    current_number += 1
+    if current_number % 2 == 0:
+        continue
+    print(current_number)&lt;/pre&gt;
+&lt;span class=&quot;lbl o&quot;&gt;आउटपुट&lt;/span&gt;
+&lt;pre class=&quot;out&quot;&gt;1
+3
+5
+7
+9&lt;/pre&gt;
+
+&lt;figure&gt;
+&lt;svg viewBox=&quot;0 0 700 240&quot; width=&quot;700&quot; role=&quot;img&quot; aria-label=&quot;break और continue का फ़र्क&quot;&gt;
+&lt;defs&gt;&lt;marker id=&quot;f4&quot; markerWidth=&quot;10&quot; markerHeight=&quot;10&quot; refX=&quot;8&quot; refY=&quot;5&quot; orient=&quot;auto&quot;&gt;&lt;path d=&quot;M0,0 L10,5 L0,10 z&quot; fill=&quot;#475569&quot;/&gt;&lt;/marker&gt;&lt;/defs&gt;
+&lt;g font-size=&quot;17&quot; text-anchor=&quot;middle&quot;&gt;
+&lt;text x=&quot;175&quot; y=&quot;24&quot; font-weight=&quot;bold&quot; fill=&quot;#dc2626&quot; font-size=&quot;20&quot; font-family=&quot;monospace&quot;&gt;break&lt;/text&gt;
+&lt;text x=&quot;525&quot; y=&quot;24&quot; font-weight=&quot;bold&quot; fill=&quot;#2563eb&quot; font-size=&quot;20&quot; font-family=&quot;monospace&quot;&gt;continue&lt;/text&gt;
+&lt;g font-family=&quot;monospace&quot; font-size=&quot;16&quot;&gt;
+&lt;rect x=&quot;20&quot; y=&quot;40&quot; width=&quot;70&quot; height=&quot;36&quot; rx=&quot;8&quot; fill=&quot;#dbeafe&quot; stroke=&quot;#3b82f6&quot; stroke-width=&quot;2&quot;/&gt;&lt;text x=&quot;55&quot; y=&quot;64&quot;&gt;1&lt;/text&gt;
+&lt;rect x=&quot;105&quot; y=&quot;40&quot; width=&quot;70&quot; height=&quot;36&quot; rx=&quot;8&quot; fill=&quot;#dbeafe&quot; stroke=&quot;#3b82f6&quot; stroke-width=&quot;2&quot;/&gt;&lt;text x=&quot;140&quot; y=&quot;64&quot;&gt;2&lt;/text&gt;
+&lt;rect x=&quot;190&quot; y=&quot;40&quot; width=&quot;70&quot; height=&quot;36&quot; rx=&quot;8&quot; fill=&quot;#fecaca&quot; stroke=&quot;#ef4444&quot; stroke-width=&quot;3&quot;/&gt;&lt;text x=&quot;225&quot; y=&quot;64&quot;&gt;3 ✂&lt;/text&gt;
+&lt;rect x=&quot;275&quot; y=&quot;40&quot; width=&quot;70&quot; height=&quot;36&quot; rx=&quot;8&quot; fill=&quot;#e5e7eb&quot; stroke=&quot;#9ca3af&quot; stroke-width=&quot;2&quot; stroke-dasharray=&quot;5 4&quot;/&gt;&lt;text x=&quot;310&quot; y=&quot;64&quot; fill=&quot;#9ca3af&quot;&gt;4&lt;/text&gt;
+&lt;rect x=&quot;20&quot; y=&quot;130&quot; width=&quot;70&quot; height=&quot;36&quot; rx=&quot;8&quot; fill=&quot;#dbeafe&quot; stroke=&quot;#3b82f6&quot; stroke-width=&quot;2&quot;/&gt;&lt;text x=&quot;55&quot; y=&quot;154&quot;&gt;1&lt;/text&gt;
+&lt;rect x=&quot;105&quot; y=&quot;130&quot; width=&quot;70&quot; height=&quot;36&quot; rx=&quot;8&quot; fill=&quot;#fef3c7&quot; stroke=&quot;#f59e0b&quot; stroke-width=&quot;3&quot;/&gt;&lt;text x=&quot;140&quot; y=&quot;154&quot;&gt;2 ↷&lt;/text&gt;
+&lt;rect x=&quot;190&quot; y=&quot;130&quot; width=&quot;70&quot; height=&quot;36&quot; rx=&quot;8&quot; fill=&quot;#dbeafe&quot; stroke=&quot;#3b82f6&quot; stroke-width=&quot;2&quot;/&gt;&lt;text x=&quot;225&quot; y=&quot;154&quot;&gt;3&lt;/text&gt;
+&lt;rect x=&quot;275&quot; y=&quot;130&quot; width=&quot;70&quot; height=&quot;36&quot; rx=&quot;8&quot; fill=&quot;#fef3c7&quot; stroke=&quot;#f59e0b&quot; stroke-width=&quot;3&quot;/&gt;&lt;text x=&quot;310&quot; y=&quot;154&quot;&gt;4 ↷&lt;/text&gt;
+&lt;/g&gt;
+&lt;text x=&quot;175&quot; y=&quot;104&quot; font-size=&quot;15&quot; fill=&quot;#b91c1c&quot;&gt;3 पर पूरा लूप खत्म&lt;/text&gt;
+&lt;text x=&quot;175&quot; y=&quot;196&quot; font-size=&quot;15&quot; fill=&quot;#b45309&quot;&gt;सिर्फ वही चक्कर छूटा, लूप चलता रहा&lt;/text&gt;
+&lt;/g&gt;
+&lt;line x1=&quot;350&quot; y1=&quot;20&quot; x2=&quot;350&quot; y2=&quot;215&quot; stroke=&quot;#cbd5e1&quot; stroke-dasharray=&quot;6 5&quot;/&gt;
+&lt;g font-size=&quot;17&quot; text-anchor=&quot;middle&quot;&gt;
+&lt;text x=&quot;525&quot; y=&quot;64&quot; fill=&quot;#475569&quot; font-size=&quot;16&quot;&gt;इस चक्कर का बाकी कोड&lt;/text&gt;
+&lt;text x=&quot;525&quot; y=&quot;86&quot; fill=&quot;#475569&quot; font-size=&quot;16&quot;&gt;छोड़कर सीधे अगले पर जाओ&lt;/text&gt;
+&lt;text x=&quot;525&quot; y=&quot;150&quot; fill=&quot;#475569&quot; font-size=&quot;16&quot;&gt;उदाहरण: सम संख्या का print&lt;/text&gt;
+&lt;text x=&quot;525&quot; y=&quot;172&quot; fill=&quot;#475569&quot; font-size=&quot;16&quot;&gt;छोड़ दिया&lt;/text&gt;
+&lt;/g&gt;
+&lt;/svg&gt;
+&lt;figcaption&gt;&lt;code&gt;break&lt;/code&gt; लूप को पूरा बंद करता है। &lt;code&gt;continue&lt;/code&gt; सिर्फ उस एक चक्कर को छोड़ता है।&lt;/figcaption&gt;
+&lt;/figure&gt;
+
+&lt;table&gt;
+&lt;tr&gt;&lt;th&gt;&lt;/th&gt;&lt;th&gt;&lt;code&gt;break&lt;/code&gt;&lt;/th&gt;&lt;th&gt;&lt;code&gt;continue&lt;/code&gt;&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;असर&lt;/td&gt;&lt;td&gt;लूप खत्म&lt;/td&gt;&lt;td&gt;इस चक्कर का बाकी हिस्सा छूटा&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;उसके बाद&lt;/td&gt;&lt;td&gt;लूप के बाद वाला कोड&lt;/td&gt;&lt;td&gt;लूप का अगला चक्कर&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;
+
+&lt;!-- ============ 6 ============ --&gt;
+&lt;h2&gt;6. अनंत लूप (Infinite Loop) से बचना&lt;/h2&gt;
+&lt;p&gt;अगर लूप की शर्त कभी False नहीं होती, तो लूप कभी नहीं रुकता।&lt;/p&gt;
+&lt;pre&gt;x = 1
+while x &amp;lt;= 5:
+    print(x)       # x बढ़ाना भूल गए!&lt;/pre&gt;
+&lt;div class=&quot;box bad&quot;&gt;&lt;b class=&quot;t&quot;&gt;यह हमेशा 1, 1, 1... छापता रहेगा&lt;/b&gt;रोकने के लिए टर्मिनल में &lt;b&gt;Ctrl + C&lt;/b&gt; दबाइए। यह इस काम का पक्का तरीका है।&lt;/div&gt;
+&lt;div class=&quot;box good&quot;&gt;&lt;b class=&quot;t&quot;&gt;हर while लूप से पहले ये तीन सवाल पूछिए&lt;/b&gt;
+&lt;ol&gt;
+&lt;li&gt;शर्त में कौन-सा वेरिएबल है?&lt;/li&gt;
+&lt;li&gt;लूप के भीतर वह वेरिएबल कहाँ बदल रहा है?&lt;/li&gt;
+&lt;li&gt;क्या वह कभी ऐसी वैल्यू पर पहुँचेगा जहाँ शर्त False हो जाए?&lt;/li&gt;
+&lt;/ol&gt;&lt;/div&gt;
+
+&lt;div class=&quot;ex&quot;&gt;&lt;h4&gt;अभ्यास 2&lt;/h4&gt;
+&lt;ol&gt;
+&lt;li&gt;यूज़र से बार-बार पिज़्ज़ा की टॉपिंग पूछिए। &#x27;quit&#x27; लिखने पर रुकिए। हर टॉपिंग के साथ &quot;हम ___ डाल देंगे&quot; छापिए। इसे शर्त, फ़्लैग और &lt;code&gt;break&lt;/code&gt;, तीनों तरीकों से बनाइए।&lt;/li&gt;
+&lt;li&gt;सिनेमा टिकट: पूछिए &quot;आपकी उम्र क्या है?&quot; 3 से कम उम्र पर मुफ़्त, 3 से 12 तक 10 रुपये, 12 से ऊपर 15 रुपये। &#x27;quit&#x27; पर रुकिए।&lt;/li&gt;
+&lt;li&gt;1 से 20 तक की संख्याएँ छापिए, पर 5 के गुणज (5, 10, 15, 20) छोड़ दीजिए। (&lt;code&gt;continue&lt;/code&gt; से)&lt;/li&gt;
+&lt;li&gt;जानबूझकर एक अनंत लूप बनाकर Ctrl + C से रोकिए।&lt;/li&gt;
+&lt;/ol&gt;&lt;/div&gt;
+
+&lt;!-- ============ 7 ============ --&gt;
+&lt;h2&gt;7. while लूप के साथ लिस्ट और डिक्शनरी&lt;/h2&gt;
+&lt;p&gt;&lt;code&gt;for&lt;/code&gt; लूप चलते समय लिस्ट बदलना ख़तरनाक है। जिस लिस्ट को बदलते हुए चलाना हो, उसके लिए &lt;code&gt;while&lt;/code&gt; सही रहता है।&lt;/p&gt;
+
+&lt;h3&gt;7.1 एक लिस्ट से दूसरी में वैल्यू ले जाना&lt;/h3&gt;
+&lt;pre&gt;unconfirmed_users = [&#x27;alice&#x27;, &#x27;brian&#x27;, &#x27;candace&#x27;]
+confirmed_users = []
+
+while unconfirmed_users:
+    current_user = unconfirmed_users.pop()
+    print(f&quot;जाँच हो रही है: {current_user.title()}&quot;)
+    confirmed_users.append(current_user)
+
+print(&quot;\nजाँचे गए यूज़र:&quot;)
+for confirmed_user in confirmed_users:
+    print(confirmed_user.title())&lt;/pre&gt;
+&lt;span class=&quot;lbl o&quot;&gt;आउटपुट&lt;/span&gt;
+&lt;pre class=&quot;out&quot;&gt;जाँच हो रही है: Candace
+जाँच हो रही है: Brian
+जाँच हो रही है: Alice
+
+जाँचे गए यूज़र:
+Candace
+Brian
+Alice&lt;/pre&gt;
+
+&lt;figure&gt;
+&lt;svg viewBox=&quot;0 0 700 260&quot; width=&quot;700&quot; role=&quot;img&quot; aria-label=&quot;pop और append से वैल्यू का सफ़र&quot;&gt;
+&lt;defs&gt;&lt;marker id=&quot;f5&quot; markerWidth=&quot;10&quot; markerHeight=&quot;10&quot; refX=&quot;8&quot; refY=&quot;5&quot; orient=&quot;auto&quot;&gt;&lt;path d=&quot;M0,0 L10,5 L0,10 z&quot; fill=&quot;#475569&quot;/&gt;&lt;/marker&gt;&lt;/defs&gt;
+&lt;g font-size=&quot;17&quot; text-anchor=&quot;middle&quot; font-family=&quot;monospace&quot;&gt;
+&lt;text x=&quot;120&quot; y=&quot;26&quot; font-family=&quot;sans-serif&quot; font-weight=&quot;bold&quot; fill=&quot;#1b4d2e&quot;&gt;unconfirmed_users&lt;/text&gt;
+&lt;rect x=&quot;20&quot; y=&quot;40&quot; width=&quot;200&quot; height=&quot;38&quot; rx=&quot;8&quot; fill=&quot;#dbeafe&quot; stroke=&quot;#3b82f6&quot; stroke-width=&quot;2&quot;/&gt;&lt;text x=&quot;120&quot; y=&quot;65&quot;&gt;&#x27;alice&#x27;&lt;/text&gt;
+&lt;rect x=&quot;20&quot; y=&quot;88&quot; width=&quot;200&quot; height=&quot;38&quot; rx=&quot;8&quot; fill=&quot;#dbeafe&quot; stroke=&quot;#3b82f6&quot; stroke-width=&quot;2&quot;/&gt;&lt;text x=&quot;120&quot; y=&quot;113&quot;&gt;&#x27;brian&#x27;&lt;/text&gt;
+&lt;rect x=&quot;20&quot; y=&quot;136&quot; width=&quot;200&quot; height=&quot;38&quot; rx=&quot;8&quot; fill=&quot;#fde68a&quot; stroke=&quot;#f59e0b&quot; stroke-width=&quot;4&quot;/&gt;&lt;text x=&quot;120&quot; y=&quot;161&quot;&gt;&#x27;candace&#x27;&lt;/text&gt;
+&lt;text x=&quot;580&quot; y=&quot;26&quot; font-family=&quot;sans-serif&quot; font-weight=&quot;bold&quot; fill=&quot;#1b4d2e&quot;&gt;confirmed_users&lt;/text&gt;
+&lt;rect x=&quot;480&quot; y=&quot;40&quot; width=&quot;200&quot; height=&quot;38&quot; rx=&quot;8&quot; fill=&quot;#f3f4f6&quot; stroke=&quot;#cbd5e1&quot; stroke-width=&quot;2&quot; stroke-dasharray=&quot;5 4&quot;/&gt;
+&lt;rect x=&quot;480&quot; y=&quot;88&quot; width=&quot;200&quot; height=&quot;38&quot; rx=&quot;8&quot; fill=&quot;#f3f4f6&quot; stroke=&quot;#cbd5e1&quot; stroke-width=&quot;2&quot; stroke-dasharray=&quot;5 4&quot;/&gt;
+&lt;rect x=&quot;480&quot; y=&quot;136&quot; width=&quot;200&quot; height=&quot;38&quot; rx=&quot;8&quot; fill=&quot;#bbf7d0&quot; stroke=&quot;#16a34a&quot; stroke-width=&quot;4&quot;/&gt;&lt;text x=&quot;580&quot; y=&quot;161&quot;&gt;&#x27;candace&#x27;&lt;/text&gt;
+&lt;rect x=&quot;270&quot; y=&quot;130&quot; width=&quot;160&quot; height=&quot;50&quot; rx=&quot;25&quot; fill=&quot;#1b4d2e&quot;/&gt;&lt;text x=&quot;350&quot; y=&quot;153&quot; fill=&quot;#fff&quot; font-size=&quot;15&quot;&gt;current_user&lt;/text&gt;&lt;text x=&quot;350&quot; y=&quot;172&quot; fill=&quot;#d1fae5&quot; font-size=&quot;13&quot; font-family=&quot;sans-serif&quot;&gt;pop() → append()&lt;/text&gt;
+&lt;line x1=&quot;220&quot; y1=&quot;155&quot; x2=&quot;268&quot; y2=&quot;155&quot; stroke=&quot;#475569&quot; stroke-width=&quot;3&quot; marker-end=&quot;url(#f5)&quot;/&gt;
+&lt;line x1=&quot;430&quot; y1=&quot;155&quot; x2=&quot;478&quot; y2=&quot;155&quot; stroke=&quot;#475569&quot; stroke-width=&quot;3&quot; marker-end=&quot;url(#f5)&quot;/&gt;
+&lt;/g&gt;
+&lt;text x=&quot;350&quot; y=&quot;225&quot; text-anchor=&quot;middle&quot; font-size=&quot;16&quot; fill=&quot;#475569&quot;&gt;पहली बार में आख़िरी वैल्यू (&#x27;candace&#x27;) सीधी चली गई।&lt;/text&gt;
+&lt;text x=&quot;350&quot; y=&quot;248&quot; text-anchor=&quot;middle&quot; font-size=&quot;16&quot; fill=&quot;#475569&quot;&gt;लिस्ट खाली होते ही while unconfirmed_users: False हो जाता है।&lt;/text&gt;
+&lt;/svg&gt;
+&lt;figcaption&gt;&lt;code&gt;pop()&lt;/code&gt; आख़िरी वैल्यू निकालता है, और उसे दूसरी लिस्ट में &lt;code&gt;append()&lt;/code&gt; कर दिया जाता है।&lt;/figcaption&gt;
+&lt;/figure&gt;
+
+&lt;h3&gt;7.2 किसी वैल्यू की सारी प्रतियाँ हटाना&lt;/h3&gt;
+&lt;p&gt;पाठ 2 में हमने देखा था कि &lt;code&gt;remove()&lt;/code&gt; सिर्फ पहली वैल्यू हटाता है। सब हटाने के लिए:&lt;/p&gt;
+&lt;pre&gt;pets = [&#x27;dog&#x27;, &#x27;cat&#x27;, &#x27;dog&#x27;, &#x27;goldfish&#x27;, &#x27;cat&#x27;, &#x27;rabbit&#x27;, &#x27;cat&#x27;]
+print(pets)
+
+while &#x27;cat&#x27; in pets:
+    pets.remove(&#x27;cat&#x27;)
+
+print(pets)&lt;/pre&gt;
+&lt;span class=&quot;lbl o&quot;&gt;आउटपुट&lt;/span&gt;
+&lt;pre class=&quot;out&quot;&gt;[&#x27;dog&#x27;, &#x27;cat&#x27;, &#x27;dog&#x27;, &#x27;goldfish&#x27;, &#x27;cat&#x27;, &#x27;rabbit&#x27;, &#x27;cat&#x27;]
+[&#x27;dog&#x27;, &#x27;dog&#x27;, &#x27;goldfish&#x27;, &#x27;rabbit&#x27;]&lt;/pre&gt;
+
+&lt;h3&gt;7.3 यूज़र के जवाब से डिक्शनरी भरना&lt;/h3&gt;
+&lt;pre&gt;responses = {}
+polling_active = True
+
+while polling_active:
+    name = input(&quot;\nआपका नाम? &quot;)
+    place = input(&quot;आप किसी दिन किस पहाड़ पर चढ़ना चाहेंगे? &quot;)
+    responses[name] = place
+
+    repeat = input(&quot;क्या कोई और जवाब देगा? (yes/no) &quot;)
+    if repeat == &#x27;no&#x27;:
+        polling_active = False
+
+print(&quot;\n--- सर्वे के नतीजे ---&quot;)
+for name, place in responses.items():
+    print(f&quot;{name} का मन {place} चढ़ने का है।&quot;)&lt;/pre&gt;
+&lt;span class=&quot;lbl o&quot;&gt;चलने पर&lt;/span&gt;
+&lt;pre class=&quot;out&quot;&gt;आपका नाम? &lt;span class=&quot;hl-b&quot;&gt;Ravi&lt;/span&gt;
+आप किसी दिन किस पहाड़ पर चढ़ना चाहेंगे? &lt;span class=&quot;hl-b&quot;&gt;Everest&lt;/span&gt;
+क्या कोई और जवाब देगा? (yes/no) &lt;span class=&quot;hl-b&quot;&gt;yes&lt;/span&gt;
+
+आपका नाम? &lt;span class=&quot;hl-b&quot;&gt;Sita&lt;/span&gt;
+आप किसी दिन किस पहाड़ पर चढ़ना चाहेंगे? &lt;span class=&quot;hl-b&quot;&gt;Kailash&lt;/span&gt;
+क्या कोई और जवाब देगा? (yes/no) &lt;span class=&quot;hl-b&quot;&gt;no&lt;/span&gt;
+
+--- सर्वे के नतीजे ---
+Ravi का मन Everest चढ़ने का है।
+Sita का मन Kailash चढ़ने का है।&lt;/pre&gt;
+
+&lt;div class=&quot;ex&quot;&gt;&lt;h4&gt;अभ्यास 3&lt;/h4&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;code&gt;sandwich_orders&lt;/code&gt; लिस्ट में कुछ सैंडविच के नाम रखिए, और खाली &lt;code&gt;finished_sandwiches&lt;/code&gt; लिस्ट बनाइए। while लूप से हर ऑर्डर बनाकर (&quot;मैंने आपका ___ सैंडविच बना दिया&quot;) दूसरी लिस्ट में ले जाइए। आख़िर में सब बने सैंडविच छापिए।&lt;/li&gt;
+&lt;li&gt;उसी &lt;code&gt;sandwich_orders&lt;/code&gt; में &#x27;pastrami&#x27; तीन बार रखिए। &quot;पेस्ट्रामी खत्म हो गया&quot; छापकर उसकी सारी प्रतियाँ हटाइए।&lt;/li&gt;
+&lt;li&gt;सपनों की छुट्टी का सर्वे बनाइए: यूज़र से नाम और जगह पूछकर डिक्शनरी में भरिए, और सबके जवाब छापिए।&lt;/li&gt;
+&lt;li&gt;एक संख्या-अनुमान खेल बनाइए: जवाब 7 रखिए (&lt;code&gt;answer = 7&lt;/code&gt;)। यूज़र बार-बार अनुमान लगाए। &quot;ज़्यादा&quot;, &quot;कम&quot; या &quot;सही!&quot; छापिए, और सही मिलने पर रुकिए।&lt;/li&gt;
+&lt;/ol&gt;&lt;/div&gt;
+
+&lt;h2&gt;सारांश&lt;/h2&gt;
+&lt;table&gt;
+&lt;tr&gt;&lt;th&gt;विषय&lt;/th&gt;&lt;th&gt;याद रखने की बात&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;code&gt;input()&lt;/code&gt;&lt;/td&gt;&lt;td&gt;हमेशा स्ट्रिंग देता है&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;code&gt;int()&lt;/code&gt;, &lt;code&gt;float()&lt;/code&gt;&lt;/td&gt;&lt;td&gt;पाठ को संख्या बनाते हैं&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;code&gt;%&lt;/code&gt;&lt;/td&gt;&lt;td&gt;शेषफल, सम-विषम जाँचने में काम आता है&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;code&gt;while&lt;/code&gt;&lt;/td&gt;&lt;td&gt;जब तक शर्त True, तब तक चलता है&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;रोकना&lt;/td&gt;&lt;td&gt;शर्त, फ़्लैग, &lt;code&gt;break&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;code&gt;continue&lt;/code&gt;&lt;/td&gt;&lt;td&gt;सिर्फ उस चक्कर को छोड़ता है&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;अनंत लूप&lt;/td&gt;&lt;td&gt;Ctrl + C से रोकिए, शर्त का वेरिएबल बदलना न भूलिए&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;लिस्ट से खाली होने तक&lt;/td&gt;&lt;td&gt;&lt;code&gt;while my_list:&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;
+
+&lt;div class=&quot;box good&quot;&gt;&lt;b class=&quot;t&quot;&gt;अगला पाठ&lt;/b&gt;फ़ंक्शन (Functions): कोड के टुकड़ों को नाम देकर बार-बार इस्तेमाल करना&lt;/div&gt;
+
+&lt;/div&gt;&lt;script&gt;(function(){function send(){parent.postMessage({type:&#x27;chapter-height&#x27;,height:document.documentElement.scrollHeight},&#x27;*&#x27;);}window.addEventListener(&#x27;load&#x27;,send);window.addEventListener(&#x27;resize&#x27;,send);if(window.ResizeObserver){new ResizeObserver(send).observe(document.body);}setInterval(send,500);})();&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox" style="width:100%;height:600px;border:0"></iframe><section class="mt-8 px-2"><h2 class="mb-3 text-lg font-bold">कमेंट</h2><ul class="mb-6 space-y-3"><li class="text-gray-500">अभी कोई कमेंट नहीं</li></ul><button class="rounded bg-blue-700 px-5 py-2 font-semibold text-white">कमेंट के लिए Google से लॉगिन करें</button></section></main><!--$--><!--/$--><footer class="mt-16 bg-gray-900 text-gray-300"><div class="mx-auto grid max-w-6xl gap-8 px-6 py-10 md:grid-cols-3"><div><h3 class="mb-3 text-lg font-bold text-white">निशांत सॉफ्टवेयर्स</h3><p class="text-sm leading-7">हिंदी में गणित, कंप्यूटर और एक्सेल सीखें।</p></div><div><h3 class="mb-3 text-lg font-bold text-white">संपर्क</h3><ul class="space-y-2 text-sm"><li><a href="tel:+919996865069" class="hover:text-white">9996865069</a></li><li><a href="https://wa.me/919996865069" target="_blank" rel="noopener noreferrer" class="hover:text-white">WhatsApp</a></li><li><a href="mailto:prasad.kamta@gmail.com" class="hover:text-white">prasad.kamta@gmail.com</a></li></ul></div><div><h3 class="mb-3 text-lg font-bold text-white">पता</h3><address class="text-sm not-italic leading-7">तिवारी भवन, ग्रामः गहरपुर,<br/>पोस्टः पुआरीकलां-221202,<br/>वाराणसी, उत्तर प्रदेश, भारत</address></div></div><div class="border-t border-gray-700 px-6 py-6 text-center text-sm"><p>© 2026 निशांत सॉफ्टवेयर्स। सर्वाधिकार सुरक्षित।</p></div></footer><script id="_R_">(globalThis["TURBOPACK"] || (globalThis["TURBOPACK"] = [])).push({"otherChunks":["static/chunks/0uk63h0tuavo5.js","static/chunks/3udjzrxbvyztg.js","static/chunks/3lbm-r_1xmrrq.js","static/chunks/2qqsz3buwhjsm.js"],"runtimeModuleIds":[94553]});</script><script src="/_next/static/chunks/0uk63h0tuavo5.js" async=""></script><script>(self.__next_f=self.__next_f||[]).push([0])</script><script>self.__next_f.push([1,"1:\"$Sreact.fragment\"\n2:\"/_next/static/chunks/2vv8g_cw36x22.js\"\n3:I[9489,[\"$2\"],\"default\"]\n4:I[39756,[\"$2\"],\"default\"]\n5:I[37457,[\"$2\"],\"default\"]\n6:I[21069,[\"$2\"],\"default\"]\n7:I[54576,[\"$2\"],\"GoogleAnalytics\"]\nd:I[97367,[\"$2\"],\"OutletBoundary\"]\ne:\"$Sreact.suspense\"\n10:\"ViewportBoundary\"\n11:I[97367,[\"$2\"],\"$10\"]\n13:\"MetadataBoundary\"\n14:I[97367,[\"$2\"],\"$13\"]\n16:I[68027,[\"$2\"],\"default\",1]\n:HL[\"/_next/static/chunks/18ol4zjto7ugx.css\",\"style\"]\n:HL[\"/_next/static/media/896f877212e69066-s.p.1rzgyqoc5r_1p.woff2\",\"font\",{\"crossOrigin\":\"\",\"type\":\"font/woff2\"}]\n:HL[\"/_next/static/media/a582cd8757547b1f-s.p.2oqonvbxcl6a7.woff2\",\"font\",{\"crossOrigin\":\"\",\"type\":\"font/woff2\"}]\n9:X\nb:[[\"children\",{\"s\":\"__PAGE__\",\"h\":512,\"d\":{\"r\":[\"$\",\"$1\",\"c\",{\"children\":[\"$Lc\",[[\"$\",\"script\",\"script-0\",{\"src\":\"/_next/static/chunks/2rj8j0b4m1rtv.js\",\"async\":true,\"nonce\":\"$undefined\"}],[\"$\",\"script\",\"script-1\",{\"src\":\"/_next/static/chunks/3-65535pun1c4.js\",\"async\":true,\"nonce\":\"$undefined\"}]],[\"$\",\"$Ld\",null,{\"children\":[\"$\",\"$e\",null,{\"name\":\"Next.MetadataOutlet\",\"children\":\"$@f\"}]}]]}],\"p\":false,\"v\":null}}]]\na:[[\"children\",{\"s\":{\"n\":\"slug\",\"t\":\"d\",\"k\":\"adhyaaya-chahah-yuuzara-inaputa-aura-while-luupa-20261215172557\",\"s\":[]},\"h\":66048,\"d\":{\"r\":[\"$\",\"$1\",\"c\",{\"children\":[null,[\"$\",\"$L4\",null,{\"parallelRouterKey\":\"children\",\"error\":\"$undefined\",\"errorStyles\":\"$undefined\",\"errorScripts\":\"$undefined\",\"template\":[\"$\",\"$L5\",null,{}],\"templateStyles\":\"$undefined\",\"templateScripts\":\"$undefined\",\"notFound\":\"$undefined\",\"forbidden\":\"$undefined\",\"unauthorized\":\"$undefined\"}]]}],\"p\":false,\"v\":\"$9\"},\"c\":\"$Qb\"}]]\n8:[[\"children\",{\"s\":\"chapter\",\"h\":131584,\"d\":{\"r\":[\"$\",\"$1\",\"c\",{\"children\":[null,[\"$\",\"$L4\",null,{\"parallelRouterKey\":\"children\",\"error\":\"$undefined\",\"errorStyles\":\"$undefined\",\"errorScripts\":\"$undefined\",\"template\":[\"$\",\"$L5\",null,{}],\"templateStyles\":\"$undefined\",\"templateScripts\":\"$undefined\",\"notFound\":\"$undefined\",\"forbidden\":\"$undefined\",\"unauthorized\":\"$undefined\"}]]}],\"p\":false,\"v\":\"$9\"},\"c\":\"$Qa\"}]]\n0:{\"P\":null,\"c\":[\"\",\"chapter\",\"adhyaaya-chahah-yuuzara-inaputa-aura-while-luupa-20261215172557\"],\"q\":\"\",\"i\":false,\"t\":{\"t\":{\"s\":\"\",\"h\":131600,\"d\":{\"r\":[\"$\",\"$1\",\"c\",{\"children\":[[[\"$\",\"link\",\"0\",{\"rel\":\"stylesheet\",\"href\":\"/_next/static/chunks/18ol4zjto7ugx.css\",\"precedence\":\"next\",\"crossOrigin\":\"$undefined\",\"nonce\":\"$undefined\"}],[\"$\",\"script\",\"script-0\",{\"src\":\"/_next/static/chunks/2vv8g_cw36x22.js\",\"async\":true,\"nonce\":\"$undefined\"}]],[\"$\",\"html\",null,{\"lang\":\"hi\",\"className\":\"x2d0LG_className\",\"children\":[[\"$\",\"body\",null,{\"className\":\"bg-white text-gray-900 min-h-screen\",\"children\":[[\"$\",\"$L3\",null,{}],[\"$\",\"$L4\",null,{\"parallelRouterKey\":\"children\",\"error\":\"$undefined\",\"errorStyles\":\"$undefined\",\"errorScripts\":\"$undefined\",\"template\":[\"$\",\"$L5\",null,{}],\"templateStyles\":\"$undefined\",\"templateScripts\":\"$undefined\",\"notFound\":[[[\"$\",\"title\",null,{\"children\":\"404: This page could not be found.\"}],[\"$\",\"div\",null,{\"style\":{\"fontFamily\":\"system-ui,\\\"Segoe UI\\\",Roboto,Helvetica,Arial,sans-serif,\\\"Apple Color Emoji\\\",\\\"Segoe UI Emoji\\\"\",\"height\":\"100vh\",\"textAlign\":\"center\",\"display\":\"flex\",\"flexDirection\":\"column\",\"alignItems\":\"center\",\"justifyContent\":\"center\"},\"children\":[\"$\",\"div\",null,{\"children\":[[\"$\",\"style\",null,{\"dangerouslySetInnerHTML\":{\"__html\":\"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}\"}}],[\"$\",\"h1\",null,{\"className\":\"next-error-h1\",\"style\":{\"display\":\"inline-block\",\"margin\":\"0 20px 0 0\",\"padding\":\"0 23px 0 0\",\"fontSize\":24,\"fontWeight\":500,\"verticalAlign\":\"top\",\"lineHeight\":\"49px\"},\"children\":404}],[\"$\",\"div\",null,{\"style\":{\"display\":\"inline-block\"},\"children\":[\"$\",\"h2\",null,{\"style\":{\"fontSize\":14,\"fontWeight\":400,\"lineHeight\":\"49px\",\"margin\":0},\"children\":\"This page could not be found.\"}]}]]}]}]],[]],\"forbidden\":\"$undefined\",\"unauthorized\":\"$undefined\"}],[\"$\",\"footer\",null,{\"className\":\"mt-16 bg-gray-900 text-gray-300\",\"children\":[[\"$\",\"div\",null,{\"className\":\"mx-auto grid max-w-6xl gap-8 px-6 py-10 md:grid-cols-3\",\"children\":[[\"$\",\"div\",null,{\"children\":[[\"$\",\"h3\",null,{\"className\":\"mb-3 text-lg font-bold text-white\",\"children\":\"निशांत सॉफ्टवेयर्स\"}],[\"$\",\"p\",null,{\"className\":\"text-sm leading-7\",\"children\":\"हिंदी में गणित, कंप्यूटर और एक्सेल सीखें।\"}]]}],[\"$\",\"div\",null,{\"children\":[[\"$\",\"h3\",null,{\"className\":\"mb-3 text-lg font-bold text-white\",\"children\":\"संपर्क\"}],[\"$\",\"ul\",null,{\"className\":\"space-y-2 text-sm\",\"children\":[[\"$\",\"li\",null,{\"children\":[\"$\",\"a\",null,{\"href\":\"tel:+919996865069\",\"className\":\"hover:text-white\",\"children\":\"9996865069\"}]}],[\"$\",\"li\",null,{\"children\":[\"$\",\"a\",null,{\"href\":\"https://wa.me/919996865069\",\"target\":\"_blank\",\"rel\":\"noopener noreferrer\",\"className\":\"hover:text-white\",\"children\":\"WhatsApp\"}]}],[\"$\",\"li\",null,{\"children\":[\"$\",\"a\",null,{\"href\":\"mailto:prasad.kamta@gmail.com\",\"className\":\"hover:text-white\",\"children\":\"prasad.kamta@gmail.com\"}]}]]}]]}],[\"$\",\"div\",null,{\"children\":[[\"$\",\"h3\",null,{\"className\":\"mb-3 text-lg font-bold text-white\",\"children\":\"पता\"}],[\"$\",\"address\",null,{\"className\":\"text-sm not-italic leading-7\",\"children\":[\"तिवारी भवन, ग्रामः गहरपुर,\",[\"$\",\"br\",null,{}],\"पोस्टः पुआरीकलां-221202,\",[\"$\",\"br\",null,{}],\"वाराणसी, उत्तर प्रदेश, भारत\"]}]]}]]}],[\"$\",\"div\",null,{\"className\":\"border-t border-gray-700 px-6 py-6 text-center text-sm\",\"children\":[[\"$\",\"$L6\",null,{}],[\"$\",\"p\",null,{\"children\":\"© 2026 निशांत सॉफ्टवेयर्स। सर्वाधिकार सुरक्षित।\"}]]}]]}]]}],[\"$\",\"$L7\",null,{\"gaId\":\"G-FKX0BH3EQ5\"}]]}]]}],\"p\":false,\"v\":null},\"c\":\"$Q8\"},\"h\":{\"r\":[\"$\",\"$1\",\"h\",{\"children\":[null,[\"$\",\"$L11\",null,{\"children\":\"$L12\"}],[\"$\",\"$L14\",null,{\"children\":[[\"$\",\"div\",null,{\"hidden\":true,\"children\":[\"$\",\"$e\",null,{\"name\":\"Next.Metadata\",\"children\":\"$L15\"}]}],null]}],[\"$\",\"meta\",null,{\"name\":\"next-size-adjust\",\"content\":\"\"}]]}],\"p\":false,\"v\":null}},\"m\":\"$undefined\",\"G\":[\"$16\",[[\"$\",\"link\",\"0\",{\"rel\":\"stylesheet\",\"href\":\"/_next/static/chunks/18ol4zjto7ugx.css\",\"precedence\":\"next\",\"crossOrigin\":\"$undefined\",\"nonce\":\"$undefined\"}]]],\"S\":true,\"r\":\"$undefined\",\"s\":\"$undefined\",\"a\":\"$undefined\",\"l\":\"$undefined\",\"p\":\"$undefined\",\"d\":\"$undefined\",\"b\":\"Flmbmg3OXvG_pCIpDefyA\"}\n17:\"/_next/static/chunks/2rj8j0b4m1rtv.js\"\n18:\"/_next/static/chunks/3-65535pun1c4.js\"\n19:I[23004,[\"$2\",\"$17\",\"$18\"],\"default\"]\n9:C\n1a:T8522,\u003cstyle\u003e\n.nsw{font-family:inherit;font-size:21px;line-height:1.9;color:#1f2937}\n.nsw h2{font-size:1.5em;color:#1b4d2e;border-bottom:4px solid #1b4d2e;padding-bottom:6px;margin-top:2.2em}\n.nsw h3{font-size:1.25em;color:#1b4d2e;margin-top:1.7em}\n.nsw code{background:#eef2ee;padding:1px 7px;border-radius:4px;font-family:Consolas,\"Courier New\",monospace;font-size:.95em}\n.nsw pre{background:#f6f8f6;border:1px solid #cfd8cf;border-left:6px solid #1b4d2e;border-radius:8px;padding:14px 16px;overflow-x:auto;font-family:Consolas,\"Courier New\",monospace;font-size:.95em;line-height:1.65;margin:12px 0}\n.nsw pre.out{background:#ecfdf3;border-left-color:#16a34a}\n.nsw pre.err{background:#fff1f0;border-left-color:#dc2626}\n.nsw .lbl{display:inline-block;font-size:.8em;font-weight:bold;color:#fff;background:#1b4d2e;padding:1px 12px;border-radius:12px;margin-top:6px}\n.nsw .lbl.o{background:#16a34a}.nsw .lbl.e{background:#dc2626}\n.nsw table{border-collapse:collapse;width:100%;margin:14px 0;background:#fff;border:1px solid #cfd8cf}\n.nsw th{background:#1b4d2e;color:#fff;text-align:left;padding:10px 14px}\n.nsw td{padding:10px 14px;border-top:1px solid #dbe4db;vertical-align:top}\n.nsw tr:nth-child(even) td{background:#f3f8f3}\n.nsw .box{border-radius:10px;padding:14px 18px;margin:16px 0;border:1px solid}\n.nsw .info{background:#dbeafe;border-color:#93c5fd}\n.nsw .warn{background:#fef3c7;border-color:#fcd34d}\n.nsw .good{background:#dcfce7;border-color:#86efac}\n.nsw .bad{background:#fee2e2;border-color:#fca5a5}\n.nsw .box b.t{display:block;margin-bottom:4px}\n.nsw figure{margin:18px 0;text-align:center;background:#f9fbf9;border:1px solid #cfd8cf;border-radius:10px;padding:12px}\n.nsw figure svg{max-width:100%;height:auto}\n.nsw figcaption{font-size:.85em;color:#4b5563;margin-top:6px}\n.nsw .toc{background:#f3f8f3;border:1px solid #cfd8cf;border-radius:10px;padding:10px 24px}\n.nsw .ex{background:#fffbeb;border:2px dashed #f59e0b;border-radius:10px;padding:10px 20px;margin:16px 0}\n.nsw .ex h4{margin:0 0 6px;color:#b45309;font-size:1.1em}\n.nsw .hl-r{background:#fecaca;padding:0 3px;border-radius:3px}\n.nsw .hl-b{background:#bfdbfe;padding:0 3px;border-radius:3px}\n.nsw .hl-g{background:#bbf7d0;padding:0 3px;border-radius:3px}\n\u003c/style\u003e\n\u003cdiv class=\"nsw\"\u003e\n\n\u003cdiv class=\"box info\"\u003e\u003cb class=\"t\"\u003eयह पाठ किस आधार पर है\u003c/b\u003e\nPython की अधिकृत Tutorial (docs.python.org/3/tutorial) के अध्याय 4.1, 4.5 और 5.1 तथा Eric Matthes की \u003ci\u003ePython Crash Course\u003c/i\u003e के विषय-क्रम पर आधारित है। यह अनुवाद नहीं, लिप्यंतरण है। व्याख्या, उदाहरण और अभ्यास नए लिखे गए हैं।\u003c/div\u003e\n\n\u003cdiv class=\"box warn\"\u003e\u003cb class=\"t\"\u003eइस पाठ के कोड कैसे चलाएँ\u003c/b\u003eइस पाठ में प्रोग्राम आपसे कुछ पूछता है और आप टाइप करके जवाब देते हैं। इसलिए फ़ाइल (जैसे \u003ccode\u003epractise.py\u003c/code\u003e) को \u003cb\u003eटर्मिनल में\u003c/b\u003e चलाइए: \u003ccode\u003epython3 practise.py\u003c/code\u003e। जब प्रोग्राम रुककर इंतज़ार करे, तब अपना जवाब लिखकर Enter दबाइए।\u003c/div\u003e\n\n\u003ch2\u003eइस पाठ में क्या सीखेंगे\u003c/h2\u003e\n\u003cdiv class=\"toc\"\u003e\u003col\u003e\n\u003cli\u003einput(): यूज़र से जवाब लेना\u003c/li\u003e\n\u003cli\u003eint(): संख्या के रूप में इनपुट लेना\u003c/li\u003e\n\u003cli\u003eमॉड्यूलो (%) चिह्न\u003c/li\u003e\n\u003cli\u003ewhile लूप\u003c/li\u003e\n\u003cli\u003eलूप को रोकने के तरीके: शर्त, फ़्लैग, break, continue\u003c/li\u003e\n\u003cli\u003eअनंत लूप (Infinite Loop) से बचना\u003c/li\u003e\n\u003cli\u003ewhile लूप के साथ लिस्ट और डिक्शनरी\u003c/li\u003e\n\u003c/ol\u003e\u003c/div\u003e\n\n\u003c!-- ============ 1 ============ --\u003e\n\u003ch2\u003e1. input(): यूज़र से जवाब लेना\u003c/h2\u003e\n\u003cp\u003eअब तक प्रोग्राम में सारी वैल्यू हम खुद लिखते थे। \u003ccode\u003einput()\u003c/code\u003e प्रोग्राम को \u003cb\u003eरोककर\u003c/b\u003e यूज़र से पाठ माँगता है, और जो भी यूज़र लिखता है उसे वापस दे देता है।\u003c/p\u003e\n\u003cpre\u003emessage = input(\"कुछ लिखिए, मैं उसे दोहराऊँगा: \")\nprint(message)\u003c/pre\u003e\n\u003cspan class=\"lbl o\"\u003eचलने पर (नीला हिस्सा आप टाइप करते हैं)\u003c/span\u003e\n\u003cpre class=\"out\"\u003eकुछ लिखिए, मैं उसे दोहराऊँगा: \u003cspan class=\"hl-b\"\u003eनमस्ते Python\u003c/span\u003e\nनमस्ते Python\u003c/pre\u003e\n\n\u003cfigure\u003e\n\u003csvg viewBox=\"0 0 700 170\" width=\"700\" role=\"img\" aria-label=\"input() का काम\"\u003e\n\u003cdefs\u003e\u003cmarker id=\"f1\" markerWidth=\"10\" markerHeight=\"10\" refX=\"8\" refY=\"5\" orient=\"auto\"\u003e\u003cpath d=\"M0,0 L10,5 L0,10 z\" fill=\"#475569\"/\u003e\u003c/marker\u003e\u003c/defs\u003e\n\u003cg font-size=\"17\" text-anchor=\"middle\"\u003e\n\u003crect x=\"15\" y=\"50\" width=\"150\" height=\"70\" rx=\"12\" fill=\"#dbeafe\" stroke=\"#3b82f6\" stroke-width=\"3\"/\u003e\n\u003ctext x=\"90\" y=\"80\" font-family=\"monospace\"\u003einput(\"...\")\u003c/text\u003e\u003ctext x=\"90\" y=\"104\" font-size=\"14\" fill=\"#475569\"\u003eसवाल दिखाता है\u003c/text\u003e\n\u003cline x1=\"165\" y1=\"85\" x2=\"215\" y2=\"85\" stroke=\"#475569\" stroke-width=\"3\" marker-end=\"url(#f1)\"/\u003e\n\u003crect x=\"220\" y=\"50\" width=\"150\" height=\"70\" rx=\"35\" fill=\"#fde68a\" stroke=\"#f59e0b\" stroke-width=\"3\"/\u003e\n\u003ctext x=\"295\" y=\"80\"\u003eरुककर\u003c/text\u003e\u003ctext x=\"295\" y=\"104\"\u003eइंतज़ार\u003c/text\u003e\n\u003cline x1=\"370\" y1=\"85\" x2=\"420\" y2=\"85\" stroke=\"#475569\" stroke-width=\"3\" marker-end=\"url(#f1)\"/\u003e\n\u003crect x=\"425\" y=\"50\" width=\"130\" height=\"70\" rx=\"12\" fill=\"#fff\" stroke=\"#9ca3af\" stroke-width=\"3\"/\u003e\n\u003ctext x=\"490\" y=\"80\"\u003eयूज़र टाइप\u003c/text\u003e\u003ctext x=\"490\" y=\"104\"\u003e+ Enter\u003c/text\u003e\n\u003cline x1=\"555\" y1=\"85\" x2=\"590\" y2=\"85\" stroke=\"#475569\" stroke-width=\"3\" marker-end=\"url(#f1)\"/\u003e\n\u003crect x=\"595\" y=\"50\" width=\"95\" height=\"70\" rx=\"12\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"3\"/\u003e\n\u003ctext x=\"642\" y=\"80\" font-family=\"monospace\" font-size=\"15\"\u003emessage\u003c/text\u003e\u003ctext x=\"642\" y=\"104\" font-size=\"13\" fill=\"#475569\"\u003eमें रखा गया\u003c/text\u003e\n\u003c/g\u003e\n\u003c/svg\u003e\n\u003cfigcaption\u003eसवाल दिखता है, प्रोग्राम रुकता है, यूज़र का जवाब वेरिएबल में चला जाता है।\u003c/figcaption\u003e\n\u003c/figure\u003e\n\n\u003ch3\u003eसाफ़ सवाल पूछिए\u003c/h3\u003e\n\u003cpre\u003ename = input(\"आपका नाम क्या है? \")\nprint(f\"नमस्ते, {name}!\")\u003c/pre\u003e\n\u003cdiv class=\"box good\"\u003e\u003cb class=\"t\"\u003eआदत\u003c/b\u003eसवाल के अंत में एक \u003cb\u003espace\u003c/b\u003e रखिए, ताकि यूज़र का जवाब सवाल से चिपककर न दिखे।\u003c/div\u003e\n\n\u003ch3\u003eलंबा सवाल\u003c/h3\u003e\n\u003cpre\u003eprompt = \"हम आपको पहचानना चाहते हैं।\"\nprompt += \"\\nकृपया अपना नाम बताइए: \"\nname = input(prompt)\nprint(f\"\\nनमस्ते, {name}!\")\u003c/pre\u003e\n\u003cp\u003e\u003ccode\u003e+=\u003c/code\u003e पुरानी स्ट्रिंग के आगे नया पाठ जोड़ देता है। \u003ccode\u003eprompt += \"...\"\u003c/code\u003e और \u003ccode\u003eprompt = prompt + \"...\"\u003c/code\u003e एक ही बात हैं।\u003c/p\u003e\n\n\u003c!-- ============ 2 ============ --\u003e\n\u003ch2\u003e2. int(): संख्या के रूप में इनपुट\u003c/h2\u003e\n\u003cdiv class=\"box bad\"\u003e\u003cb class=\"t\"\u003eसबसे बड़ी गलतफ़हमी\u003c/b\u003e\u003ccode\u003einput()\u003c/code\u003e हमेशा \u003cb\u003eस्ट्रिंग\u003c/b\u003e देता है। यूज़र \u003ccode\u003e21\u003c/code\u003e लिखे तो भी Python को वह पाठ \u003ccode\u003e\"21\"\u003c/code\u003e मिलता है, संख्या 21 नहीं।\u003c/div\u003e\n\u003cpre\u003eage = input(\"आपकी उम्र क्या है? \")\nif age \u003e= 18:\n    print(\"आप बालिग हैं।\")\u003c/pre\u003e\n\u003cspan class=\"lbl e\"\u003eError\u003c/span\u003e\n\u003cpre class=\"err\"\u003eTypeError: '\u003e=' not supported between instances of 'str' and 'int'\u003c/pre\u003e\n\u003cp\u003eस्ट्रिंग की संख्या से तुलना नहीं हो सकती। पहले \u003ccode\u003eint()\u003c/code\u003e से संख्या बनाइए:\u003c/p\u003e\n\u003cpre\u003eage = input(\"आपकी उम्र क्या है? \")\nage = int(age)\nif age \u003e= 18:\n    print(\"आप बालिग हैं।\")\nelse:\n    print(\"आप अभी नाबालिग हैं।\")\u003c/pre\u003e\n\n\u003cfigure\u003e\n\u003csvg viewBox=\"0 0 700 150\" width=\"700\" role=\"img\" aria-label=\"स्ट्रिंग से संख्या\"\u003e\n\u003cdefs\u003e\u003cmarker id=\"f2\" markerWidth=\"10\" markerHeight=\"10\" refX=\"8\" refY=\"5\" orient=\"auto\"\u003e\u003cpath d=\"M0,0 L10,5 L0,10 z\" fill=\"#475569\"/\u003e\u003c/marker\u003e\u003c/defs\u003e\n\u003cg font-size=\"20\" text-anchor=\"middle\" font-family=\"monospace\"\u003e\n\u003crect x=\"20\" y=\"40\" width=\"170\" height=\"60\" rx=\"10\" fill=\"#fde68a\" stroke=\"#f59e0b\" stroke-width=\"3\"/\u003e\u003ctext x=\"105\" y=\"78\"\u003e\"21\"\u003c/text\u003e\n\u003ctext x=\"105\" y=\"125\" font-size=\"15\" font-family=\"sans-serif\" fill=\"#475569\"\u003eस्ट्रिंग (पाठ)\u003c/text\u003e\n\u003cline x1=\"190\" y1=\"70\" x2=\"270\" y2=\"70\" stroke=\"#475569\" stroke-width=\"3\" marker-end=\"url(#f2)\"/\u003e\n\u003crect x=\"275\" y=\"40\" width=\"150\" height=\"60\" rx=\"30\" fill=\"#1b4d2e\"/\u003e\u003ctext x=\"350\" y=\"78\" fill=\"#fff\"\u003eint( )\u003c/text\u003e\n\u003cline x1=\"425\" y1=\"70\" x2=\"505\" y2=\"70\" stroke=\"#475569\" stroke-width=\"3\" marker-end=\"url(#f2)\"/\u003e\n\u003crect x=\"510\" y=\"40\" width=\"170\" height=\"60\" rx=\"10\" fill=\"#bbf7d0\" stroke=\"#16a34a\" stroke-width=\"3\"/\u003e\u003ctext x=\"595\" y=\"78\"\u003e21\u003c/text\u003e\n\u003ctext x=\"595\" y=\"125\" font-size=\"15\" font-family=\"sans-serif\" fill=\"#475569\"\u003eइंटीजर (संख्या)\u003c/text\u003e\n\u003c/g\u003e\n\u003c/svg\u003e\n\u003cfigcaption\u003e\u003ccode\u003eint()\u003c/code\u003e पाठ को संख्या में बदल देता है।\u003c/figcaption\u003e\n\u003c/figure\u003e\n\n\u003ch3\u003eदशमलव वाली संख्या: \u003ccode\u003efloat()\u003c/code\u003e\u003c/h3\u003e\n\u003cpre\u003eheight = float(input(\"आपकी ऊँचाई मीटर में: \"))\nprint(f\"आपकी ऊँचाई {height} मीटर है।\")\u003c/pre\u003e\n\n\u003ch3\u003eजब यूज़र संख्या की जगह कुछ और लिख दे\u003c/h3\u003e\n\u003cpre\u003eage = int(\"abc\")\u003c/pre\u003e\n\u003cpre class=\"err\"\u003eValueError: invalid literal for int() with base 10: 'abc'\u003c/pre\u003e\n\u003cp\u003eइस गलती को सँभालना हम अगले पाठों में (Exceptions) सीखेंगे। अभी सिर्फ पहचानिए कि इसका मतलब है \"यह पाठ संख्या में नहीं बदल सकता।\"\u003c/p\u003e\n\n\u003ch3\u003eउदाहरण: रोलर कोस्टर\u003c/h3\u003e\n\u003cpre\u003eheight = input(\"आपकी ऊँचाई सेंटीमीटर में कितनी है? \")\nheight = int(height)\nif height \u003e= 120:\n    print(\"\\nआप सवारी कर सकते हैं!\")\nelse:\n    print(\"\\nमाफ़ कीजिए, अभी आप छोटे हैं।\")\u003c/pre\u003e\n\n\u003cdiv class=\"ex\"\u003e\u003ch4\u003eअभ्यास 1\u003c/h4\u003e\n\u003col\u003e\n\u003cli\u003eयूज़र से पूछिए कि वह कौन-सी कार किराये पर लेना चाहता है, और \"मैं देखता हूँ ___ मिलती है या नहीं\" छापिए।\u003c/li\u003e\n\u003cli\u003eरेस्तरां की बुकिंग: पूछिए कितने लोग खाना खाएँगे। 8 से ज़्यादा हों तो \"इंतज़ार करना होगा\", नहीं तो \"टेबल तैयार है\" छापिए।\u003c/li\u003e\n\u003cli\u003eयूज़र से दो संख्याएँ माँगकर उनका जोड़ छापिए। (संकेत: \u003ccode\u003eint()\u003c/code\u003e मत भूलिए।)\u003c/li\u003e\n\u003c/ol\u003e\u003c/div\u003e\n\n\u003c!-- ============ 3 ============ --\u003e\n\u003ch2\u003e3. मॉड्यूलो चिह्न (%)\u003c/h2\u003e\n\u003cp\u003e% भाग देता है, पर \u003cb\u003eभागफल नहीं, शेषफल (remainder)\u003c/b\u003e बताता है।\u003c/p\u003e\n\u003cpre\u003eprint(4 % 3)    # 1\nprint(5 % 3)    # 2\nprint(6 % 3)    # 0\nprint(7 % 3)    # 1\u003c/pre\u003e\n\u003ctable\u003e\n\u003ctr\u003e\u003cth\u003eकोड\u003c/th\u003e\u003cth\u003eहिसाब\u003c/th\u003e\u003cth\u003eशेषफल\u003c/th\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003e\u003ccode\u003e7 % 3\u003c/code\u003e\u003c/td\u003e\u003ctd\u003e7 = 3 × 2 + \u003cb\u003e1\u003c/b\u003e\u003c/td\u003e\u003ctd\u003e1\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003e\u003ccode\u003e6 % 3\u003c/code\u003e\u003c/td\u003e\u003ctd\u003e6 = 3 × 2 + \u003cb\u003e0\u003c/b\u003e\u003c/td\u003e\u003ctd\u003e0\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003e\u003ccode\u003e10 % 4\u003c/code\u003e\u003c/td\u003e\u003ctd\u003e10 = 4 × 2 + \u003cb\u003e2\u003c/b\u003e\u003c/td\u003e\u003ctd\u003e2\u003c/td\u003e\u003c/tr\u003e\n\u003c/table\u003e\n\u003cp\u003eसबसे आम इस्तेमाल: \u003cb\u003eसम या विषम\u003c/b\u003e जाँचना। शेषफल 0 हो तो संख्या 2 से पूरी बँटती है, यानी सम है।\u003c/p\u003e\n\u003cpre\u003enumber = int(input(\"एक संख्या लिखिए, मैं बताऊँगा सम है या विषम: \"))\nif number % 2 == 0:\n    print(f\"{number} सम है।\")\nelse:\n    print(f\"{number} विषम है।\")\u003c/pre\u003e\n\n\u003c!-- ============ 4 ============ --\u003e\n\u003ch2\u003e4. while लूप\u003c/h2\u003e\n\u003cp\u003e\u003ccode\u003efor\u003c/code\u003e लूप लिस्ट की हर वैल्यू के लिए चलता है। \u003ccode\u003ewhile\u003c/code\u003e लूप \u003cb\u003eतब तक चलता है जब तक शर्त सही (True) है।\u003c/b\u003e इसमें पहले से पता होना ज़रूरी नहीं कि कितनी बार चलेगा।\u003c/p\u003e\n\u003cpre\u003ecurrent_number = 1\nwhile current_number \u0026lt;= 5:\n    print(current_number)\n    current_number += 1\u003c/pre\u003e\n\u003cspan class=\"lbl o\"\u003eआउटपुट (Output)\u003c/span\u003e\n\u003cpre class=\"out\"\u003e1\n2\n3\n4\n5\u003c/pre\u003e\n\n\u003cfigure\u003e\n\u003csvg viewBox=\"0 0 700 330\" width=\"700\" role=\"img\" aria-label=\"while लूप का फ्लोचार्ट\"\u003e\n\u003cdefs\u003e\u003cmarker id=\"f3\" markerWidth=\"10\" markerHeight=\"10\" refX=\"8\" refY=\"5\" orient=\"auto\"\u003e\u003cpath d=\"M0,0 L10,5 L0,10 z\" fill=\"#475569\"/\u003e\u003c/marker\u003e\u003c/defs\u003e\n\u003crect x=\"260\" y=\"8\" width=\"180\" height=\"40\" rx=\"20\" fill=\"#1b4d2e\"/\u003e\u003ctext x=\"350\" y=\"34\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"bold\" fill=\"#fff\" font-family=\"monospace\"\u003ecurrent = 1\u003c/text\u003e\n\u003cline x1=\"350\" y1=\"48\" x2=\"350\" y2=\"72\" stroke=\"#475569\" stroke-width=\"3\" marker-end=\"url(#f3)\"/\u003e\n\u003cpolygon points=\"350,75 470,115 350,155 230,115\" fill=\"#fef3c7\" stroke=\"#f59e0b\" stroke-width=\"3\"/\u003e\n\u003ctext x=\"350\" y=\"122\" text-anchor=\"middle\" font-size=\"18\" font-family=\"monospace\"\u003ecurrent \u0026lt;= 5 ?\u003c/text\u003e\n\u003cline x1=\"350\" y1=\"155\" x2=\"350\" y2=\"190\" stroke=\"#475569\" stroke-width=\"3\" marker-end=\"url(#f3)\"/\u003e\n\u003ctext x=\"362\" y=\"178\" font-size=\"15\" fill=\"#16a34a\" font-weight=\"bold\"\u003eTrue\u003c/text\u003e\n\u003crect x=\"250\" y=\"193\" width=\"200\" height=\"40\" rx=\"10\" fill=\"#dbeafe\" stroke=\"#3b82f6\" stroke-width=\"3\"/\u003e\u003ctext x=\"350\" y=\"219\" text-anchor=\"middle\" font-size=\"17\" font-family=\"monospace\"\u003eprint(current)\u003c/text\u003e\n\u003cline x1=\"350\" y1=\"233\" x2=\"350\" y2=\"255\" stroke=\"#475569\" stroke-width=\"3\" marker-end=\"url(#f3)\"/\u003e\n\u003crect x=\"250\" y=\"258\" width=\"200\" height=\"40\" rx=\"10\" fill=\"#dbeafe\" stroke=\"#3b82f6\" stroke-width=\"3\"/\u003e\u003ctext x=\"350\" y=\"284\" text-anchor=\"middle\" font-size=\"17\" font-family=\"monospace\"\u003ecurrent += 1\u003c/text\u003e\n\u003cpath d=\"M250 278 L120 278 L120 115 L228 115\" fill=\"none\" stroke=\"#475569\" stroke-width=\"3\" marker-end=\"url(#f3)\"/\u003e\n\u003ctext x=\"130\" y=\"200\" font-size=\"15\" fill=\"#475569\"\u003eशर्त फिर से जाँचो\u003c/text\u003e\n\u003cpath d=\"M470 115 L600 115 L600 300\" fill=\"none\" stroke=\"#475569\" stroke-width=\"3\" marker-end=\"url(#f3)\"/\u003e\n\u003ctext x=\"520\" y=\"105\" font-size=\"15\" fill=\"#dc2626\" font-weight=\"bold\"\u003eFalse\u003c/text\u003e\n\u003crect x=\"520\" y=\"302\" width=\"160\" height=\"26\" rx=\"13\" fill=\"#fee2e2\" stroke=\"#ef4444\" stroke-width=\"2\"/\u003e\u003ctext x=\"600\" y=\"321\" text-anchor=\"middle\" font-size=\"14\"\u003eलूप खत्म\u003c/text\u003e\n\u003c/svg\u003e\n\u003cfigcaption\u003eहर चक्कर से पहले शर्त जाँची जाती है। False होते ही लूप रुक जाता है।\u003c/figcaption\u003e\n\u003c/figure\u003e\n\n\u003ch3\u003eकदम-दर-कदम\u003c/h3\u003e\n\u003ctable\u003e\n\u003ctr\u003e\u003cth\u003eचक्कर\u003c/th\u003e\u003cth\u003e\u003ccode\u003ecurrent\u003c/code\u003e (शर्त जाँचते समय)\u003c/th\u003e\u003cth\u003e\u003ccode\u003ecurrent \u0026lt;= 5\u003c/code\u003e\u003c/th\u003e\u003cth\u003eकाम\u003c/th\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003e1\u003c/td\u003e\u003ctd\u003e1\u003c/td\u003e\u003ctd\u003eTrue\u003c/td\u003e\u003ctd\u003e1 छापा, current = 2\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003e2\u003c/td\u003e\u003ctd\u003e2\u003c/td\u003e\u003ctd\u003eTrue\u003c/td\u003e\u003ctd\u003e2 छापा, current = 3\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003e3\u003c/td\u003e\u003ctd\u003e3\u003c/td\u003e\u003ctd\u003eTrue\u003c/td\u003e\u003ctd\u003e3 छापा, current = 4\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003e4\u003c/td\u003e\u003ctd\u003e4\u003c/td\u003e\u003ctd\u003eTrue\u003c/td\u003e\u003ctd\u003e4 छापा, current = 5\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003e5\u003c/td\u003e\u003ctd\u003e5\u003c/td\u003e\u003ctd\u003eTrue\u003c/td\u003e\u003ctd\u003e5 छापा, current = 6\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003e6\u003c/td\u003e\u003ctd\u003e6\u003c/td\u003e\u003ctd\u003eFalse\u003c/td\u003e\u003ctd\u003eलूप खत्म\u003c/td\u003e\u003c/tr\u003e\n\u003c/table\u003e\n\n\u003cdiv class=\"box info\"\u003e\u003cb class=\"t\"\u003efor और while में चुनाव\u003c/b\u003e\n\u003ctable\u003e\n\u003ctr\u003e\u003cth\u003efor\u003c/th\u003e\u003cth\u003ewhile\u003c/th\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003eकितनी बार चलना है, पहले से पता है\u003c/td\u003e\u003ctd\u003eकब रुकना है, यह हालात पर निर्भर है\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003eलिस्ट, range, डिक्शनरी पर\u003c/td\u003e\u003ctd\u003eयूज़र के जवाब, किसी शर्त के बदलने पर\u003c/td\u003e\u003c/tr\u003e\n\u003c/table\u003e\u003c/div\u003e\n\n\u003c!-- ============ 5 ============ --\u003e\n\u003ch2\u003e5. लूप को रोकने के तरीके\u003c/h2\u003e\n\n\u003ch3\u003e5.1 शर्त से: यूज़र खुद बताए कब रुकना है\u003c/h3\u003e\n\u003cpre\u003eprompt = \"\\nमैं आपकी बात दोहराऊँगा। रुकने के लिए 'quit' लिखिए: \"\nmessage = \"\"\nwhile message != 'quit':\n    message = input(prompt)\n    print(message)\u003c/pre\u003e\n\u003cspan class=\"lbl o\"\u003eचलने पर\u003c/span\u003e\n\u003cpre class=\"out\"\u003eमैं आपकी बात दोहराऊँगा। रुकने के लिए 'quit' लिखिए: \u003cspan class=\"hl-b\"\u003eनमस्ते\u003c/span\u003e\nनमस्ते\n\nमैं आपकी बात दोहराऊँगा। रुकने के लिए 'quit' लिखिए: \u003cspan class=\"hl-b\"\u003equit\u003c/span\u003e\nquit\u003c/pre\u003e\n\u003cp\u003eआख़िर में \u003ccode\u003equit\u003c/code\u003e भी छप गया। इसे ठीक करने के लिए:\u003c/p\u003e\n\u003cpre\u003ewhile message != 'quit':\n    message = input(prompt)\n    if message != 'quit':\n        print(message)\u003c/pre\u003e\n\n\u003ch3\u003e5.2 फ़्लैग (Flag) से\u003c/h3\u003e\n\u003cp\u003eजब रुकने की कई वजहें हों, तो एक वेरिएबल रखिए जो बताए कि प्रोग्राम चलता रहे या नहीं। इसे \u003cb\u003eफ़्लैग\u003c/b\u003e कहते हैं।\u003c/p\u003e\n\u003cpre\u003eactive = True\nwhile active:\n    message = input(prompt)\n    if message == 'quit':\n        active = False\n    else:\n        print(message)\u003c/pre\u003e\n\u003cp\u003eरुकने की कोई भी वजह मिले, बस \u003ccode\u003eactive = False\u003c/code\u003e कर दीजिए। लूप की शर्त सरल ही रहती है।\u003c/p\u003e\n\n\u003ch3\u003e5.3 \u003ccode\u003ebreak\u003c/code\u003e: तुरंत लूप से बाहर\u003c/h3\u003e\n\u003cpre\u003eprompt = \"\\nजिन शहरों में आप गए हैं, उनके नाम बताइए। (रुकने के लिए 'quit'): \"\nwhile True:\n    city = input(prompt)\n    if city == 'quit':\n        break\n    else:\n        print(f\"मुझे {city.title()} जाना पसंद आएगा!\")\u003c/pre\u003e\n\u003cdiv class=\"box info\"\u003e\u003cb class=\"t\"\u003ewhile True\u003c/b\u003e\u003ccode\u003ewhile True:\u003c/code\u003e शर्त हमेशा सही है, इसलिए लूप कभी अपने आप नहीं रुकता। अंदर \u003ccode\u003ebreak\u003c/code\u003e ही उसे रोकता है। यह आम और ठीक तरीका है, बशर्ते \u003ccode\u003ebreak\u003c/code\u003e तक पहुँचने का रास्ता हो।\u003c/div\u003e\n\n\u003ch3\u003e5.4 \u003ccode\u003econtinue\u003c/code\u003e: इस चक्कर को छोड़कर अगले पर\u003c/h3\u003e\n\u003cpre\u003ecurrent_number = 0\nwhile current_number \u0026lt; 10:\n    current_number += 1\n    if current_number % 2 == 0:\n        continue\n    print(current_number)\u003c/pre\u003e\n\u003cspan class=\"lbl o\"\u003eआउटपुट\u003c/span\u003e\n\u003cpre class=\"out\"\u003e1\n3\n5\n7\n9\u003c/pre\u003e\n\n\u003cfigure\u003e\n\u003csvg viewBox=\"0 0 700 240\" width=\"700\" role=\"img\" aria-label=\"break और continue का फ़र्क\"\u003e\n\u003cdefs\u003e\u003cmarker id=\"f4\" markerWidth=\"10\" markerHeight=\"10\" refX=\"8\" refY=\"5\" orient=\"auto\"\u003e\u003cpath d=\"M0,0 L10,5 L0,10 z\" fill=\"#475569\"/\u003e\u003c/marker\u003e\u003c/defs\u003e\n\u003cg font-size=\"17\" text-anchor=\"middle\"\u003e\n\u003ctext x=\"175\" y=\"24\" font-weight=\"bold\" fill=\"#dc2626\" font-size=\"20\" font-family=\"monospace\"\u003ebreak\u003c/text\u003e\n\u003ctext x=\"525\" y=\"24\" font-weight=\"bold\" fill=\"#2563eb\" font-size=\"20\" font-family=\"monospace\"\u003econtinue\u003c/text\u003e\n\u003cg font-family=\"monospace\" font-size=\"16\"\u003e\n\u003crect x=\"20\" y=\"40\" width=\"70\" height=\"36\" rx=\"8\" fill=\"#dbeafe\" stroke=\"#3b82f6\" stroke-width=\"2\"/\u003e\u003ctext x=\"55\" y=\"64\"\u003e1\u003c/text\u003e\n\u003crect x=\"105\" y=\"40\" width=\"70\" height=\"36\" rx=\"8\" fill=\"#dbeafe\" stroke=\"#3b82f6\" stroke-width=\"2\"/\u003e\u003ctext x=\"140\" y=\"64\"\u003e2\u003c/text\u003e\n\u003crect x=\"190\" y=\"40\" width=\"70\" height=\"36\" rx=\"8\" fill=\"#fecaca\" stroke=\"#ef4444\" stroke-width=\"3\"/\u003e\u003ctext x=\"225\" y=\"64\"\u003e3 ✂\u003c/text\u003e\n\u003crect x=\"275\" y=\"40\" width=\"70\" height=\"36\" rx=\"8\" fill=\"#e5e7eb\" stroke=\"#9ca3af\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/\u003e\u003ctext x=\"310\" y=\"64\" fill=\"#9ca3af\"\u003e4\u003c/text\u003e\n\u003crect x=\"20\" y=\"130\" width=\"70\" height=\"36\" rx=\"8\" fill=\"#dbeafe\" stroke=\"#3b82f6\" stroke-width=\"2\"/\u003e\u003ctext x=\"55\" y=\"154\"\u003e1\u003c/text\u003e\n\u003crect x=\"105\" y=\"130\" width=\"70\" height=\"36\" rx=\"8\" fill=\"#fef3c7\" stroke=\"#f59e0b\" stroke-width=\"3\"/\u003e\u003ctext x=\"140\" y=\"154\"\u003e2 ↷\u003c/text\u003e\n\u003crect x=\"190\" y=\"130\" width=\"70\" height=\"36\" rx=\"8\" fill=\"#dbeafe\" stroke=\"#3b82f6\" stroke-width=\"2\"/\u003e\u003ctext x=\"225\" y=\"154\"\u003e3\u003c/text\u003e\n\u003crect x=\"275\" y=\"130\" width=\"70\" height=\"36\" rx=\"8\" fill=\"#fef3c7\" stroke=\"#f59e0b\" stroke-width=\"3\"/\u003e\u003ctext x=\"310\" y=\"154\"\u003e4 ↷\u003c/text\u003e\n\u003c/g\u003e\n\u003ctext x=\"175\" y=\"104\" font-size=\"15\" fill=\"#b91c1c\"\u003e3 पर पूरा लूप खत्म\u003c/text\u003e\n\u003ctext x=\"175\" y=\"196\" font-size=\"15\" fill=\"#b45309\"\u003eसिर्फ वही चक्कर छूटा, लूप चलता रहा\u003c/text\u003e\n\u003c/g\u003e\n\u003cline x1=\"350\" y1=\"20\" x2=\"350\" y2=\"215\" stroke=\"#cbd5e1\" stroke-dasharray=\"6 5\"/\u003e\n\u003cg font-size=\"17\" text-anchor=\"middle\"\u003e\n\u003ctext x=\"525\" y=\"64\" fill=\"#475569\" font-size=\"16\"\u003eइस चक्कर का बाकी कोड\u003c/text\u003e\n\u003ctext x=\"525\" y=\"86\" fill=\"#475569\" font-size=\"16\"\u003eछोड़कर सीधे अगले पर जाओ\u003c/text\u003e\n\u003ctext x=\"525\" y=\"150\" fill=\"#475569\" font-size=\"16\"\u003eउदाहरण: सम संख्या का print\u003c/text\u003e\n\u003ctext x=\"525\" y=\"172\" fill=\"#475569\" font-size=\"16\"\u003eछोड़ दिया\u003c/text\u003e\n\u003c/g\u003e\n\u003c/svg\u003e\n\u003cfigcaption\u003e\u003ccode\u003ebreak\u003c/code\u003e लूप को पूरा बंद करता है। \u003ccode\u003econtinue\u003c/code\u003e सिर्फ उस एक चक्कर को छोड़ता है।\u003c/figcaption\u003e\n\u003c/figure\u003e\n\n\u003ctable\u003e\n\u003ctr\u003e\u003cth\u003e\u003c/th\u003e\u003cth\u003e\u003ccode\u003ebreak\u003c/code\u003e\u003c/th\u003e\u003cth\u003e\u003ccode\u003econtinue\u003c/code\u003e\u003c/th\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003eअसर\u003c/td\u003e\u003ctd\u003eलूप खत्म\u003c/td\u003e\u003ctd\u003eइस चक्कर का बाकी हिस्सा छूटा\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003eउसके बाद\u003c/td\u003e\u003ctd\u003eलूप के बाद वाला कोड\u003c/td\u003e\u003ctd\u003eलूप का अगला चक्कर\u003c/td\u003e\u003c/tr\u003e\n\u003c/table\u003e\n\n\u003c!-- ============ 6 ============ --\u003e\n\u003ch2\u003e6. अनंत लूप (Infinite Loop) से बचना\u003c/h2\u003e\n\u003cp\u003eअगर लूप की शर्त कभी False नहीं होती, तो लूप कभी नहीं रुकता।\u003c/p\u003e\n\u003cpre\u003ex = 1\nwhile x \u0026lt;= 5:\n    print(x)       # x बढ़ाना भूल गए!\u003c/pre\u003e\n\u003cdiv class=\"box bad\"\u003e\u003cb class=\"t\"\u003eयह हमेशा 1, 1, 1... छापता रहेगा\u003c/b\u003eरोकने के लिए टर्मिनल में \u003cb\u003eCtrl + C\u003c/b\u003e दबाइए। यह इस काम का पक्का तरीका है।\u003c/div\u003e\n\u003cdiv class=\"box good\"\u003e\u003cb class=\"t\"\u003eहर while लूप से पहले ये तीन सवाल पूछिए\u003c/b\u003e\n\u003col\u003e\n\u003cli\u003eशर्त में कौन-सा वेरिएबल है?\u003c/li\u003e\n\u003cli\u003eलूप के भीतर वह वेरिएबल कहाँ बदल रहा है?\u003c/li\u003e\n\u003cli\u003eक्या वह कभी ऐसी वैल्यू पर पहुँचेगा जहाँ शर्त False हो जाए?\u003c/li\u003e\n\u003c/ol\u003e\u003c/div\u003e\n\n\u003cdiv class=\"ex\"\u003e\u003ch4\u003eअभ्यास 2\u003c/h4\u003e\n\u003col\u003e\n\u003cli\u003eयूज़र से बार-बार पिज़्ज़ा की टॉपिंग पूछिए। 'quit' लिखने पर रुकिए। हर टॉपिंग के साथ \"हम ___ डाल देंगे\" छापिए। इसे शर्त, फ़्लैग और \u003ccode\u003ebreak\u003c/code\u003e, तीनों तरीकों से बनाइए।\u003c/li\u003e\n\u003cli\u003eसिनेमा टिकट: पूछिए \"आपकी उम्र क्या है?\" 3 से कम उम्र पर मुफ़्त, 3 से 12 तक 10 रुपये, 12 से ऊपर 15 रुपये। 'quit' पर रुकिए।\u003c/li\u003e\n\u003cli\u003e1 से 20 तक की संख्याएँ छापिए, पर 5 के गुणज (5, 10, 15, 20) छोड़ दीजिए। (\u003ccode\u003econtinue\u003c/code\u003e से)\u003c/li\u003e\n\u003cli\u003eजानबूझकर एक अनंत लूप बनाकर Ctrl + C से रोकिए।\u003c/li\u003e\n\u003c/ol\u003e\u003c/div\u003e\n\n\u003c!-- ============ 7 ============ --\u003e\n\u003ch2\u003e7. while लूप के साथ लिस्ट और डिक्शनरी\u003c/h2\u003e\n\u003cp\u003e\u003ccode\u003efor\u003c/code\u003e लूप चलते समय लिस्ट बदलना ख़तरनाक है। जिस लिस्ट को बदलते हुए चलाना हो, उसके लिए \u003ccode\u003ewhile\u003c/code\u003e सही रहता है।\u003c/p\u003e\n\n\u003ch3\u003e7.1 एक लिस्ट से दूसरी में वैल्यू ले जाना\u003c/h3\u003e\n\u003cpre\u003eunconfirmed_users = ['alice', 'brian', 'candace']\nconfirmed_users = []\n\nwhile unconfirmed_users:\n    current_user = unconfirmed_users.pop()\n    print(f\"जाँच हो रही है: {current_user.title()}\")\n    confirmed_users.append(current_user)\n\nprint(\"\\nजाँचे गए यूज़र:\")\nfor confirmed_user in confirmed_users:\n    print(confirmed_user.title())\u003c/pre\u003e\n\u003cspan class=\"lbl o\"\u003eआउटपुट\u003c/span\u003e\n\u003cpre class=\"out\"\u003eजाँच हो रही है: Candace\nजाँच हो रही है: Brian\nजाँच हो रही है: Alice\n\nजाँचे गए यूज़र:\nCandace\nBrian\nAlice\u003c/pre\u003e\n\n\u003cfigure\u003e\n\u003csvg viewBox=\"0 0 700 260\" width=\"700\" role=\"img\" aria-label=\"pop और append से वैल्यू का सफ़र\"\u003e\n\u003cdefs\u003e\u003cmarker id=\"f5\" markerWidth=\"10\" markerHeight=\"10\" refX=\"8\" refY=\"5\" orient=\"auto\"\u003e\u003cpath d=\"M0,0 L10,5 L0,10 z\" fill=\"#475569\"/\u003e\u003c/marker\u003e\u003c/defs\u003e\n\u003cg font-size=\"17\" text-anchor=\"middle\" font-family=\"monospace\"\u003e\n\u003ctext x=\"120\" y=\"26\" font-family=\"sans-serif\" font-weight=\"bold\" fill=\"#1b4d2e\"\u003eunconfirmed_users\u003c/text\u003e\n\u003crect x=\"20\" y=\"40\" width=\"200\" height=\"38\" rx=\"8\" fill=\"#dbeafe\" stroke=\"#3b82f6\" stroke-width=\"2\"/\u003e\u003ctext x=\"120\" y=\"65\"\u003e'alice'\u003c/text\u003e\n\u003crect x=\"20\" y=\"88\" width=\"200\" height=\"38\" rx=\"8\" fill=\"#dbeafe\" stroke=\"#3b82f6\" stroke-width=\"2\"/\u003e\u003ctext x=\"120\" y=\"113\"\u003e'brian'\u003c/text\u003e\n\u003crect x=\"20\" y=\"136\" width=\"200\" height=\"38\" rx=\"8\" fill=\"#fde68a\" stroke=\"#f59e0b\" stroke-width=\"4\"/\u003e\u003ctext x=\"120\" y=\"161\"\u003e'candace'\u003c/text\u003e\n\u003ctext x=\"580\" y=\"26\" font-family=\"sans-serif\" font-weight=\"bold\" fill=\"#1b4d2e\"\u003econfirmed_users\u003c/text\u003e\n\u003crect x=\"480\" y=\"40\" width=\"200\" height=\"38\" rx=\"8\" fill=\"#f3f4f6\" stroke=\"#cbd5e1\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/\u003e\n\u003crect x=\"480\" y=\"88\" width=\"200\" height=\"38\" rx=\"8\" fill=\"#f3f4f6\" stroke=\"#cbd5e1\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/\u003e\n\u003crect x=\"480\" y=\"136\" width=\"200\" height=\"38\" rx=\"8\" fill=\"#bbf7d0\" stroke=\"#16a34a\" stroke-width=\"4\"/\u003e\u003ctext x=\"580\" y=\"161\"\u003e'candace'\u003c/text\u003e\n\u003crect x=\"270\" y=\"130\" width=\"160\" height=\"50\" rx=\"25\" fill=\"#1b4d2e\"/\u003e\u003ctext x=\"350\" y=\"153\" fill=\"#fff\" font-size=\"15\"\u003ecurrent_user\u003c/text\u003e\u003ctext x=\"350\" y=\"172\" fill=\"#d1fae5\" font-size=\"13\" font-family=\"sans-serif\"\u003epop() → append()\u003c/text\u003e\n\u003cline x1=\"220\" y1=\"155\" x2=\"268\" y2=\"155\" stroke=\"#475569\" stroke-width=\"3\" marker-end=\"url(#f5)\"/\u003e\n\u003cline x1=\"430\" y1=\"155\" x2=\"478\" y2=\"155\" stroke=\"#475569\" stroke-width=\"3\" marker-end=\"url(#f5)\"/\u003e\n\u003c/g\u003e\n\u003ctext x=\"350\" y=\"225\" text-anchor=\"middle\" font-size=\"16\" fill=\"#475569\"\u003eपहली बार में आख़िरी वैल्यू ('candace') सीधी चली गई।\u003c/text\u003e\n\u003ctext x=\"350\" y=\"248\" text-anchor=\"middle\" font-size=\"16\" fill=\"#475569\"\u003eलिस्ट खाली होते ही while unconfirmed_users: False हो जाता है।\u003c/text\u003e\n\u003c/svg\u003e\n\u003cfigcaption\u003e\u003ccode\u003epop()\u003c/code\u003e आख़िरी वैल्यू निकालता है, और उसे दूसरी लिस्ट में \u003ccode\u003eappend()\u003c/code\u003e कर दिया जाता है।\u003c/figcaption\u003e\n\u003c/figure\u003e\n\n\u003ch3\u003e7.2 किसी वैल्यू की सारी प्रतियाँ हटाना\u003c/h3\u003e\n\u003cp\u003eपाठ 2 में हमने देखा था कि \u003ccode\u003eremove()\u003c/code\u003e सिर्फ पहली वैल्यू हटाता है। सब हटाने के लिए:\u003c/p\u003e\n\u003cpre\u003epets = ['dog', 'cat', 'dog', 'goldfish', 'cat', 'rabbit', 'cat']\nprint(pets)\n\nwhile 'cat' in pets:\n    pets.remove('cat')\n\nprint(pets)\u003c/pre\u003e\n\u003cspan class=\"lbl o\"\u003eआउटपुट\u003c/span\u003e\n\u003cpre class=\"out\"\u003e['dog', 'cat', 'dog', 'goldfish', 'cat', 'rabbit', 'cat']\n['dog', 'dog', 'goldfish', 'rabbit']\u003c/pre\u003e\n\n\u003ch3\u003e7.3 यूज़र के जवाब से डिक्शनरी भरना\u003c/h3\u003e\n\u003cpre\u003eresponses = {}\npolling_active = True\n\nwhile polling_active:\n    name = input(\"\\nआपका नाम? \")\n    place = input(\"आप किसी दिन किस पहाड़ पर चढ़ना चाहेंगे? \")\n    responses[name] = place\n\n    repeat = input(\"क्या कोई और जवाब देगा? (yes/no) \")\n    if repeat == 'no':\n        polling_active = False\n\nprint(\"\\n--- सर्वे के नतीजे ---\")\nfor name, place in responses.items():\n    print(f\"{name} का मन {place} चढ़ने का है।\")\u003c/pre\u003e\n\u003cspan class=\"lbl o\"\u003eचलने पर\u003c/span\u003e\n\u003cpre class=\"out\"\u003eआपका नाम? \u003cspan class=\"hl-b\"\u003eRavi\u003c/span\u003e\nआप किसी दिन किस पहाड़ पर चढ़ना चाहेंगे? \u003cspan class=\"hl-b\"\u003eEverest\u003c/span\u003e\nक्या कोई और जवाब देगा? (yes/no) \u003cspan class=\"hl-b\"\u003eyes\u003c/span\u003e\n\nआपका नाम? \u003cspan class=\"hl-b\"\u003eSita\u003c/span\u003e\nआप किसी दिन किस पहाड़ पर चढ़ना चाहेंगे? \u003cspan class=\"hl-b\"\u003eKailash\u003c/span\u003e\nक्या कोई और जवाब देगा? (yes/no) \u003cspan class=\"hl-b\"\u003eno\u003c/span\u003e\n\n--- सर्वे के नतीजे ---\nRavi का मन Everest चढ़ने का है।\nSita का मन Kailash चढ़ने का है।\u003c/pre\u003e\n\n\u003cdiv class=\"ex\"\u003e\u003ch4\u003eअभ्यास 3\u003c/h4\u003e\n\u003col\u003e\n\u003cli\u003e\u003ccode\u003esandwich_orders\u003c/code\u003e लिस्ट में कुछ सैंडविच के नाम रखिए, और खाली \u003ccode\u003efinished_sandwiches\u003c/code\u003e लिस्ट बनाइए। while लूप से हर ऑर्डर बनाकर (\"मैंने आपका ___ सैंडविच बना दिया\") दूसरी लिस्ट में ले जाइए। आख़िर में सब बने सैंडविच छापिए।\u003c/li\u003e\n\u003cli\u003eउसी \u003ccode\u003esandwich_orders\u003c/code\u003e में 'pastrami' तीन बार रखिए। \"पेस्ट्रामी खत्म हो गया\" छापकर उसकी सारी प्रतियाँ हटाइए।\u003c/li\u003e\n\u003cli\u003eसपनों की छुट्टी का सर्वे बनाइए: यूज़र से नाम और जगह पूछकर डिक्शनरी में भरिए, और सबके जवाब छापिए।\u003c/li\u003e\n\u003cli\u003eएक संख्या-अनुमान खेल बनाइए: जवाब 7 रखिए (\u003ccode\u003eanswer = 7\u003c/code\u003e)। यूज़र बार-बार अनुमान लगाए। \"ज़्यादा\", \"कम\" या \"सही!\" छापिए, और सही मिलने पर रुकिए।\u003c/li\u003e\n\u003c/ol\u003e\u003c/div\u003e\n\n\u003ch2\u003eसारांश\u003c/h2\u003e\n\u003ctable\u003e\n\u003ctr\u003e\u003cth\u003eविषय\u003c/th\u003e\u003cth\u003eयाद रखने की बात\u003c/th\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003e\u003ccode\u003einput()\u003c/code\u003e\u003c/td\u003e\u003ctd\u003eहमेशा स्ट्रिंग देता है\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003e\u003ccode\u003eint()\u003c/code\u003e, \u003ccode\u003efloat()\u003c/code\u003e\u003c/td\u003e\u003ctd\u003eपाठ को संख्या बनाते हैं\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003e\u003ccode\u003e%\u003c/code\u003e\u003c/td\u003e\u003ctd\u003eशेषफल, सम-विषम जाँचने में काम आता है\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003e\u003ccode\u003ewhile\u003c/code\u003e\u003c/td\u003e\u003ctd\u003eजब तक शर्त True, तब तक चलता है\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003eरोकना\u003c/td\u003e\u003ctd\u003eशर्त, फ़्लैग, \u003ccode\u003ebreak\u003c/code\u003e\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003e\u003ccode\u003econtinue\u003c/code\u003e\u003c/td\u003e\u003ctd\u003eसिर्फ उस चक्कर को छोड़ता है\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003eअनंत लूप\u003c/td\u003e\u003ctd\u003eCtrl + C से रोकिए, शर्त का वेरिएबल बदलना न भूलिए\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003eलिस्ट से खाली होने तक\u003c/td\u003e\u003ctd\u003e\u003ccode\u003ewhile my_list:\u003c/code\u003e\u003c/td\u003e\u003c/tr\u003e\n\u003c/table\u003e\n\n\u003cdiv class=\"box good\"\u003e\u003cb class=\"t\"\u003eअगला पाठ\u003c/b\u003eफ़ंक्शन (Functions): कोड के टुकड़ों को नाम देकर बार-बार इस्तेमाल करना\u003c/div\u003e\n\n\u003c/div\u003ec:[\"$\",\"$L19\",null,{\"chapter\":{\"title\":\"अध्याय छहः यूज़र इनपुट और while लूप\",\"slug\":\"adhyaaya-chahah-yuuzara-inaputa-aura-while-luupa-20261215172557\",\"subject\":\"lang-python\",\"content\":\"$1a\"}}]\n12:[[\"$\",\"meta\",\"0\",{\"charSet\":\"utf-8\"}],[\"$\",\"meta\",\"1\",{\"name\":\"viewport\",\"content\":\"width=device-width, initial-scale=1\"}]]\nf:null\n15:[[\"$\",\"title\",\"0\",{\"children\":\"अध्याय छहः यूज़र इनपुट और while लूप — निशांत सॉफ्टवेयर्स\"}],[\"$\",\"meta\",\"1\",{\"name\":\"description\",\"content\":\"कक्षा 10 तक का गणित, DSA और डेटा साइंस का गणित, और एक्सेल — सब कुछ हिंदी में।\"}]]\n"])</script></body></html>

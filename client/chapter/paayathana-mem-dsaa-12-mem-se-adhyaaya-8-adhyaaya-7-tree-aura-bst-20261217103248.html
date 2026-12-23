@@ -1,0 +1,395 @@
+<!DOCTYPE html><html lang="hi" class="x2d0LG_className"><head><meta charSet="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><link rel="preload" href="/_next/static/media/896f877212e69066-s.p.1rzgyqoc5r_1p.woff2" as="font" crossorigin="" type="font/woff2"/><link rel="preload" href="/_next/static/media/a582cd8757547b1f-s.p.2oqonvbxcl6a7.woff2" as="font" crossorigin="" type="font/woff2"/><link rel="stylesheet" href="/_next/static/chunks/18ol4zjto7ugx.css" data-precedence="next"/><link rel="preload" as="script" fetchPriority="low" href="/_next/static/chunks/0uk63h0tuavo5.js"/><script src="/_next/static/chunks/3udjzrxbvyztg.js" async=""></script><script src="/_next/static/chunks/3lbm-r_1xmrrq.js" async=""></script><script src="/_next/static/chunks/2qqsz3buwhjsm.js" async=""></script><script src="/_next/static/chunks/turbopack-2u1d16houkiyo.js" async=""></script><script src="/_next/static/chunks/2vv8g_cw36x22.js" async=""></script><script src="/_next/static/chunks/2rj8j0b4m1rtv.js" async=""></script><script src="/_next/static/chunks/3-65535pun1c4.js" async=""></script><link rel="preload" href="https://www.googletagmanager.com/gtag/js?id=G-FKX0BH3EQ5" as="script"/><title>पायथन में DSA · 12 में से अध्याय 8 · ← अध्याय 7  Tree और BST — निशांत सॉफ्टवेयर्स</title><meta name="description" content="कक्षा 10 तक का गणित, DSA और डेटा साइंस का गणित, और एक्सेल — सब कुछ हिंदी में।"/><meta name="next-size-adjust" content=""/><script src="/_next/static/chunks/0cz1d0mv5g_q7.js" noModule=""></script></head><body class="bg-white text-gray-900 min-h-screen"><div hidden=""><!--$--><!--/$--></div><div class="border-b border-gray-100 bg-white px-4 py-4 text-center"><a href="/" class="text-3xl font-bold text-blue-700">निशांत कोचिंग सेंटर</a><p class="mt-1 text-sm text-gray-600">हम सॉफ्टवेयर और वेबसाइट भी बनाते हैं</p></div><nav class="sticky top-0 z-50 border-b border-gray-200 bg-white"><div class="mx-auto hidden max-w-6xl items-center justify-center gap-1 px-4 py-1 md:flex"><a href="/" class="rounded px-3 py-2 text-sm font-semibold text-gray-800 hover:bg-gray-100">होम</a><div class="group relative"><a href="/category/excel.html" class="block rounded px-3 py-2 text-sm font-semibold text-gray-800 hover:bg-gray-100">एक्सेल सीखें</a></div><div class="group relative"><a href="/category/cs.html" class="block rounded px-3 py-2 text-sm font-semibold text-gray-800 hover:bg-gray-100">कंप्यूटर साइंस<!-- --> ▾</a><div class="absolute left-0 top-full hidden min-w-44 rounded border border-gray-200 bg-white py-1 shadow-lg group-hover:block"><a href="/category/cs-hardware.html" class="block px-4 py-2 text-sm text-gray-800 hover:bg-gray-100">हार्डवेयर</a><a href="/category/cs-software.html" class="block px-4 py-2 text-sm text-gray-800 hover:bg-gray-100">सॉफ़्टवेयर</a><a href="/category/cs-network.html" class="block px-4 py-2 text-sm text-gray-800 hover:bg-gray-100">नेटवर्क और सुरक्षा</a></div></div><div class="group relative"><a href="/category/number-system.html" class="block rounded px-3 py-2 text-sm font-semibold text-gray-800 hover:bg-gray-100">कंप्यूटर में नंबर सिस्टम</a></div><div class="group relative"><a href="/category/database.html" class="block rounded px-3 py-2 text-sm font-semibold text-gray-800 hover:bg-gray-100">डेटाबेस</a></div><div class="group relative"><a href="/category/lang.html" class="block rounded px-3 py-2 text-sm font-semibold text-gray-800 hover:bg-gray-100">कंप्यूटर भाषाएं<!-- --> ▾</a><div class="absolute left-0 top-full hidden min-w-44 rounded border border-gray-200 bg-white py-1 shadow-lg group-hover:block"><a href="/category/lang-c.html" class="block px-4 py-2 text-sm text-gray-800 hover:bg-gray-100">सी</a><a href="/category/lang-python.html" class="block px-4 py-2 text-sm text-gray-800 hover:bg-gray-100">पायथन</a><a href="/category/lang-js.html" class="block px-4 py-2 text-sm text-gray-800 hover:bg-gray-100">जावास्क्रिप्ट</a><a href="/category/lang-go.html" class="block px-4 py-2 text-sm text-gray-800 hover:bg-gray-100">गो</a></div></div><div class="group relative"><a href="/category/dsa.html" class="block rounded px-3 py-2 text-sm font-semibold text-gray-800 hover:bg-gray-100">डीएसए</a></div><div class="group relative"><a href="/category/math.html" class="block rounded px-3 py-2 text-sm font-semibold text-gray-800 hover:bg-gray-100">गणित<!-- --> ▾</a><div class="absolute left-0 top-full hidden min-w-44 rounded border border-gray-200 bg-white py-1 shadow-lg group-hover:block"><a href="/category/math-6-8.html" class="block px-4 py-2 text-sm text-gray-800 hover:bg-gray-100">क्लास 6-8</a><a href="/category/math-9-10.html" class="block px-4 py-2 text-sm text-gray-800 hover:bg-gray-100">क्लास 9-10</a></div></div><div class="group relative"><a href="/category/misc.html" class="block rounded px-3 py-2 text-sm font-semibold text-gray-800 hover:bg-gray-100">विविध</a></div></div><div class="flex justify-center px-4 py-2 md:hidden"><button class="rounded border border-gray-300 px-4 py-1 text-sm font-semibold">Menu</button></div></nav><main class="mx-auto max-w-5xl px-3 py-6"><p class="mb-3 px-2 text-sm text-gray-500"><a href="/" class="text-blue-700 underline">होम</a><span> › <!-- -->डीएसए</span></p><a href="/dashboard.html?slug=paayathana-mem-dsaa-12-mem-se-adhyaaya-8-adhyaaya-7-tree-aura-bst-20261217103248" class="ml-4 text-blue-700 underline">Edit</a><button class="ml-4 text-blue-700 underline">पढ़ाने का लिंक कॉपी करें</button><iframe title="पायथन में DSA · 12 में से अध्याय 8 · ← अध्याय 7  Tree और BST" srcDoc="&lt;!DOCTYPE html&gt;
+&lt;!-- python-dsa-chapter-8.html --&gt;
+&lt;html lang=&quot;hi&quot;&gt;
+&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;&lt;base target=&quot;_blank&quot;&gt;&lt;style&gt;body{max-width:46rem!important;margin-left:auto!important;margin-right:auto!important;padding-left:1rem!important;padding-right:1rem!important}p,li{line-height:1.9!important}&lt;/style&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;title&gt;पायथन में DSA — अध्याय 8: Tree और BST&lt;/title&gt;
+&lt;link href=&quot;https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;800&amp;display=swap&quot; rel=&quot;stylesheet&quot;&gt;
+&lt;style&gt;
+:root{--bg:#f5f7fa;--card:#fff;--ink:#14213d;--mute:#51607a;--line:#d5dce8;--a:#0f766e;--b:#4338ca;--c:#b45309;--d:#be123c;--code:#eef2f7;--hl:#fde68a}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1522;--card:#16213a;--ink:#e6ecf7;--mute:#9db0cf;--line:#2b3b5e;--a:#2dd4bf;--b:#a5b4fc;--c:#fbbf24;--d:#fb7185;--code:#0b1220;--hl:#78350f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.8 &quot;Noto Sans Devanagari&quot;,system-ui,sans-serif}
+main{max-width:860px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:2rem;line-height:1.35;font-weight:800;margin:.2em 0}
+h2{font-size:1.4rem;margin:2.2em 0 .4em;padding-top:.6em;border-top:2px solid var(--line)}
+h3{font-size:1.1rem;margin:1.4em 0 .2em;color:var(--a)}
+a{color:var(--b)}
+code,pre{font-family:ui-monospace,Consolas,Menlo,monospace;font-size:.9rem}
+pre{background:var(--code);border:1px solid var(--line);border-left:4px solid var(--a);padding:12px 14px;overflow-x:auto;line-height:1.55;border-radius:6px}
+:not(pre)&gt;code{background:var(--code);padding:1px 6px;border-radius:4px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 18px;margin:14px 0;overflow-x:auto}
+.note{border-left:4px solid var(--c)}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;background:var(--card);font-size:.95rem}
+th,td{border:1px solid var(--line);padding:6px 10px;text-align:left}
+th{background:var(--code)}
+svg{width:100%;height:auto;display:block;margin:auto}
+svg text{fill:var(--ink);font-family:&quot;Noto Sans Devanagari&quot;,system-ui,sans-serif;font-size:14px;text-anchor:middle}
+svg line{stroke:var(--mute);stroke-width:1.5}
+svg circle{fill:var(--card);stroke:var(--b);stroke-width:2}
+svg .hl circle{fill:var(--hl);stroke:var(--c)}
+svg .hit circle{fill:var(--a);stroke:var(--a)}
+svg .hit text{fill:#fff}
+svg .del circle{stroke:var(--d);stroke-width:4;stroke-dasharray:4 3}
+svg .tag{font-size:11px;fill:var(--d);font-weight:800}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px}
+.two .box{margin:0}
+.bar{height:18px;background:var(--a);border-radius:4px;min-width:3px}
+.bar.bad{background:var(--d)}
+button,input{font:inherit;padding:4px 12px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}
+input[type=range]{width:100%}
+details{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 14px;margin:8px 0}
+summary{cursor:pointer;font-weight:600}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;main&gt;
+&lt;p style=&quot;color:var(--mute)&quot;&gt;पायथन में DSA · 12 में से अध्याय 8 · &lt;a href=&quot;python-dsa-chapter-7.html&quot;&gt;← अध्याय 7&lt;/a&gt;&lt;/p&gt;
+&lt;h1&gt;Tree और BST&lt;/h1&gt;
+&lt;p&gt;इस अध्याय के बाद आप जानेंगे कि tree क्या है, उसे पायथन में कैसे बनाते हैं, चार तरह से कैसे घूमते हैं, और Binary Search Tree (BST) में खोज, जोड़ना और हटाना कैसे होता है।&lt;/p&gt;
+
+&lt;h2&gt;8.1 Tree क्या है&lt;/h2&gt;
+&lt;p&gt;List, stack और queue सीधी कतार हैं। &lt;strong&gt;Tree&lt;/strong&gt; शाखाओं वाली संरचना है: ऊपर एक &lt;strong&gt;root&lt;/strong&gt;, और हर node के नीचे उसके बच्चे (children)। जैसे कंप्यूटर के फ़ोल्डर।&lt;/p&gt;
+&lt;div class=&quot;box&quot; id=&quot;anat&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;tbl&quot;&gt;&lt;table&gt;
+&lt;tr&gt;&lt;th&gt;शब्द&lt;/th&gt;&lt;th&gt;मतलब&lt;/th&gt;&lt;th&gt;चित्र में&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Root&lt;/td&gt;&lt;td&gt;सबसे ऊपर का node&lt;/td&gt;&lt;td&gt;50&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Parent / Child&lt;/td&gt;&lt;td&gt;ऊपर वाला / नीचे वाला&lt;/td&gt;&lt;td&gt;30, 20 का parent है&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Sibling&lt;/td&gt;&lt;td&gt;एक ही parent के बच्चे&lt;/td&gt;&lt;td&gt;20 और 40&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Leaf&lt;/td&gt;&lt;td&gt;जिसका कोई child नहीं&lt;/td&gt;&lt;td&gt;20, 40, 60, 80&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Depth&lt;/td&gt;&lt;td&gt;root से node तक किनारे (edges)&lt;/td&gt;&lt;td&gt;40 की depth 2&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Height&lt;/td&gt;&lt;td&gt;सबसे गहरे leaf तक edges&lt;/td&gt;&lt;td&gt;पेड़ की height 2&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Subtree&lt;/td&gt;&lt;td&gt;किसी node से शुरू होने वाला छोटा पेड़&lt;/td&gt;&lt;td&gt;30, 20, 40&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;&lt;/div&gt;
+&lt;div class=&quot;box note&quot;&gt;n node वाले tree में ठीक &lt;code&gt;n − 1&lt;/code&gt; edges होते हैं, क्योंकि root छोड़कर हर node का एक ही parent होता है।&lt;/div&gt;
+
+&lt;h2&gt;8.2 Binary Tree और पायथन में Node&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;Binary tree&lt;/strong&gt; में हर node के ज़्यादा से ज़्यादा दो बच्चे होते हैं: &lt;code&gt;left&lt;/code&gt; और &lt;code&gt;right&lt;/code&gt;।&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;class Node:
+    def __init__(self, val):
+        self.val = val
+        self.left = None
+        self.right = None&lt;/code&gt;&lt;/pre&gt;
+
+&lt;h2&gt;8.3 Binary Search Tree (BST)&lt;/h2&gt;
+&lt;p&gt;BST का नियम: हर node के &lt;strong&gt;बाएँ subtree के सारे मान छोटे&lt;/strong&gt; और &lt;strong&gt;दाएँ के सारे मान बड़े&lt;/strong&gt; होते हैं। यह नियम सिर्फ़ बच्चों पर नहीं, पूरे subtree पर लागू है।&lt;/p&gt;
+&lt;div class=&quot;two&quot;&gt;
+&lt;div class=&quot;box&quot;&gt;&lt;b&gt;✔ सही BST&lt;/b&gt;&lt;div id=&quot;ok&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&quot;box&quot;&gt;&lt;b&gt;✘ BST नहीं: 60, 50 के बाएँ है&lt;/b&gt;&lt;div id=&quot;bad&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;h3&gt;(क) जोड़ना (insert)&lt;/h3&gt;
+&lt;p&gt;root से चलिए: छोटा हो तो बाएँ, बड़ा हो तो दाएँ। खाली जगह मिले तो वहीं लगा दीजिए। &lt;code&gt;[50, 30, 70, 20, 40, 60, 80]&lt;/code&gt; को एक-एक करके जोड़ने पर:&lt;/p&gt;
+&lt;div class=&quot;two&quot; id=&quot;steps&quot;&gt;&lt;/div&gt;
+&lt;pre&gt;&lt;code&gt;def insert(root, val):
+    if root is None:
+        return Node(val)
+    if val &amp;lt; root.val:
+        root.left = insert(root.left, val)
+    elif val &amp;gt; root.val:
+        root.right = insert(root.right, val)
+    return root                  # duplicates are ignored
+
+root = None
+for x in [50, 30, 70, 20, 40, 60, 80]:
+    root = insert(root, x)&lt;/code&gt;&lt;/pre&gt;
+
+&lt;h3&gt;(ख) खोजना (search)&lt;/h3&gt;
+&lt;p&gt;हर कदम पर एक पूरी शाखा छूट जाती है। कोई संख्या लिखकर रास्ता देखिए:&lt;/p&gt;
+&lt;div class=&quot;box&quot;&gt;
+&lt;input id=&quot;q&quot; type=&quot;number&quot; value=&quot;60&quot; aria-label=&quot;खोजने की संख्या&quot;&gt; &lt;button id=&quot;find&quot;&gt;खोजें&lt;/button&gt;
+&lt;div id=&quot;sv&quot;&gt;&lt;/div&gt;&lt;p id=&quot;sm&quot;&gt;&lt;/p&gt;
+&lt;/div&gt;
+&lt;pre&gt;&lt;code&gt;def search(root, val):
+    while root and root.val != val:
+        root = root.left if val &amp;lt; root.val else root.right
+    return root                  # Node, or None
+
+print(search(root, 60) is not None)   # True
+print(search(root, 65) is not None)   # False&lt;/code&gt;&lt;/pre&gt;
+
+&lt;h3&gt;(ग) सबसे छोटा और सबसे बड़ा&lt;/h3&gt;
+&lt;p&gt;लगातार बाएँ चलें तो सबसे छोटा, लगातार दाएँ चलें तो सबसे बड़ा।&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;def find_min(root):
+    while root.left:
+        root = root.left
+    return root.val
+
+print(find_min(root))            # 20&lt;/code&gt;&lt;/pre&gt;
+
+&lt;h3&gt;(घ) हटाना (delete): तीन स्थितियाँ&lt;/h3&gt;
+&lt;div class=&quot;box&quot;&gt;&lt;b&gt;1. Leaf (20): सीधे हटा दीजिए&lt;/b&gt;&lt;div class=&quot;two&quot;&gt;&lt;div id=&quot;d1a&quot;&gt;&lt;/div&gt;&lt;div id=&quot;d1b&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&quot;box&quot;&gt;&lt;b&gt;2. एक child (30): child उसकी जगह ले लेता है&lt;/b&gt;&lt;div class=&quot;two&quot;&gt;&lt;div id=&quot;d2a&quot;&gt;&lt;/div&gt;&lt;div id=&quot;d2b&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&quot;box&quot;&gt;&lt;b&gt;3. दो children (50): दाएँ subtree का सबसे छोटा मान (60) ऊपर लाइए&lt;/b&gt;&lt;div class=&quot;two&quot;&gt;&lt;div id=&quot;d3a&quot;&gt;&lt;/div&gt;&lt;div id=&quot;d3b&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;pre&gt;&lt;code&gt;def delete(root, val):
+    if root is None:
+        return None
+    if val &amp;lt; root.val:
+        root.left = delete(root.left, val)
+    elif val &amp;gt; root.val:
+        root.right = delete(root.right, val)
+    else:
+        if root.left is None:            # 0 or 1 child
+            return root.right
+        if root.right is None:
+            return root.left
+        root.val = find_min(root.right)  # 2 children: successor
+        root.right = delete(root.right, root.val)
+    return root&lt;/code&gt;&lt;/pre&gt;
+
+&lt;h2&gt;8.4 Tree में घूमना (Traversal)&lt;/h2&gt;
+&lt;p&gt;चित्र में लाल अंक बताता है कि node किस क्रम पर देखा गया।&lt;/p&gt;
+&lt;div class=&quot;two&quot;&gt;
+&lt;div class=&quot;box&quot;&gt;&lt;b&gt;Inorder&lt;/b&gt; (बायाँ, खुद, दायाँ)&lt;div id=&quot;tin&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&quot;box&quot;&gt;&lt;b&gt;Preorder&lt;/b&gt; (खुद, बायाँ, दायाँ)&lt;div id=&quot;tpre&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&quot;box&quot;&gt;&lt;b&gt;Postorder&lt;/b&gt; (बायाँ, दायाँ, खुद)&lt;div id=&quot;tpost&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&quot;box&quot;&gt;&lt;b&gt;Level order&lt;/b&gt; (स्तर दर स्तर)&lt;div id=&quot;tlvl&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;h3&gt;चलता हुआ चित्र&lt;/h3&gt;
+&lt;div class=&quot;box&quot;&gt;
+&lt;button data-t=&quot;0&quot;&gt;Inorder&lt;/button&gt; &lt;button data-t=&quot;1&quot;&gt;Preorder&lt;/button&gt; &lt;button data-t=&quot;2&quot;&gt;Postorder&lt;/button&gt; &lt;button data-t=&quot;3&quot;&gt;Level&lt;/button&gt;
+&lt;div id=&quot;av&quot;&gt;&lt;/div&gt;&lt;p id=&quot;am&quot;&gt;कोई बटन दबाइए।&lt;/p&gt;
+&lt;/div&gt;
+&lt;pre&gt;&lt;code&gt;def inorder(node):
+    if node:
+        yield from inorder(node.left)
+        yield node.val
+        yield from inorder(node.right)
+
+def preorder(node):
+    if node:
+        yield node.val
+        yield from preorder(node.left)
+        yield from preorder(node.right)
+
+def postorder(node):
+    if node:
+        yield from postorder(node.left)
+        yield from postorder(node.right)
+        yield node.val
+
+print(list(inorder(root)))     # [20, 30, 40, 50, 60, 70, 80]
+print(list(preorder(root)))    # [50, 30, 20, 40, 70, 60, 80]
+print(list(postorder(root)))   # [20, 40, 30, 60, 80, 70, 50]&lt;/code&gt;&lt;/pre&gt;
+&lt;div class=&quot;box note&quot;&gt;BST का &lt;strong&gt;inorder हमेशा छँटा हुआ&lt;/strong&gt; निकलता है।&lt;/div&gt;
+
+&lt;h3&gt;Level order (BFS): queue से&lt;/h3&gt;
+&lt;pre&gt;&lt;code&gt;from collections import deque
+
+def level_order(root):
+    if not root:
+        return []
+    out, q = [], deque([root])
+    while q:
+        level = []
+        for _ in range(len(q)):
+            node = q.popleft()
+            level.append(node.val)
+            if node.left:
+                q.append(node.left)
+            if node.right:
+                q.append(node.right)
+        out.append(level)
+    return out
+
+print(level_order(root))   # [[50], [30, 70], [20, 40, 60, 80]]&lt;/code&gt;&lt;/pre&gt;
+&lt;div class=&quot;tbl&quot;&gt;&lt;table&gt;
+&lt;tr&gt;&lt;th&gt;कदम&lt;/th&gt;&lt;th&gt;पढ़े गए&lt;/th&gt;&lt;th&gt;इसके बाद queue&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;शुरू&lt;/td&gt;&lt;td&gt;—&lt;/td&gt;&lt;td&gt;50&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;स्तर 0&lt;/td&gt;&lt;td&gt;50&lt;/td&gt;&lt;td&gt;30, 70&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;स्तर 1&lt;/td&gt;&lt;td&gt;30, 70&lt;/td&gt;&lt;td&gt;20, 40, 60, 80&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;स्तर 2&lt;/td&gt;&lt;td&gt;20, 40, 60, 80&lt;/td&gt;&lt;td&gt;खाली&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;&lt;/div&gt;
+
+&lt;h2&gt;8.5 Height और संतुलन&lt;/h2&gt;
+&lt;pre&gt;&lt;code&gt;def height(node):
+    if node is None:
+        return -1                # empty tree
+    return 1 + max(height(node.left), height(node.right))
+
+print(height(root))              # 2&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;BST की गति उसकी height पर टिकी है। वही मान अगर छँटे क्रम में जोड़ें तो पेड़ एक लंबी ज़ंजीर बन जाता है:&lt;/p&gt;
+&lt;div class=&quot;two&quot;&gt;
+&lt;div class=&quot;box&quot;&gt;&lt;b&gt;संतुलित: height 2&lt;/b&gt;&lt;div id=&quot;bal&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&quot;box&quot;&gt;&lt;b&gt;तिरछा: height 6&lt;/b&gt;&lt;div id=&quot;skew&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;h3&gt;n बढ़ाकर देखिए&lt;/h3&gt;
+&lt;div class=&quot;box&quot;&gt;
+&lt;input id=&quot;rg&quot; type=&quot;range&quot; min=&quot;3&quot; max=&quot;20&quot; value=&quot;10&quot; aria-label=&quot;nodes की संख्या&quot;&gt;
+&lt;p id=&quot;rn&quot;&gt;&lt;/p&gt;
+संतुलित&lt;div class=&quot;bar&quot; id=&quot;b1&quot;&gt;&lt;/div&gt;
+तिरछा&lt;div class=&quot;bar bad&quot; id=&quot;b2&quot;&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;tbl&quot;&gt;&lt;table&gt;
+&lt;tr&gt;&lt;th&gt;काम&lt;/th&gt;&lt;th&gt;संतुलित BST&lt;/th&gt;&lt;th&gt;तिरछा BST&lt;/th&gt;&lt;th&gt;छँटी list&lt;/th&gt;&lt;th&gt;set/dict (औसत)&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;खोज&lt;/td&gt;&lt;td&gt;O(log n)&lt;/td&gt;&lt;td&gt;O(n)&lt;/td&gt;&lt;td&gt;O(log n)&lt;/td&gt;&lt;td&gt;O(1)&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;जोड़ना&lt;/td&gt;&lt;td&gt;O(log n)&lt;/td&gt;&lt;td&gt;O(n)&lt;/td&gt;&lt;td&gt;O(n)&lt;/td&gt;&lt;td&gt;O(1)&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;हटाना&lt;/td&gt;&lt;td&gt;O(log n)&lt;/td&gt;&lt;td&gt;O(n)&lt;/td&gt;&lt;td&gt;O(n)&lt;/td&gt;&lt;td&gt;O(1)&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;क्रम से पढ़ना&lt;/td&gt;&lt;td&gt;O(n)&lt;/td&gt;&lt;td&gt;O(n)&lt;/td&gt;&lt;td&gt;O(n)&lt;/td&gt;&lt;td&gt;O(n log n)&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;&lt;/div&gt;
+&lt;p&gt;AVL और Red-Black tree घुमाव (rotation) से height को अपने-आप &lt;code&gt;O(log n)&lt;/code&gt; रखते हैं।&lt;/p&gt;
+&lt;div class=&quot;two&quot;&gt;
+&lt;div class=&quot;box&quot;&gt;&lt;b&gt;Rotation से पहले&lt;/b&gt;&lt;div id=&quot;r1&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&quot;box&quot;&gt;&lt;b&gt;Left rotation के बाद&lt;/b&gt;&lt;div id=&quot;r2&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;h3&gt;छँटी list से संतुलित BST&lt;/h3&gt;
+&lt;pre&gt;&lt;code&gt;def build(items, lo=0, hi=None):
+    if hi is None:
+        hi = len(items)
+    if lo &amp;gt;= hi:
+        return None
+    mid = (lo + hi) // 2
+    node = Node(items[mid])
+    node.left = build(items, lo, mid)
+    node.right = build(items, mid + 1, hi)
+    return node
+
+print(level_order(build([1, 2, 3, 4, 5, 6, 7])))  # [[4], [2, 6], [1, 3, 5, 7]]&lt;/code&gt;&lt;/pre&gt;
+&lt;div class=&quot;box note&quot;&gt;पायथन की recursion सीमा सामान्यतः 1000 है। बहुत तिरछे पेड़ पर recursive कोड &lt;code&gt;RecursionError&lt;/code&gt; दे सकता है।&lt;/div&gt;
+
+&lt;h2&gt;8.6 अपना पेड़ बनाइए&lt;/h2&gt;
+&lt;div class=&quot;box&quot;&gt;
+&lt;input id=&quot;nv&quot; type=&quot;number&quot; value=&quot;45&quot; aria-label=&quot;नई संख्या&quot;&gt; &lt;button id=&quot;add&quot;&gt;जोड़ें&lt;/button&gt; &lt;button id=&quot;rm&quot;&gt;हटाएँ&lt;/button&gt; &lt;button id=&quot;rs&quot;&gt;रीसेट&lt;/button&gt;
+&lt;div id=&quot;pg&quot;&gt;&lt;/div&gt;&lt;p id=&quot;pm&quot;&gt;&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;h2&gt;8.7 अभ्यास&lt;/h2&gt;
+&lt;details&gt;&lt;summary&gt;1. BST में सबसे बड़ा मान कहाँ होता है?&lt;/summary&gt;उत्तर: सबसे दाएँ node पर।&lt;/details&gt;
+&lt;details&gt;&lt;summary&gt;2. 1, 2, 3, 4 को इसी क्रम में जोड़ने पर height?&lt;/summary&gt;उत्तर: 3 (पेड़ ज़ंजीर बन जाता है)।&lt;/details&gt;
+&lt;details&gt;&lt;summary&gt;3. कोड: nodes गिनें।&lt;/summary&gt;
+&lt;pre&gt;&lt;code&gt;def count(node):
+    return 0 if node is None else 1 + count(node.left) + count(node.right)&lt;/code&gt;&lt;/pre&gt;&lt;/details&gt;
+&lt;details&gt;&lt;summary&gt;4. कोड: जाँचें कि tree सही BST है या नहीं।&lt;/summary&gt;
+&lt;pre&gt;&lt;code&gt;def is_bst(node, low=float(&quot;-inf&quot;), high=float(&quot;inf&quot;)):
+    if node is None:
+        return True
+    if not low &amp;lt; node.val &amp;lt; high:
+        return False
+    return (is_bst(node.left, low, node.val)
+            and is_bst(node.right, node.val, high))&lt;/code&gt;&lt;/pre&gt;&lt;/details&gt;
+&lt;details&gt;&lt;summary&gt;5. कोड: k-वाँ सबसे छोटा मान (k, 1 से शुरू)।&lt;/summary&gt;
+&lt;pre&gt;&lt;code&gt;from itertools import islice
+
+def kth_smallest(root, k):
+    return next(islice(inorder(root), k - 1, None), None)&lt;/code&gt;&lt;/pre&gt;&lt;/details&gt;
+&lt;details&gt;&lt;summary&gt;6. कोड: दो मानों का सबसे निचला साझा पूर्वज (LCA), दोनों BST में मौजूद हों।&lt;/summary&gt;
+&lt;pre&gt;&lt;code&gt;def lca(root, a, b):
+    while root:
+        if a &amp;lt; root.val and b &amp;lt; root.val:
+            root = root.left
+        elif a &amp;gt; root.val and b &amp;gt; root.val:
+            root = root.right
+        else:
+            return root.val&lt;/code&gt;&lt;/pre&gt;&lt;/details&gt;
+&lt;details&gt;&lt;summary&gt;7. Tree को पूरा मिटाने के लिए कौन-सा traversal ठीक है?&lt;/summary&gt;उत्तर: Postorder, क्योंकि बच्चे पहले निपटते हैं।&lt;/details&gt;
+
+&lt;h2&gt;8.8 सारांश&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Tree में root, parent, child और leaf होते हैं; binary tree में अधिकतम दो child।&lt;/li&gt;
+&lt;li&gt;BST: बाएँ छोटे, दाएँ बड़े; काम की लागत &lt;code&gt;O(h)&lt;/code&gt;।&lt;/li&gt;
+&lt;li&gt;Inorder, preorder, postorder recursion से; level order queue से।&lt;/li&gt;
+&lt;li&gt;संतुलित पेड़ में &lt;code&gt;h ≈ log₂ n&lt;/code&gt;, तिरछे में &lt;code&gt;n − 1&lt;/code&gt;।&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;अगला अध्याय:&lt;/strong&gt; अध्याय 9।&lt;/p&gt;
+
+&lt;footer&gt;
+&lt;h2&gt;स्रोत और आधिकारिक संदर्भ&lt;/h2&gt;
+&lt;ol&gt;
+&lt;li&gt;Python Docs, &lt;code&gt;collections.deque&lt;/code&gt;: &lt;a href=&quot;https://docs.python.org/3/library/collections.html#collections.deque&quot;&gt;docs.python.org/3/library/collections.html&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Miller &amp;amp; Ranum, &lt;em&gt;Problem Solving with Algorithms and Data Structures using Python&lt;/em&gt;: &lt;a href=&quot;https://runestone.academy/ns/books/published/pythonds3/index.html&quot;&gt;runestone.academy&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;MIT OpenCourseWare 6.006: &lt;a href=&quot;https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/&quot;&gt;ocw.mit.edu&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Cormen, Leiserson, Rivest, Stein, &lt;em&gt;Introduction to Algorithms&lt;/em&gt; (Binary Search Trees)&lt;/li&gt;
+&lt;/ol&gt;
+&lt;/footer&gt;
+&lt;/main&gt;
+&lt;script&gt;
+(function(){
+var $=function(i){return document.getElementById(i);};
+var BASE=[50,30,70,20,40,60,80];
+function ins(t,v){if(!t)return{v:v};if(v&lt;t.v)t.l=ins(t.l,v);else if(v&gt;t.v)t.r=ins(t.r,v);return t;}
+function make(a){return a.reduce(ins,null);}
+function draw(t,cls,tag){
+  cls=cls||{};tag=tag||{};
+  var n=0,depth=0,pos=[],edges=&#x27;&#x27;;
+  (function walk(x,d){if(!x)return;walk(x.l,d+1);x.x=n++*44+24;x.y=d*60+28;depth=Math.max(depth,d);pos.push(x);walk(x.r,d+1);})(t,0);
+  pos.forEach(function(x){[x.l,x.r].forEach(function(c){if(c)edges+=&#x27;&lt;line x1=&quot;&#x27;+x.x+&#x27;&quot; y1=&quot;&#x27;+x.y+&#x27;&quot; x2=&quot;&#x27;+c.x+&#x27;&quot; y2=&quot;&#x27;+c.y+&#x27;&quot;/&gt;&#x27;;});});
+  var nodes=pos.map(function(x){
+    return &#x27;&lt;g class=&quot;&#x27;+(cls[x.v]||&#x27;&#x27;)+&#x27;&quot;&gt;&lt;circle cx=&quot;&#x27;+x.x+&#x27;&quot; cy=&quot;&#x27;+x.y+&#x27;&quot; r=&quot;18&quot;/&gt;&lt;text x=&quot;&#x27;+x.x+&#x27;&quot; y=&quot;&#x27;+(x.y+5)+&#x27;&quot;&gt;&#x27;+x.v+&#x27;&lt;/text&gt;&#x27;+
+      (tag[x.v]?&#x27;&lt;text class=&quot;tag&quot; x=&quot;&#x27;+(x.x+16)+&#x27;&quot; y=&quot;&#x27;+(x.y-16)+&#x27;&quot;&gt;&#x27;+tag[x.v]+&#x27;&lt;/text&gt;&#x27;:&#x27;&#x27;)+&#x27;&lt;/g&gt;&#x27;;}).join(&#x27;&#x27;);
+  var w=Math.max(n*44+8,60),h=depth*60+56;
+  return &#x27;&lt;svg viewBox=&quot;0 0 &#x27;+w+&#x27; &#x27;+h+&#x27;&quot; style=&quot;max-width:&#x27;+w+&#x27;px&quot;&gt;&#x27;+edges+nodes+&#x27;&lt;/svg&gt;&#x27;;
+}
+function show(id,a,cls,tag){$(id).innerHTML=draw(make(a),cls,tag);}
+
+show(&#x27;anat&#x27;,BASE,{50:&#x27;hit&#x27;,20:&#x27;hl&#x27;,40:&#x27;hl&#x27;,60:&#x27;hl&#x27;,80:&#x27;hl&#x27;},{50:&#x27;root&#x27;,20:&#x27;leaf&#x27;,80:&#x27;leaf&#x27;});
+show(&#x27;ok&#x27;,BASE);
+$(&#x27;bad&#x27;).innerHTML=draw({v:50,l:{v:30,l:{v:20},r:{v:60}},r:{v:70}},{60:&#x27;del&#x27;});
+BASE.forEach(function(v,i){
+  var c={};c[v]=&#x27;hit&#x27;;
+  $(&#x27;steps&#x27;).insertAdjacentHTML(&#x27;beforeend&#x27;,&#x27;&lt;div class=&quot;box&quot;&gt;&lt;b&gt;&#x27;+(i+1)+&#x27;. जोड़ा &#x27;+v+&#x27;&lt;/b&gt;&#x27;+draw(make(BASE.slice(0,i+1)),c)+&#x27;&lt;/div&gt;&#x27;);
+});
+
+show(&#x27;d1a&#x27;,BASE,{20:&#x27;del&#x27;});show(&#x27;d1b&#x27;,[50,30,70,40,60,80]);
+show(&#x27;d2a&#x27;,[50,30,70,40,60,80],{30:&#x27;del&#x27;,40:&#x27;hl&#x27;});show(&#x27;d2b&#x27;,[50,40,70,60,80],{40:&#x27;hit&#x27;});
+show(&#x27;d3a&#x27;,[50,40,70,60,80],{50:&#x27;del&#x27;,60:&#x27;hl&#x27;});show(&#x27;d3b&#x27;,[60,40,70,80],{60:&#x27;hit&#x27;});
+
+var orders=[[20,30,40,50,60,70,80],[50,30,20,40,70,60,80],[20,40,30,60,80,70,50],[50,30,70,20,40,60,80]];
+[&#x27;tin&#x27;,&#x27;tpre&#x27;,&#x27;tpost&#x27;,&#x27;tlvl&#x27;].forEach(function(id,k){
+  var tag={};orders[k].forEach(function(v,i){tag[v]=i+1;});show(id,BASE,{},tag);
+});
+
+var timer;
+show(&#x27;av&#x27;,BASE);
+document.querySelectorAll(&#x27;[data-t]&#x27;).forEach(function(b){b.onclick=function(){
+  clearInterval(timer);var o=orders[b.dataset.t],i=0,c={};
+  timer=setInterval(function(){
+    c[o[i]]=&#x27;hit&#x27;;show(&#x27;av&#x27;,BASE,c);i++;
+    $(&#x27;am&#x27;).textContent=b.textContent+&#x27;: &#x27;+o.slice(0,i).join(&#x27; → &#x27;);
+    if(i===o.length)clearInterval(timer);
+  },700);
+};});
+
+function find(){
+  var q=Number($(&#x27;q&#x27;).value),t=make(BASE),c={},path=[],found=false;
+  while(t){path.push(t.v);c[t.v]=&#x27;hl&#x27;;if(q===t.v){c[t.v]=&#x27;hit&#x27;;found=true;break;}t=q&lt;t.v?t.l:t.r;}
+  show(&#x27;sv&#x27;,BASE,c);
+  $(&#x27;sm&#x27;).textContent=&#x27;रास्ता: &#x27;+path.join(&#x27; → &#x27;)+(found?&#x27; ✔ मिल गया&#x27;:&#x27; ✘ नहीं मिला&#x27;)+&#x27; (&#x27;+path.length+&#x27; तुलना)&#x27;;
+}
+$(&#x27;find&#x27;).onclick=find;find();
+
+show(&#x27;bal&#x27;,BASE);show(&#x27;skew&#x27;,[20,30,40,50,60,70,80]);
+function grow(){
+  var k=Number($(&#x27;rg&#x27;).value),n=Math.pow(2,k),h=k;
+  $(&#x27;rn&#x27;).textContent=&#x27;n ≈ &#x27;+n.toLocaleString(&#x27;hi-IN&#x27;)+&#x27; : संतुलित height ≈ &#x27;+h+&#x27;, तिरछे की &#x27;+(n-1).toLocaleString(&#x27;hi-IN&#x27;);
+  $(&#x27;b1&#x27;).style.width=(h/n*100)+&#x27;%&#x27;;$(&#x27;b2&#x27;).style.width=&#x27;100%&#x27;;
+}
+$(&#x27;rg&#x27;).oninput=grow;grow();
+
+$(&#x27;r1&#x27;).innerHTML=draw(make([10,20,30]),{10:&#x27;del&#x27;});
+$(&#x27;r2&#x27;).innerHTML=draw(make([20,10,30]),{20:&#x27;hit&#x27;});
+
+var mine=BASE.slice();
+function hgt(t){return t?1+Math.max(hgt(t.l),hgt(t.r)):-1;}
+function del(t,v){
+  if(!t)return null;
+  if(v&lt;t.v)t.l=del(t.l,v);else if(v&gt;t.v)t.r=del(t.r,v);
+  else{if(!t.l)return t.r;if(!t.r)return t.l;var m=t.r;while(m.l)m=m.l;t.v=m.v;t.r=del(t.r,m.v);}
+  return t;
+}
+var tree=make(mine);
+function paint(v){
+  var c={};if(v!==undefined)c[v]=&#x27;hit&#x27;;
+  $(&#x27;pg&#x27;).innerHTML=tree?draw(tree,c):&#x27;पेड़ खाली है&#x27;;
+  $(&#x27;pm&#x27;).textContent=&#x27;height = &#x27;+hgt(tree);
+}
+function val(){var s=$(&#x27;nv&#x27;).value;return s===&#x27;&#x27;?null:Number(s);}
+$(&#x27;add&#x27;).onclick=function(){var v=val();if(v!==null){tree=ins(tree,v);paint(v);}};
+$(&#x27;rm&#x27;).onclick=function(){var v=val();if(v!==null){tree=del(tree,v);paint();}};
+$(&#x27;rs&#x27;).onclick=function(){tree=make(BASE);paint();};
+paint();
+})();
+&lt;/script&gt;
+&lt;script&gt;(function(){function send(){parent.postMessage({type:&#x27;chapter-height&#x27;,height:document.documentElement.scrollHeight},&#x27;*&#x27;);}window.addEventListener(&#x27;load&#x27;,send);window.addEventListener(&#x27;resize&#x27;,send);if(window.ResizeObserver){new ResizeObserver(send).observe(document.body);}setInterval(send,500);})();&lt;/script&gt;&lt;/body&gt;
+&lt;/html&gt;" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox" style="width:100%;height:600px;border:0"></iframe><section class="mt-8 px-2"><h2 class="mb-3 text-lg font-bold">कमेंट</h2><ul class="mb-6 space-y-3"><li class="text-gray-500">अभी कोई कमेंट नहीं</li></ul><button class="rounded bg-blue-700 px-5 py-2 font-semibold text-white">कमेंट के लिए Google से लॉगिन करें</button></section></main><!--$--><!--/$--><footer class="mt-16 bg-gray-900 text-gray-300"><div class="mx-auto grid max-w-6xl gap-8 px-6 py-10 md:grid-cols-3"><div><h3 class="mb-3 text-lg font-bold text-white">निशांत सॉफ्टवेयर्स</h3><p class="text-sm leading-7">हिंदी में गणित, कंप्यूटर और एक्सेल सीखें।</p></div><div><h3 class="mb-3 text-lg font-bold text-white">संपर्क</h3><ul class="space-y-2 text-sm"><li><a href="tel:+919996865069" class="hover:text-white">9996865069</a></li><li><a href="https://wa.me/919996865069" target="_blank" rel="noopener noreferrer" class="hover:text-white">WhatsApp</a></li><li><a href="mailto:prasad.kamta@gmail.com" class="hover:text-white">prasad.kamta@gmail.com</a></li></ul></div><div><h3 class="mb-3 text-lg font-bold text-white">पता</h3><address class="text-sm not-italic leading-7">तिवारी भवन, ग्रामः गहरपुर,<br/>पोस्टः पुआरीकलां-221202,<br/>वाराणसी, उत्तर प्रदेश, भारत</address></div></div><div class="border-t border-gray-700 px-6 py-6 text-center text-sm"><p>© 2026 निशांत सॉफ्टवेयर्स। सर्वाधिकार सुरक्षित।</p></div></footer><script id="_R_">(globalThis["TURBOPACK"] || (globalThis["TURBOPACK"] = [])).push({"otherChunks":["static/chunks/0uk63h0tuavo5.js","static/chunks/3udjzrxbvyztg.js","static/chunks/3lbm-r_1xmrrq.js","static/chunks/2qqsz3buwhjsm.js"],"runtimeModuleIds":[94553]});</script><script src="/_next/static/chunks/0uk63h0tuavo5.js" async=""></script><script>(self.__next_f=self.__next_f||[]).push([0])</script><script>self.__next_f.push([1,"1:\"$Sreact.fragment\"\n2:\"/_next/static/chunks/2vv8g_cw36x22.js\"\n3:I[9489,[\"$2\"],\"default\"]\n4:I[39756,[\"$2\"],\"default\"]\n5:I[37457,[\"$2\"],\"default\"]\n6:I[21069,[\"$2\"],\"default\"]\n7:I[54576,[\"$2\"],\"GoogleAnalytics\"]\nd:I[97367,[\"$2\"],\"OutletBoundary\"]\ne:\"$Sreact.suspense\"\n10:\"ViewportBoundary\"\n11:I[97367,[\"$2\"],\"$10\"]\n13:\"MetadataBoundary\"\n14:I[97367,[\"$2\"],\"$13\"]\n16:I[68027,[\"$2\"],\"default\",1]\n:HL[\"/_next/static/chunks/18ol4zjto7ugx.css\",\"style\"]\n:HL[\"/_next/static/media/896f877212e69066-s.p.1rzgyqoc5r_1p.woff2\",\"font\",{\"crossOrigin\":\"\",\"type\":\"font/woff2\"}]\n:HL[\"/_next/static/media/a582cd8757547b1f-s.p.2oqonvbxcl6a7.woff2\",\"font\",{\"crossOrigin\":\"\",\"type\":\"font/woff2\"}]\n9:X\nb:[[\"children\",{\"s\":\"__PAGE__\",\"h\":512,\"d\":{\"r\":[\"$\",\"$1\",\"c\",{\"children\":[\"$Lc\",[[\"$\",\"script\",\"script-0\",{\"src\":\"/_next/static/chunks/2rj8j0b4m1rtv.js\",\"async\":true,\"nonce\":\"$undefined\"}],[\"$\",\"script\",\"script-1\",{\"src\":\"/_next/static/chunks/3-65535pun1c4.js\",\"async\":true,\"nonce\":\"$undefined\"}]],[\"$\",\"$Ld\",null,{\"children\":[\"$\",\"$e\",null,{\"name\":\"Next.MetadataOutlet\",\"children\":\"$@f\"}]}]]}],\"p\":false,\"v\":null}}]]\na:[[\"children\",{\"s\":{\"n\":\"slug\",\"t\":\"d\",\"k\":\"paayathana-mem-dsaa-12-mem-se-adhyaaya-8-adhyaaya-7-tree-aura-bst-20261217103248\",\"s\":[]},\"h\":66048,\"d\":{\"r\":[\"$\",\"$1\",\"c\",{\"children\":[null,[\"$\",\"$L4\",null,{\"parallelRouterKey\":\"children\",\"error\":\"$undefined\",\"errorStyles\":\"$undefined\",\"errorScripts\":\"$undefined\",\"template\":[\"$\",\"$L5\",null,{}],\"templateStyles\":\"$undefined\",\"templateScripts\":\"$undefined\",\"notFound\":\"$undefined\",\"forbidden\":\"$undefined\",\"unauthorized\":\"$undefined\"}]]}],\"p\":false,\"v\":\"$9\"},\"c\":\"$Qb\"}]]\n8:[[\"children\",{\"s\":\"chapter\",\"h\":131584,\"d\":{\"r\":[\"$\",\"$1\",\"c\",{\"children\":[null,[\"$\",\"$L4\",null,{\"parallelRouterKey\":\"children\",\"error\":\"$undefined\",\"errorStyles\":\"$undefined\",\"errorScripts\":\"$undefined\",\"template\":[\"$\",\"$L5\",null,{}],\"templateStyles\":\"$undefined\",\"templateScripts\":\"$undefined\",\"notFound\":\"$undefined\",\"forbidden\":\"$undefined\",\"unauthorized\":\"$undefined\"}]]}],\"p\":false,\"v\":\"$9\"},\"c\":\"$Qa\"}]]\n0:{\"P\":null,\"c\":[\"\",\"chapter\",\"paayathana-mem-dsaa-12-mem-se-adhyaaya-8-adhyaaya-7-tree-aura-bst-20261217103248\"],\"q\":\"\",\"i\":false,\"t\":{\"t\":{\"s\":\"\",\"h\":131600,\"d\":{\"r\":[\"$\",\"$1\",\"c\",{\"children\":[[[\"$\",\"link\",\"0\",{\"rel\":\"stylesheet\",\"href\":\"/_next/static/chunks/18ol4zjto7ugx.css\",\"precedence\":\"next\",\"crossOrigin\":\"$undefined\",\"nonce\":\"$undefined\"}],[\"$\",\"script\",\"script-0\",{\"src\":\"/_next/static/chunks/2vv8g_cw36x22.js\",\"async\":true,\"nonce\":\"$undefined\"}]],[\"$\",\"html\",null,{\"lang\":\"hi\",\"className\":\"x2d0LG_className\",\"children\":[[\"$\",\"body\",null,{\"className\":\"bg-white text-gray-900 min-h-screen\",\"children\":[[\"$\",\"$L3\",null,{}],[\"$\",\"$L4\",null,{\"parallelRouterKey\":\"children\",\"error\":\"$undefined\",\"errorStyles\":\"$undefined\",\"errorScripts\":\"$undefined\",\"template\":[\"$\",\"$L5\",null,{}],\"templateStyles\":\"$undefined\",\"templateScripts\":\"$undefined\",\"notFound\":[[[\"$\",\"title\",null,{\"children\":\"404: This page could not be found.\"}],[\"$\",\"div\",null,{\"style\":{\"fontFamily\":\"system-ui,\\\"Segoe UI\\\",Roboto,Helvetica,Arial,sans-serif,\\\"Apple Color Emoji\\\",\\\"Segoe UI Emoji\\\"\",\"height\":\"100vh\",\"textAlign\":\"center\",\"display\":\"flex\",\"flexDirection\":\"column\",\"alignItems\":\"center\",\"justifyContent\":\"center\"},\"children\":[\"$\",\"div\",null,{\"children\":[[\"$\",\"style\",null,{\"dangerouslySetInnerHTML\":{\"__html\":\"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}\"}}],[\"$\",\"h1\",null,{\"className\":\"next-error-h1\",\"style\":{\"display\":\"inline-block\",\"margin\":\"0 20px 0 0\",\"padding\":\"0 23px 0 0\",\"fontSize\":24,\"fontWeight\":500,\"verticalAlign\":\"top\",\"lineHeight\":\"49px\"},\"children\":404}],[\"$\",\"div\",null,{\"style\":{\"display\":\"inline-block\"},\"children\":[\"$\",\"h2\",null,{\"style\":{\"fontSize\":14,\"fontWeight\":400,\"lineHeight\":\"49px\",\"margin\":0},\"children\":\"This page could not be found.\"}]}]]}]}]],[]],\"forbidden\":\"$undefined\",\"unauthorized\":\"$undefined\"}],[\"$\",\"footer\",null,{\"className\":\"mt-16 bg-gray-900 text-gray-300\",\"children\":[[\"$\",\"div\",null,{\"className\":\"mx-auto grid max-w-6xl gap-8 px-6 py-10 md:grid-cols-3\",\"children\":[[\"$\",\"div\",null,{\"children\":[[\"$\",\"h3\",null,{\"className\":\"mb-3 text-lg font-bold text-white\",\"children\":\"निशांत सॉफ्टवेयर्स\"}],[\"$\",\"p\",null,{\"className\":\"text-sm leading-7\",\"children\":\"हिंदी में गणित, कंप्यूटर और एक्सेल सीखें।\"}]]}],[\"$\",\"div\",null,{\"children\":[[\"$\",\"h3\",null,{\"className\":\"mb-3 text-lg font-bold text-white\",\"children\":\"संपर्क\"}],[\"$\",\"ul\",null,{\"className\":\"space-y-2 text-sm\",\"children\":[[\"$\",\"li\",null,{\"children\":[\"$\",\"a\",null,{\"href\":\"tel:+919996865069\",\"className\":\"hover:text-white\",\"children\":\"9996865069\"}]}],[\"$\",\"li\",null,{\"children\":[\"$\",\"a\",null,{\"href\":\"https://wa.me/919996865069\",\"target\":\"_blank\",\"rel\":\"noopener noreferrer\",\"className\":\"hover:text-white\",\"children\":\"WhatsApp\"}]}],[\"$\",\"li\",null,{\"children\":[\"$\",\"a\",null,{\"href\":\"mailto:prasad.kamta@gmail.com\",\"className\":\"hover:text-white\",\"children\":\"prasad.kamta@gmail.com\"}]}]]}]]}],[\"$\",\"div\",null,{\"children\":[[\"$\",\"h3\",null,{\"className\":\"mb-3 text-lg font-bold text-white\",\"children\":\"पता\"}],[\"$\",\"address\",null,{\"className\":\"text-sm not-italic leading-7\",\"children\":[\"तिवारी भवन, ग्रामः गहरपुर,\",[\"$\",\"br\",null,{}],\"पोस्टः पुआरीकलां-221202,\",[\"$\",\"br\",null,{}],\"वाराणसी, उत्तर प्रदेश, भारत\"]}]]}]]}],[\"$\",\"div\",null,{\"className\":\"border-t border-gray-700 px-6 py-6 text-center text-sm\",\"children\":[[\"$\",\"$L6\",null,{}],[\"$\",\"p\",null,{\"children\":\"© 2026 निशांत सॉफ्टवेयर्स। सर्वाधिकार सुरक्षित।\"}]]}]]}]]}],[\"$\",\"$L7\",null,{\"gaId\":\"G-FKX0BH3EQ5\"}]]}]]}],\"p\":false,\"v\":null},\"c\":\"$Q8\"},\"h\":{\"r\":[\"$\",\"$1\",\"h\",{\"children\":[null,[\"$\",\"$L11\",null,{\"children\":\"$L12\"}],[\"$\",\"$L14\",null,{\"children\":[[\"$\",\"div\",null,{\"hidden\":true,\"children\":[\"$\",\"$e\",null,{\"name\":\"Next.Metadata\",\"children\":\"$L15\"}]}],null]}],[\"$\",\"meta\",null,{\"name\":\"next-size-adjust\",\"content\":\"\"}]]}],\"p\":false,\"v\":null}},\"m\":\"$undefined\",\"G\":[\"$16\",[[\"$\",\"link\",\"0\",{\"rel\":\"stylesheet\",\"href\":\"/_next/static/chunks/18ol4zjto7ugx.css\",\"precedence\":\"next\",\"crossOrigin\":\"$undefined\",\"nonce\":\"$undefined\"}]]],\"S\":true,\"r\":\"$undefined\",\"s\":\"$undefined\",\"a\":\"$undefined\",\"l\":\"$undefined\",\"p\":\"$undefined\",\"d\":\"$undefined\",\"b\":\"Flmbmg3OXvG_pCIpDefyA\"}\n17:\"/_next/static/chunks/2rj8j0b4m1rtv.js\"\n18:\"/_next/static/chunks/3-65535pun1c4.js\"\n19:I[23004,[\"$2\",\"$17\",\"$18\"],\"default\"]\n9:C\n1a:T559e,\u003c!DOCTYPE html\u003e\n\u003c!-- python-dsa-chapter-8.html --\u003e\n\u003chtml lang=\"hi\"\u003e\n\u003chead\u003e\n\u003cmeta charset=\"utf-8\"\u003e\n\u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1\"\u003e\n\u003ctitle\u003eपायथन में DSA — अध्याय 8: Tree और BST\u003c/title\u003e\n\u003clink href=\"https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;800\u0026display=swap\" rel=\"stylesheet\"\u003e\n\u003cstyle\u003e\n:root{--bg:#f5f7fa;--card:#fff;--ink:#14213d;--mute:#51607a;--line:#d5dce8;--a:#0f766e;--b:#4338ca;--c:#b45309;--d:#be123c;--code:#eef2f7;--hl:#fde68a}\n@media (prefers-color-scheme:dark){:root{--bg:#0e1522;--card:#16213a;--ink:#e6ecf7;--mute:#9db0cf;--line:#2b3b5e;--a:#2dd4bf;--b:#a5b4fc;--c:#fbbf24;--d:#fb7185;--code:#0b1220;--hl:#78350f}}\n*{box-sizing:border-box}\nbody{margin:0;background:var(--bg);color:var(--ink);font:17px/1.8 \"Noto Sans Devanagari\",system-ui,sans-serif}\nmain{max-width:860px;margin:0 auto;padding:24px 16px 64px}\nh1{font-size:2rem;line-height:1.35;font-weight:800;margin:.2em 0}\nh2{font-size:1.4rem;margin:2.2em 0 .4em;padding-top:.6em;border-top:2px solid var(--line)}\nh3{font-size:1.1rem;margin:1.4em 0 .2em;color:var(--a)}\na{color:var(--b)}\ncode,pre{font-family:ui-monospace,Consolas,Menlo,monospace;font-size:.9rem}\npre{background:var(--code);border:1px solid var(--line);border-left:4px solid var(--a);padding:12px 14px;overflow-x:auto;line-height:1.55;border-radius:6px}\n:not(pre)\u003ecode{background:var(--code);padding:1px 6px;border-radius:4px}\n.box{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 18px;margin:14px 0;overflow-x:auto}\n.note{border-left:4px solid var(--c)}\n.tbl{overflow-x:auto}\ntable{border-collapse:collapse;width:100%;background:var(--card);font-size:.95rem}\nth,td{border:1px solid var(--line);padding:6px 10px;text-align:left}\nth{background:var(--code)}\nsvg{width:100%;height:auto;display:block;margin:auto}\nsvg text{fill:var(--ink);font-family:\"Noto Sans Devanagari\",system-ui,sans-serif;font-size:14px;text-anchor:middle}\nsvg line{stroke:var(--mute);stroke-width:1.5}\nsvg circle{fill:var(--card);stroke:var(--b);stroke-width:2}\nsvg .hl circle{fill:var(--hl);stroke:var(--c)}\nsvg .hit circle{fill:var(--a);stroke:var(--a)}\nsvg .hit text{fill:#fff}\nsvg .del circle{stroke:var(--d);stroke-width:4;stroke-dasharray:4 3}\nsvg .tag{font-size:11px;fill:var(--d);font-weight:800}\n.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px}\n.two .box{margin:0}\n.bar{height:18px;background:var(--a);border-radius:4px;min-width:3px}\n.bar.bad{background:var(--d)}\nbutton,input{font:inherit;padding:4px 12px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}\ninput[type=range]{width:100%}\ndetails{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 14px;margin:8px 0}\nsummary{cursor:pointer;font-weight:600}\n\u003c/style\u003e\n\u003c/head\u003e\n\u003cbody\u003e\n\u003cmain\u003e\n\u003cp style=\"color:var(--mute)\"\u003eपायथन में DSA · 12 में से अध्याय 8 · \u003ca href=\"python-dsa-chapter-7.html\"\u003e← अध्याय 7\u003c/a\u003e\u003c/p\u003e\n\u003ch1\u003eTree और BST\u003c/h1\u003e\n\u003cp\u003eइस अध्याय के बाद आप जानेंगे कि tree क्या है, उसे पायथन में कैसे बनाते हैं, चार तरह से कैसे घूमते हैं, और Binary Search Tree (BST) में खोज, जोड़ना और हटाना कैसे होता है।\u003c/p\u003e\n\n\u003ch2\u003e8.1 Tree क्या है\u003c/h2\u003e\n\u003cp\u003eList, stack और queue सीधी कतार हैं। \u003cstrong\u003eTree\u003c/strong\u003e शाखाओं वाली संरचना है: ऊपर एक \u003cstrong\u003eroot\u003c/strong\u003e, और हर node के नीचे उसके बच्चे (children)। जैसे कंप्यूटर के फ़ोल्डर।\u003c/p\u003e\n\u003cdiv class=\"box\" id=\"anat\"\u003e\u003c/div\u003e\n\u003cdiv class=\"tbl\"\u003e\u003ctable\u003e\n\u003ctr\u003e\u003cth\u003eशब्द\u003c/th\u003e\u003cth\u003eमतलब\u003c/th\u003e\u003cth\u003eचित्र में\u003c/th\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003eRoot\u003c/td\u003e\u003ctd\u003eसबसे ऊपर का node\u003c/td\u003e\u003ctd\u003e50\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003eParent / Child\u003c/td\u003e\u003ctd\u003eऊपर वाला / नीचे वाला\u003c/td\u003e\u003ctd\u003e30, 20 का parent है\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003eSibling\u003c/td\u003e\u003ctd\u003eएक ही parent के बच्चे\u003c/td\u003e\u003ctd\u003e20 और 40\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003eLeaf\u003c/td\u003e\u003ctd\u003eजिसका कोई child नहीं\u003c/td\u003e\u003ctd\u003e20, 40, 60, 80\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003eDepth\u003c/td\u003e\u003ctd\u003eroot से node तक किनारे (edges)\u003c/td\u003e\u003ctd\u003e40 की depth 2\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003eHeight\u003c/td\u003e\u003ctd\u003eसबसे गहरे leaf तक edges\u003c/td\u003e\u003ctd\u003eपेड़ की height 2\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003eSubtree\u003c/td\u003e\u003ctd\u003eकिसी node से शुरू होने वाला छोटा पेड़\u003c/td\u003e\u003ctd\u003e30, 20, 40\u003c/td\u003e\u003c/tr\u003e\n\u003c/table\u003e\u003c/div\u003e\n\u003cdiv class=\"box note\"\u003en node वाले tree में ठीक \u003ccode\u003en − 1\u003c/code\u003e edges होते हैं, क्योंकि root छोड़कर हर node का एक ही parent होता है।\u003c/div\u003e\n\n\u003ch2\u003e8.2 Binary Tree और पायथन में Node\u003c/h2\u003e\n\u003cp\u003e\u003cstrong\u003eBinary tree\u003c/strong\u003e में हर node के ज़्यादा से ज़्यादा दो बच्चे होते हैं: \u003ccode\u003eleft\u003c/code\u003e और \u003ccode\u003eright\u003c/code\u003e।\u003c/p\u003e\n\u003cpre\u003e\u003ccode\u003eclass Node:\n    def __init__(self, val):\n        self.val = val\n        self.left = None\n        self.right = None\u003c/code\u003e\u003c/pre\u003e\n\n\u003ch2\u003e8.3 Binary Search Tree (BST)\u003c/h2\u003e\n\u003cp\u003eBST का नियम: हर node के \u003cstrong\u003eबाएँ subtree के सारे मान छोटे\u003c/strong\u003e और \u003cstrong\u003eदाएँ के सारे मान बड़े\u003c/strong\u003e होते हैं। यह नियम सिर्फ़ बच्चों पर नहीं, पूरे subtree पर लागू है।\u003c/p\u003e\n\u003cdiv class=\"two\"\u003e\n\u003cdiv class=\"box\"\u003e\u003cb\u003e✔ सही BST\u003c/b\u003e\u003cdiv id=\"ok\"\u003e\u003c/div\u003e\u003c/div\u003e\n\u003cdiv class=\"box\"\u003e\u003cb\u003e✘ BST नहीं: 60, 50 के बाएँ है\u003c/b\u003e\u003cdiv id=\"bad\"\u003e\u003c/div\u003e\u003c/div\u003e\n\u003c/div\u003e\n\n\u003ch3\u003e(क) जोड़ना (insert)\u003c/h3\u003e\n\u003cp\u003eroot से चलिए: छोटा हो तो बाएँ, बड़ा हो तो दाएँ। खाली जगह मिले तो वहीं लगा दीजिए। \u003ccode\u003e[50, 30, 70, 20, 40, 60, 80]\u003c/code\u003e को एक-एक करके जोड़ने पर:\u003c/p\u003e\n\u003cdiv class=\"two\" id=\"steps\"\u003e\u003c/div\u003e\n\u003cpre\u003e\u003ccode\u003edef insert(root, val):\n    if root is None:\n        return Node(val)\n    if val \u0026lt; root.val:\n        root.left = insert(root.left, val)\n    elif val \u0026gt; root.val:\n        root.right = insert(root.right, val)\n    return root                  # duplicates are ignored\n\nroot = None\nfor x in [50, 30, 70, 20, 40, 60, 80]:\n    root = insert(root, x)\u003c/code\u003e\u003c/pre\u003e\n\n\u003ch3\u003e(ख) खोजना (search)\u003c/h3\u003e\n\u003cp\u003eहर कदम पर एक पूरी शाखा छूट जाती है। कोई संख्या लिखकर रास्ता देखिए:\u003c/p\u003e\n\u003cdiv class=\"box\"\u003e\n\u003cinput id=\"q\" type=\"number\" value=\"60\" aria-label=\"खोजने की संख्या\"\u003e \u003cbutton id=\"find\"\u003eखोजें\u003c/button\u003e\n\u003cdiv id=\"sv\"\u003e\u003c/div\u003e\u003cp id=\"sm\"\u003e\u003c/p\u003e\n\u003c/div\u003e\n\u003cpre\u003e\u003ccode\u003edef search(root, val):\n    while root and root.val != val:\n        root = root.left if val \u0026lt; root.val else root.right\n    return root                  # Node, or None\n\nprint(search(root, 60) is not None)   # True\nprint(search(root, 65) is not None)   # False\u003c/code\u003e\u003c/pre\u003e\n\n\u003ch3\u003e(ग) सबसे छोटा और सबसे बड़ा\u003c/h3\u003e\n\u003cp\u003eलगातार बाएँ चलें तो सबसे छोटा, लगातार दाएँ चलें तो सबसे बड़ा।\u003c/p\u003e\n\u003cpre\u003e\u003ccode\u003edef find_min(root):\n    while root.left:\n        root = root.left\n    return root.val\n\nprint(find_min(root))            # 20\u003c/code\u003e\u003c/pre\u003e\n\n\u003ch3\u003e(घ) हटाना (delete): तीन स्थितियाँ\u003c/h3\u003e\n\u003cdiv class=\"box\"\u003e\u003cb\u003e1. Leaf (20): सीधे हटा दीजिए\u003c/b\u003e\u003cdiv class=\"two\"\u003e\u003cdiv id=\"d1a\"\u003e\u003c/div\u003e\u003cdiv id=\"d1b\"\u003e\u003c/div\u003e\u003c/div\u003e\u003c/div\u003e\n\u003cdiv class=\"box\"\u003e\u003cb\u003e2. एक child (30): child उसकी जगह ले लेता है\u003c/b\u003e\u003cdiv class=\"two\"\u003e\u003cdiv id=\"d2a\"\u003e\u003c/div\u003e\u003cdiv id=\"d2b\"\u003e\u003c/div\u003e\u003c/div\u003e\u003c/div\u003e\n\u003cdiv class=\"box\"\u003e\u003cb\u003e3. दो children (50): दाएँ subtree का सबसे छोटा मान (60) ऊपर लाइए\u003c/b\u003e\u003cdiv class=\"two\"\u003e\u003cdiv id=\"d3a\"\u003e\u003c/div\u003e\u003cdiv id=\"d3b\"\u003e\u003c/div\u003e\u003c/div\u003e\u003c/div\u003e\n\u003cpre\u003e\u003ccode\u003edef delete(root, val):\n    if root is None:\n        return None\n    if val \u0026lt; root.val:\n        root.left = delete(root.left, val)\n    elif val \u0026gt; root.val:\n        root.right = delete(root.right, val)\n    else:\n        if root.left is None:            # 0 or 1 child\n            return root.right\n        if root.right is None:\n            return root.left\n        root.val = find_min(root.right)  # 2 children: successor\n        root.right = delete(root.right, root.val)\n    return root\u003c/code\u003e\u003c/pre\u003e\n\n\u003ch2\u003e8.4 Tree में घूमना (Traversal)\u003c/h2\u003e\n\u003cp\u003eचित्र में लाल अंक बताता है कि node किस क्रम पर देखा गया।\u003c/p\u003e\n\u003cdiv class=\"two\"\u003e\n\u003cdiv class=\"box\"\u003e\u003cb\u003eInorder\u003c/b\u003e (बायाँ, खुद, दायाँ)\u003cdiv id=\"tin\"\u003e\u003c/div\u003e\u003c/div\u003e\n\u003cdiv class=\"box\"\u003e\u003cb\u003ePreorder\u003c/b\u003e (खुद, बायाँ, दायाँ)\u003cdiv id=\"tpre\"\u003e\u003c/div\u003e\u003c/div\u003e\n\u003cdiv class=\"box\"\u003e\u003cb\u003ePostorder\u003c/b\u003e (बायाँ, दायाँ, खुद)\u003cdiv id=\"tpost\"\u003e\u003c/div\u003e\u003c/div\u003e\n\u003cdiv class=\"box\"\u003e\u003cb\u003eLevel order\u003c/b\u003e (स्तर दर स्तर)\u003cdiv id=\"tlvl\"\u003e\u003c/div\u003e\u003c/div\u003e\n\u003c/div\u003e\n\u003ch3\u003eचलता हुआ चित्र\u003c/h3\u003e\n\u003cdiv class=\"box\"\u003e\n\u003cbutton data-t=\"0\"\u003eInorder\u003c/button\u003e \u003cbutton data-t=\"1\"\u003ePreorder\u003c/button\u003e \u003cbutton data-t=\"2\"\u003ePostorder\u003c/button\u003e \u003cbutton data-t=\"3\"\u003eLevel\u003c/button\u003e\n\u003cdiv id=\"av\"\u003e\u003c/div\u003e\u003cp id=\"am\"\u003eकोई बटन दबाइए।\u003c/p\u003e\n\u003c/div\u003e\n\u003cpre\u003e\u003ccode\u003edef inorder(node):\n    if node:\n        yield from inorder(node.left)\n        yield node.val\n        yield from inorder(node.right)\n\ndef preorder(node):\n    if node:\n        yield node.val\n        yield from preorder(node.left)\n        yield from preorder(node.right)\n\ndef postorder(node):\n    if node:\n        yield from postorder(node.left)\n        yield from postorder(node.right)\n        yield node.val\n\nprint(list(inorder(root)))     # [20, 30, 40, 50, 60, 70, 80]\nprint(list(preorder(root)))    # [50, 30, 20, 40, 70, 60, 80]\nprint(list(postorder(root)))   # [20, 40, 30, 60, 80, 70, 50]\u003c/code\u003e\u003c/pre\u003e\n\u003cdiv class=\"box note\"\u003eBST का \u003cstrong\u003einorder हमेशा छँटा हुआ\u003c/strong\u003e निकलता है।\u003c/div\u003e\n\n\u003ch3\u003eLevel order (BFS): queue से\u003c/h3\u003e\n\u003cpre\u003e\u003ccode\u003efrom collections import deque\n\ndef level_order(root):\n    if not root:\n        return []\n    out, q = [], deque([root])\n    while q:\n        level = []\n        for _ in range(len(q)):\n            node = q.popleft()\n            level.append(node.val)\n            if node.left:\n                q.append(node.left)\n            if node.right:\n                q.append(node.right)\n        out.append(level)\n    return out\n\nprint(level_order(root))   # [[50], [30, 70], [20, 40, 60, 80]]\u003c/code\u003e\u003c/pre\u003e\n\u003cdiv class=\"tbl\"\u003e\u003ctable\u003e\n\u003ctr\u003e\u003cth\u003eकदम\u003c/th\u003e\u003cth\u003eपढ़े गए\u003c/th\u003e\u003cth\u003eइसके बाद queue\u003c/th\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003eशुरू\u003c/td\u003e\u003ctd\u003e—\u003c/td\u003e\u003ctd\u003e50\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003eस्तर 0\u003c/td\u003e\u003ctd\u003e50\u003c/td\u003e\u003ctd\u003e30, 70\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003eस्तर 1\u003c/td\u003e\u003ctd\u003e30, 70\u003c/td\u003e\u003ctd\u003e20, 40, 60, 80\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003eस्तर 2\u003c/td\u003e\u003ctd\u003e20, 40, 60, 80\u003c/td\u003e\u003ctd\u003eखाली\u003c/td\u003e\u003c/tr\u003e\n\u003c/table\u003e\u003c/div\u003e\n\n\u003ch2\u003e8.5 Height और संतुलन\u003c/h2\u003e\n\u003cpre\u003e\u003ccode\u003edef height(node):\n    if node is None:\n        return -1                # empty tree\n    return 1 + max(height(node.left), height(node.right))\n\nprint(height(root))              # 2\u003c/code\u003e\u003c/pre\u003e\n\u003cp\u003eBST की गति उसकी height पर टिकी है। वही मान अगर छँटे क्रम में जोड़ें तो पेड़ एक लंबी ज़ंजीर बन जाता है:\u003c/p\u003e\n\u003cdiv class=\"two\"\u003e\n\u003cdiv class=\"box\"\u003e\u003cb\u003eसंतुलित: height 2\u003c/b\u003e\u003cdiv id=\"bal\"\u003e\u003c/div\u003e\u003c/div\u003e\n\u003cdiv class=\"box\"\u003e\u003cb\u003eतिरछा: height 6\u003c/b\u003e\u003cdiv id=\"skew\"\u003e\u003c/div\u003e\u003c/div\u003e\n\u003c/div\u003e\n\u003ch3\u003en बढ़ाकर देखिए\u003c/h3\u003e\n\u003cdiv class=\"box\"\u003e\n\u003cinput id=\"rg\" type=\"range\" min=\"3\" max=\"20\" value=\"10\" aria-label=\"nodes की संख्या\"\u003e\n\u003cp id=\"rn\"\u003e\u003c/p\u003e\nसंतुलित\u003cdiv class=\"bar\" id=\"b1\"\u003e\u003c/div\u003e\nतिरछा\u003cdiv class=\"bar bad\" id=\"b2\"\u003e\u003c/div\u003e\n\u003c/div\u003e\n\u003cdiv class=\"tbl\"\u003e\u003ctable\u003e\n\u003ctr\u003e\u003cth\u003eकाम\u003c/th\u003e\u003cth\u003eसंतुलित BST\u003c/th\u003e\u003cth\u003eतिरछा BST\u003c/th\u003e\u003cth\u003eछँटी list\u003c/th\u003e\u003cth\u003eset/dict (औसत)\u003c/th\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003eखोज\u003c/td\u003e\u003ctd\u003eO(log n)\u003c/td\u003e\u003ctd\u003eO(n)\u003c/td\u003e\u003ctd\u003eO(log n)\u003c/td\u003e\u003ctd\u003eO(1)\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003eजोड़ना\u003c/td\u003e\u003ctd\u003eO(log n)\u003c/td\u003e\u003ctd\u003eO(n)\u003c/td\u003e\u003ctd\u003eO(n)\u003c/td\u003e\u003ctd\u003eO(1)\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003eहटाना\u003c/td\u003e\u003ctd\u003eO(log n)\u003c/td\u003e\u003ctd\u003eO(n)\u003c/td\u003e\u003ctd\u003eO(n)\u003c/td\u003e\u003ctd\u003eO(1)\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003eक्रम से पढ़ना\u003c/td\u003e\u003ctd\u003eO(n)\u003c/td\u003e\u003ctd\u003eO(n)\u003c/td\u003e\u003ctd\u003eO(n)\u003c/td\u003e\u003ctd\u003eO(n log n)\u003c/td\u003e\u003c/tr\u003e\n\u003c/table\u003e\u003c/div\u003e\n\u003cp\u003eAVL और Red-Black tree घुमाव (rotation) से height को अपने-आप \u003ccode\u003eO(log n)\u003c/code\u003e रखते हैं।\u003c/p\u003e\n\u003cdiv class=\"two\"\u003e\n\u003cdiv class=\"box\"\u003e\u003cb\u003eRotation से पहले\u003c/b\u003e\u003cdiv id=\"r1\"\u003e\u003c/div\u003e\u003c/div\u003e\n\u003cdiv class=\"box\"\u003e\u003cb\u003eLeft rotation के बाद\u003c/b\u003e\u003cdiv id=\"r2\"\u003e\u003c/div\u003e\u003c/div\u003e\n\u003c/div\u003e\n\u003ch3\u003eछँटी list से संतुलित BST\u003c/h3\u003e\n\u003cpre\u003e\u003ccode\u003edef build(items, lo=0, hi=None):\n    if hi is None:\n        hi = len(items)\n    if lo \u0026gt;= hi:\n        return None\n    mid = (lo + hi) // 2\n    node = Node(items[mid])\n    node.left = build(items, lo, mid)\n    node.right = build(items, mid + 1, hi)\n    return node\n\nprint(level_order(build([1, 2, 3, 4, 5, 6, 7])))  # [[4], [2, 6], [1, 3, 5, 7]]\u003c/code\u003e\u003c/pre\u003e\n\u003cdiv class=\"box note\"\u003eपायथन की recursion सीमा सामान्यतः 1000 है। बहुत तिरछे पेड़ पर recursive कोड \u003ccode\u003eRecursionError\u003c/code\u003e दे सकता है।\u003c/div\u003e\n\n\u003ch2\u003e8.6 अपना पेड़ बनाइए\u003c/h2\u003e\n\u003cdiv class=\"box\"\u003e\n\u003cinput id=\"nv\" type=\"number\" value=\"45\" aria-label=\"नई संख्या\"\u003e \u003cbutton id=\"add\"\u003eजोड़ें\u003c/button\u003e \u003cbutton id=\"rm\"\u003eहटाएँ\u003c/button\u003e \u003cbutton id=\"rs\"\u003eरीसेट\u003c/button\u003e\n\u003cdiv id=\"pg\"\u003e\u003c/div\u003e\u003cp id=\"pm\"\u003e\u003c/p\u003e\n\u003c/div\u003e\n\n\u003ch2\u003e8.7 अभ्यास\u003c/h2\u003e\n\u003cdetails\u003e\u003csummary\u003e1. BST में सबसे बड़ा मान कहाँ होता है?\u003c/summary\u003eउत्तर: सबसे दाएँ node पर।\u003c/details\u003e\n\u003cdetails\u003e\u003csummary\u003e2. 1, 2, 3, 4 को इसी क्रम में जोड़ने पर height?\u003c/summary\u003eउत्तर: 3 (पेड़ ज़ंजीर बन जाता है)।\u003c/details\u003e\n\u003cdetails\u003e\u003csummary\u003e3. कोड: nodes गिनें।\u003c/summary\u003e\n\u003cpre\u003e\u003ccode\u003edef count(node):\n    return 0 if node is None else 1 + count(node.left) + count(node.right)\u003c/code\u003e\u003c/pre\u003e\u003c/details\u003e\n\u003cdetails\u003e\u003csummary\u003e4. कोड: जाँचें कि tree सही BST है या नहीं।\u003c/summary\u003e\n\u003cpre\u003e\u003ccode\u003edef is_bst(node, low=float(\"-inf\"), high=float(\"inf\")):\n    if node is None:\n        return True\n    if not low \u0026lt; node.val \u0026lt; high:\n        return False\n    return (is_bst(node.left, low, node.val)\n            and is_bst(node.right, node.val, high))\u003c/code\u003e\u003c/pre\u003e\u003c/details\u003e\n\u003cdetails\u003e\u003csummary\u003e5. कोड: k-वाँ सबसे छोटा मान (k, 1 से शुरू)।\u003c/summary\u003e\n\u003cpre\u003e\u003ccode\u003efrom itertools import islice\n\ndef kth_smallest(root, k):\n    return next(islice(inorder(root), k - 1, None), None)\u003c/code\u003e\u003c/pre\u003e\u003c/details\u003e\n\u003cdetails\u003e\u003csummary\u003e6. कोड: दो मानों का सबसे निचला साझा पूर्वज (LCA), दोनों BST में मौजूद हों।\u003c/summary\u003e\n\u003cpre\u003e\u003ccode\u003edef lca(root, a, b):\n    while root:\n        if a \u0026lt; root.val and b \u0026lt; root.val:\n            root = root.left\n        elif a \u0026gt; root.val and b \u0026gt; root.val:\n            root = root.right\n        else:\n            return root.val\u003c/code\u003e\u003c/pre\u003e\u003c/details\u003e\n\u003cdetails\u003e\u003csummary\u003e7. Tree को पूरा मिटाने के लिए कौन-सा traversal ठीक है?\u003c/summary\u003eउत्तर: Postorder, क्योंकि बच्चे पहले निपटते हैं।\u003c/details\u003e\n\n\u003ch2\u003e8.8 सारांश\u003c/h2\u003e\n\u003cul\u003e\n\u003cli\u003eTree में root, parent, child और leaf होते हैं; binary tree में अधिकतम दो child।\u003c/li\u003e\n\u003cli\u003eBST: बाएँ छोटे, दाएँ बड़े; काम की लागत \u003ccode\u003eO(h)\u003c/code\u003e।\u003c/li\u003e\n\u003cli\u003eInorder, preorder, postorder recursion से; level order queue से।\u003c/li\u003e\n\u003cli\u003eसंतुलित पेड़ में \u003ccode\u003eh ≈ log₂ n\u003c/code\u003e, तिरछे में \u003ccode\u003en − 1\u003c/code\u003e।\u003c/li\u003e\n\u003c/ul\u003e\n\u003cp\u003e\u003cstrong\u003eअगला अध्याय:\u003c/strong\u003e अध्याय 9।\u003c/p\u003e\n\n\u003cfooter\u003e\n\u003ch2\u003eस्रोत और आधिकारिक संदर्भ\u003c/h2\u003e\n\u003col\u003e\n\u003cli\u003ePython Docs, \u003ccode\u003ecollections.deque\u003c/code\u003e: \u003ca href=\"https://docs.python.org/3/library/collections.html#collections.deque\"\u003edocs.python.org/3/library/collections.html\u003c/a\u003e\u003c/li\u003e\n\u003cli\u003eMiller \u0026amp; Ranum, \u003cem\u003eProblem Solving with Algorithms and Data Structures using Python\u003c/em\u003e: \u003ca href=\"https://runestone.academy/ns/books/published/pythonds3/index.html\"\u003erunestone.academy\u003c/a\u003e\u003c/li\u003e\n\u003cli\u003eMIT OpenCourseWare 6.006: \u003ca href=\"https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/\"\u003eocw.mit.edu\u003c/a\u003e\u003c/li\u003e\n\u003cli\u003eCormen, Leiserson, Rivest, Stein, \u003cem\u003eIntroduction to Algorithms\u003c/em\u003e (Binary Search Trees)\u003c/li\u003e\n\u003c/ol\u003e\n\u003c/footer\u003e\n\u003c/main\u003e\n\u003cscript\u003e\n(function(){\nvar $=function(i){return document.getElementById(i);};\nvar BASE=[50,30,70,20,40,60,80];\nfunction ins(t,v){if(!t)return{v:v};if(v\u003ct.v)t.l=ins(t.l,v);else if(v\u003et.v)t.r=ins(t.r,v);return t;}\nfunction make(a){return a.reduce(ins,null);}\nfunction draw(t,cls,tag){\n  cls=cls||{};tag=tag||{};\n  var n=0,depth=0,pos=[],edges='';\n  (function walk(x,d){if(!x)return;walk(x.l,d+1);x.x=n++*44+24;x.y=d*60+28;depth=Math.max(depth,d);pos.push(x);walk(x.r,d+1);})(t,0);\n  pos.forEach(function(x){[x.l,x.r].forEach(function(c){if(c)edges+='\u003cline x1=\"'+x.x+'\" y1=\"'+x.y+'\" x2=\"'+c.x+'\" y2=\"'+c.y+'\"/\u003e';});});\n  var nodes=pos.map(function(x){\n    return '\u003cg class=\"'+(cls[x.v]||'')+'\"\u003e\u003ccircle cx=\"'+x.x+'\" cy=\"'+x.y+'\" r=\"18\"/\u003e\u003ctext x=\"'+x.x+'\" y=\"'+(x.y+5)+'\"\u003e'+x.v+'\u003c/text\u003e'+\n      (tag[x.v]?'\u003ctext class=\"tag\" x=\"'+(x.x+16)+'\" y=\"'+(x.y-16)+'\"\u003e'+tag[x.v]+'\u003c/text\u003e':'')+'\u003c/g\u003e';}).join('');\n  var w=Math.max(n*44+8,60),h=depth*60+56;\n  return '\u003csvg viewBox=\"0 0 '+w+' '+h+'\" style=\"max-width:'+w+'px\"\u003e'+edges+nodes+'\u003c/svg\u003e';\n}\nfunction show(id,a,cls,tag){$(id).innerHTML=draw(make(a),cls,tag);}\n\nshow('anat',BASE,{50:'hit',20:'hl',40:'hl',60:'hl',80:'hl'},{50:'root',20:'leaf',80:'leaf'});\nshow('ok',BASE);\n$('bad').innerHTML=draw({v:50,l:{v:30,l:{v:20},r:{v:60}},r:{v:70}},{60:'del'});\nBASE.forEach(function(v,i){\n  var c={};c[v]='hit';\n  $('steps').insertAdjacentHTML('beforeend','\u003cdiv class=\"box\"\u003e\u003cb\u003e'+(i+1)+'. जोड़ा '+v+'\u003c/b\u003e'+draw(make(BASE.slice(0,i+1)),c)+'\u003c/div\u003e');\n});\n\nshow('d1a',BASE,{20:'del'});show('d1b',[50,30,70,40,60,80]);\nshow('d2a',[50,30,70,40,60,80],{30:'del',40:'hl'});show('d2b',[50,40,70,60,80],{40:'hit'});\nshow('d3a',[50,40,70,60,80],{50:'del',60:'hl'});show('d3b',[60,40,70,80],{60:'hit'});\n\nvar orders=[[20,30,40,50,60,70,80],[50,30,20,40,70,60,80],[20,40,30,60,80,70,50],[50,30,70,20,40,60,80]];\n['tin','tpre','tpost','tlvl'].forEach(function(id,k){\n  var tag={};orders[k].forEach(function(v,i){tag[v]=i+1;});show(id,BASE,{},tag);\n});\n\nvar timer;\nshow('av',BASE);\ndocument.querySelectorAll('[data-t]').forEach(function(b){b.onclick=function(){\n  clearInterval(timer);var o=orders[b.dataset.t],i=0,c={};\n  timer=setInterval(function(){\n    c[o[i]]='hit';show('av',BASE,c);i++;\n    $('am').textContent=b.textContent+': '+o.slice(0,i).join(' → ');\n    if(i===o.length)clearInterval(timer);\n  },700);\n};});\n\nfunction find(){\n  var q=Number($('q').value),t=make(BASE),c={},path=[],found=false;\n  while(t){path.push(t.v);c[t.v]='hl';if(q===t.v){c[t.v]='hit';found=true;break;}t=q\u003ct.v?t.l:t.r;}\n  show('sv',BASE,c);\n  $('sm').textContent='रास्ता: '+path.join(' → ')+(found?' ✔ मिल गया':' ✘ नहीं मिला')+' ('+path.length+' तुलना)';\n}\n$('find').onclick=find;find();\n\nshow('bal',BASE);show('skew',[20,30,40,50,60,70,80]);\nfunction grow(){\n  var k=Number($('rg').value),n=Math.pow(2,k),h=k;\n  $('rn').textContent='n ≈ '+n.toLocaleString('hi-IN')+' : संतुलित height ≈ '+h+', तिरछे की '+(n-1).toLocaleString('hi-IN');\n  $('b1').style.width=(h/n*100)+'%';$('b2').style.width='100%';\n}\n$('rg').oninput=grow;grow();\n\n$('r1').innerHTML=draw(make([10,20,30]),{10:'del'});\n$('r2').innerHTML=draw(make([20,10,30]),{20:'hit'});\n\nvar mine=BASE.slice();\nfunction hgt(t){return t?1+Math.max(hgt(t.l),hgt(t.r)):-1;}\nfunction del(t,v){\n  if(!t)return null;\n  if(v\u003ct.v)t.l=del(t.l,v);else if(v\u003et.v)t.r=del(t.r,v);\n  else{if(!t.l)return t.r;if(!t.r)return t.l;var m=t.r;while(m.l)m=m.l;t.v=m.v;t.r=del(t.r,m.v);}\n  return t;\n}\nvar tree=make(mine);\nfunction paint(v){\n  var c={};if(v!==undefined)c[v]='hit';\n  $('pg').innerHTML=tree?draw(tree,c):'पेड़ खाली है';\n  $('pm').textContent='height = '+hgt(tree);\n}\nfunction val(){var s=$('nv').value;return s===''?null:Number(s);}\n$('add').onclick=function(){var v=val();if(v!==null){tree=ins(tree,v);paint(v);}};\n$('rm').onclick=function(){var v=val();if(v!==null){tree=del(tree,v);paint();}};\n$('rs').onclick=function(){tree=make(BASE);paint();};\npaint();\n})();\n\u003c/script\u003e\n\u003c/body\u003e\n\u003c/html\u003ec:[\"$\",\"$L19\",null,{\"chapter\":{\"title\":\"पायथन में DSA · 12 में से अध्याय 8 · ← अध्याय 7  Tree और BST\",\"slug\":\"paayathana-mem-dsaa-12-mem-se-adhyaaya-8-adhyaaya-7-tree-aura-bst-20261217103248\",\"subject\":\"dsa\",\"content\":\"$1a\"}}]\n12:[[\"$\",\"meta\",\"0\",{\"charSet\":\"utf-8\"}],[\"$\",\"meta\",\"1\",{\"name\":\"viewport\",\"content\":\"width=device-width, initial-scale=1\"}]]\nf:null\n15:[[\"$\",\"title\",\"0\",{\"children\":\"पायथन में DSA · 12 में से अध्याय 8 · ← अध्याय 7  Tree और BST — निशांत सॉफ्टवेयर्स\"}],[\"$\",\"meta\",\"1\",{\"name\":\"description\",\"content\":\"कक्षा 10 तक का गणित, DSA और डेटा साइंस का गणित, और एक्सेल — सब कुछ हिंदी में।\"}]]\n"])</script></body></html>

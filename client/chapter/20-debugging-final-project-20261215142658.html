@@ -1,0 +1,606 @@
+<!DOCTYPE html><html lang="hi" class="x2d0LG_className"><head><meta charSet="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><link rel="preload" href="/_next/static/media/896f877212e69066-s.p.1rzgyqoc5r_1p.woff2" as="font" crossorigin="" type="font/woff2"/><link rel="preload" href="/_next/static/media/a582cd8757547b1f-s.p.2oqonvbxcl6a7.woff2" as="font" crossorigin="" type="font/woff2"/><link rel="stylesheet" href="/_next/static/chunks/18ol4zjto7ugx.css" data-precedence="next"/><link rel="preload" as="script" fetchPriority="low" href="/_next/static/chunks/0uk63h0tuavo5.js"/><script src="/_next/static/chunks/3udjzrxbvyztg.js" async=""></script><script src="/_next/static/chunks/3lbm-r_1xmrrq.js" async=""></script><script src="/_next/static/chunks/2qqsz3buwhjsm.js" async=""></script><script src="/_next/static/chunks/turbopack-2u1d16houkiyo.js" async=""></script><script src="/_next/static/chunks/2vv8g_cw36x22.js" async=""></script><script src="/_next/static/chunks/2rj8j0b4m1rtv.js" async=""></script><script src="/_next/static/chunks/3-65535pun1c4.js" async=""></script><link rel="preload" href="https://www.googletagmanager.com/gtag/js?id=G-FKX0BH3EQ5" as="script"/><title>20-debugging-final-project — निशांत सॉफ्टवेयर्स</title><meta name="description" content="कक्षा 10 तक का गणित, DSA और डेटा साइंस का गणित, और एक्सेल — सब कुछ हिंदी में।"/><meta name="next-size-adjust" content=""/><script src="/_next/static/chunks/0cz1d0mv5g_q7.js" noModule=""></script></head><body class="bg-white text-gray-900 min-h-screen"><div hidden=""><!--$--><!--/$--></div><div class="border-b border-gray-100 bg-white px-4 py-4 text-center"><a href="/" class="text-3xl font-bold text-blue-700">निशांत कोचिंग सेंटर</a><p class="mt-1 text-sm text-gray-600">हम सॉफ्टवेयर और वेबसाइट भी बनाते हैं</p></div><nav class="sticky top-0 z-50 border-b border-gray-200 bg-white"><div class="mx-auto hidden max-w-6xl items-center justify-center gap-1 px-4 py-1 md:flex"><a href="/" class="rounded px-3 py-2 text-sm font-semibold text-gray-800 hover:bg-gray-100">होम</a><div class="group relative"><a href="/category/excel.html" class="block rounded px-3 py-2 text-sm font-semibold text-gray-800 hover:bg-gray-100">एक्सेल सीखें</a></div><div class="group relative"><a href="/category/cs.html" class="block rounded px-3 py-2 text-sm font-semibold text-gray-800 hover:bg-gray-100">कंप्यूटर साइंस<!-- --> ▾</a><div class="absolute left-0 top-full hidden min-w-44 rounded border border-gray-200 bg-white py-1 shadow-lg group-hover:block"><a href="/category/cs-hardware.html" class="block px-4 py-2 text-sm text-gray-800 hover:bg-gray-100">हार्डवेयर</a><a href="/category/cs-software.html" class="block px-4 py-2 text-sm text-gray-800 hover:bg-gray-100">सॉफ़्टवेयर</a><a href="/category/cs-network.html" class="block px-4 py-2 text-sm text-gray-800 hover:bg-gray-100">नेटवर्क और सुरक्षा</a></div></div><div class="group relative"><a href="/category/number-system.html" class="block rounded px-3 py-2 text-sm font-semibold text-gray-800 hover:bg-gray-100">कंप्यूटर में नंबर सिस्टम</a></div><div class="group relative"><a href="/category/database.html" class="block rounded px-3 py-2 text-sm font-semibold text-gray-800 hover:bg-gray-100">डेटाबेस</a></div><div class="group relative"><a href="/category/lang.html" class="block rounded px-3 py-2 text-sm font-semibold text-gray-800 hover:bg-gray-100">कंप्यूटर भाषाएं<!-- --> ▾</a><div class="absolute left-0 top-full hidden min-w-44 rounded border border-gray-200 bg-white py-1 shadow-lg group-hover:block"><a href="/category/lang-c.html" class="block px-4 py-2 text-sm text-gray-800 hover:bg-gray-100">सी</a><a href="/category/lang-python.html" class="block px-4 py-2 text-sm text-gray-800 hover:bg-gray-100">पायथन</a><a href="/category/lang-js.html" class="block px-4 py-2 text-sm text-gray-800 hover:bg-gray-100">जावास्क्रिप्ट</a><a href="/category/lang-go.html" class="block px-4 py-2 text-sm text-gray-800 hover:bg-gray-100">गो</a></div></div><div class="group relative"><a href="/category/dsa.html" class="block rounded px-3 py-2 text-sm font-semibold text-gray-800 hover:bg-gray-100">डीएसए</a></div><div class="group relative"><a href="/category/math.html" class="block rounded px-3 py-2 text-sm font-semibold text-gray-800 hover:bg-gray-100">गणित<!-- --> ▾</a><div class="absolute left-0 top-full hidden min-w-44 rounded border border-gray-200 bg-white py-1 shadow-lg group-hover:block"><a href="/category/math-6-8.html" class="block px-4 py-2 text-sm text-gray-800 hover:bg-gray-100">क्लास 6-8</a><a href="/category/math-9-10.html" class="block px-4 py-2 text-sm text-gray-800 hover:bg-gray-100">क्लास 9-10</a></div></div><div class="group relative"><a href="/category/misc.html" class="block rounded px-3 py-2 text-sm font-semibold text-gray-800 hover:bg-gray-100">विविध</a></div></div><div class="flex justify-center px-4 py-2 md:hidden"><button class="rounded border border-gray-300 px-4 py-1 text-sm font-semibold">Menu</button></div></nav><main class="mx-auto max-w-5xl px-3 py-6"><p class="mb-3 px-2 text-sm text-gray-500"><a href="/" class="text-blue-700 underline">होम</a><span> › <!-- -->कंप्यूटर भाषाएं</span><span> › <!-- -->सी</span></p><a href="/dashboard.html?slug=20-debugging-final-project-20261215142658" class="ml-4 text-blue-700 underline">Edit</a><button class="ml-4 text-blue-700 underline">पढ़ाने का लिंक कॉपी करें</button><iframe title="20-debugging-final-project" srcDoc="&lt;!DOCTYPE html&gt;&lt;html lang=&quot;hi&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;&lt;base target=&quot;_blank&quot;&gt;&lt;style&gt;body{max-width:46rem!important;margin-left:auto!important;margin-right:auto!important;padding-left:1rem!important;padding-right:1rem!important}p,li{line-height:1.9!important}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;style&gt;
+.c1{font-family:&#x27;Noto Sans Devanagari&#x27;,Arial,sans-serif;font-size:21px;line-height:1.9;color:#1f2933;max-width:900px;margin:auto}
+.c1 h1{font-size:44px;text-align:center;color:#fff;background:linear-gradient(135deg,#1d4ed8,#7c3aed);padding:30px 16px;border-radius:18px;margin:10px 0 24px}
+.c1 h2{font-size:32px;color:#1d4ed8;border-left:10px solid #f59e0b;padding-left:14px;margin:40px 0 14px}
+.c1 h3{font-size:26px;color:#7c3aed;margin:28px 0 8px}
+.c1 .cards{display:flex;flex-wrap:wrap;gap:14px;margin:16px 0}
+.c1 .card{flex:1 1 200px;border-radius:16px;padding:16px;text-align:center;color:#fff;font-size:20px}
+.c1 .card b{display:block;font-size:34px}
+.c1 .a{background:#2563eb}.c1 .b{background:#059669}.c1 .c{background:#d97706}.c1 .d{background:#dc2626}
+.c1 .box{background:#fef3c7;border:3px dashed #f59e0b;border-radius:14px;padding:14px 18px;margin:18px 0}
+.c1 .tip{background:#dcfce7;border:3px solid #16a34a;border-radius:14px;padding:14px 18px;margin:18px 0}
+.c1 pre{background:#0f172a;color:#e2e8f0;font-size:22px;line-height:1.6;padding:18px;border-radius:14px;overflow-x:auto}
+.c1 code{background:#e0e7ff;color:#3730a3;padding:2px 8px;border-radius:6px;font-size:.95em}
+.c1 pre code{background:none;color:inherit;padding:0}
+.c1 table{width:100%;border-collapse:collapse;margin:16px 0;font-size:20px}
+.c1 th{background:#1d4ed8;color:#fff;padding:10px}
+.c1 td{border:2px solid #cbd5e1;padding:10px}
+.c1 tr:nth-child(even) td{background:#f1f5f9}
+.c1 svg{width:100%;height:auto;margin:10px 0}
+&lt;/style&gt;
+
+&lt;div class=&quot;c1&quot;&gt;
+
+&lt;h1&gt;अध्याय 20: Debugging, अच्छी आदतें और अंतिम प्रोजेक्ट&lt;/h1&gt;
+
+&lt;p&gt;प्रोग्रामर का आधा समय गलतियाँ ढूँढने में जाता है। यह शर्म की नहीं, काम की बात है। अच्छा प्रोग्रामर वह नहीं जो गलती नहीं करता, बल्कि वह है जो गलती &lt;b&gt;जल्दी, व्यवस्थित ढंग से&lt;/b&gt; पकड़ लेता है। इस अंतिम अध्याय में तीन चीज़ें हैं: गलतियाँ पकड़ने के औज़ार, अच्छे कोड की आदतें, और एक पूरा प्रोजेक्ट जिसमें पिछले 19 अध्यायों के विषय एक साथ आएँगे।&lt;/p&gt;
+
+&lt;div class=&quot;cards&quot;&gt;
+  &lt;div class=&quot;card a&quot;&gt;&lt;b&gt;भाग 1&lt;/b&gt;गलतियों के प्रकार&lt;/div&gt;
+  &lt;div class=&quot;card b&quot;&gt;&lt;b&gt;भाग 2&lt;/b&gt;औज़ार: Warnings, Sanitizer, gdb&lt;/div&gt;
+  &lt;div class=&quot;card c&quot;&gt;&lt;b&gt;भाग 3&lt;/b&gt;अच्छी आदतें&lt;/div&gt;
+  &lt;div class=&quot;card d&quot;&gt;&lt;b&gt;भाग 4&lt;/b&gt;अंतिम प्रोजेक्ट&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;h2&gt;भाग 1: गलतियाँ तीन तरह की होती हैं&lt;/h2&gt;
+&lt;table&gt;
+&lt;tr&gt;&lt;th&gt;प्रकार&lt;/th&gt;&lt;th&gt;कब पकड़ी जाती है&lt;/th&gt;&lt;th&gt;उदाहरण&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;b&gt;Syntax Error&lt;/b&gt;&lt;/td&gt;&lt;td&gt;Compile के समय। Compiler खुद बता देता है&lt;/td&gt;&lt;td&gt;&lt;code&gt;;&lt;/code&gt; भूलना, &lt;code&gt;Printf&lt;/code&gt; लिखना&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;b&gt;Runtime Error&lt;/b&gt;&lt;/td&gt;&lt;td&gt;प्रोग्राम चलते समय। अक्सर Crash&lt;/td&gt;&lt;td&gt;Segmentation Fault, शून्य से भाग, &lt;code&gt;NULL&lt;/code&gt; Dereference&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;b&gt;Logic Error&lt;/b&gt;&lt;/td&gt;&lt;td&gt;पकड़ना सबसे कठिन: प्रोग्राम चलता है पर नतीजा गलत&lt;/td&gt;&lt;td&gt;&lt;code&gt;&amp;lt;&lt;/code&gt; की जगह &lt;code&gt;&amp;lt;=&lt;/code&gt;, पूर्ण संख्या का भाग&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;
+
+&lt;h3&gt;लक्षण से कारण का अंदाज़ा&lt;/h3&gt;
+&lt;table&gt;
+&lt;tr&gt;&lt;th&gt;लक्षण&lt;/th&gt;&lt;th&gt;संभावित कारण&lt;/th&gt;&lt;th&gt;कौन-सा अध्याय दोहराएँ&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;b&gt;Segmentation Fault&lt;/b&gt;&lt;/td&gt;&lt;td&gt;&lt;code&gt;NULL&lt;/code&gt; या कचरा Pointer, Array की सीमा के बाहर, बहुत गहरी Recursion&lt;/td&gt;&lt;td&gt;9, 11, 12, 8&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;कचरा या अजीब मान&lt;/td&gt;&lt;td&gt;Variable को शुरुआती मान नहीं दिया&lt;/td&gt;&lt;td&gt;3&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Loop कभी नहीं रुकता&lt;/td&gt;&lt;td&gt;बदलाव (&lt;code&gt;i++&lt;/code&gt;) भूलना, शर्त गलत&lt;/td&gt;&lt;td&gt;6&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;एक खाना कम या ज़्यादा&lt;/td&gt;&lt;td&gt;Off-by-one: &lt;code&gt;&amp;lt;&lt;/code&gt; बनाम &lt;code&gt;&amp;lt;=&lt;/code&gt;&lt;/td&gt;&lt;td&gt;6, 9&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;भाग का नतीजा दशमलव के बिना&lt;/td&gt;&lt;td&gt;दोनों संख्याएँ &lt;code&gt;int&lt;/code&gt;&lt;/td&gt;&lt;td&gt;4&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;String का अंत में कचरा&lt;/td&gt;&lt;td&gt;&lt;code&gt;&#x27;\0&#x27;&lt;/code&gt; के लिए जगह नहीं छोड़ी&lt;/td&gt;&lt;td&gt;10&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;प्रोग्राम बड़ा होता जाता है (Memory बढ़ती है)&lt;/td&gt;&lt;td&gt;&lt;code&gt;free&lt;/code&gt; भूलना&lt;/td&gt;&lt;td&gt;12&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Function में बदला मान बाहर नहीं दिखा&lt;/td&gt;&lt;td&gt;Pass by Value, Pointer नहीं भेजा&lt;/td&gt;&lt;td&gt;7, 11&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;if में सब कुछ सच दिखता है&lt;/td&gt;&lt;td&gt;&lt;code&gt;=&lt;/code&gt; और &lt;code&gt;==&lt;/code&gt; का भ्रम&lt;/td&gt;&lt;td&gt;4, 5&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;फ़ाइल का पुराना डेटा ग़ायब&lt;/td&gt;&lt;td&gt;&lt;code&gt;&quot;w&quot;&lt;/code&gt; से खोला&lt;/td&gt;&lt;td&gt;15&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;
+
+&lt;h2&gt;भाग 2: औज़ार&lt;/h2&gt;
+
+&lt;svg viewBox=&quot;0 0 880 250&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot; font-family=&quot;Arial,sans-serif&quot;&gt;
+  &lt;defs&gt;&lt;marker id=&quot;ar20&quot; markerWidth=&quot;10&quot; markerHeight=&quot;10&quot; refX=&quot;8&quot; refY=&quot;5&quot; orient=&quot;auto&quot;&gt;&lt;path d=&quot;M0,0 L10,5 L0,10 z&quot; fill=&quot;#334155&quot;/&gt;&lt;/marker&gt;&lt;/defs&gt;
+  &lt;rect x=&quot;10&quot; y=&quot;50&quot; width=&quot;150&quot; height=&quot;80&quot; rx=&quot;14&quot; fill=&quot;#2563eb&quot;/&gt;&lt;text x=&quot;85&quot; y=&quot;97&quot; font-size=&quot;21&quot; fill=&quot;#fff&quot; text-anchor=&quot;middle&quot; font-weight=&quot;bold&quot;&gt;कोड लिखो&lt;/text&gt;
+  &lt;line x1=&quot;162&quot; y1=&quot;90&quot; x2=&quot;198&quot; y2=&quot;90&quot; stroke=&quot;#334155&quot; stroke-width=&quot;4&quot; marker-end=&quot;url(#ar20)&quot;/&gt;
+  &lt;rect x=&quot;200&quot; y=&quot;50&quot; width=&quot;170&quot; height=&quot;80&quot; rx=&quot;14&quot; fill=&quot;#d97706&quot;/&gt;&lt;text x=&quot;285&quot; y=&quot;82&quot; font-size=&quot;19&quot; fill=&quot;#fff&quot; text-anchor=&quot;middle&quot; font-weight=&quot;bold&quot;&gt;Warnings के साथ&lt;/text&gt;&lt;text x=&quot;285&quot; y=&quot;108&quot; font-size=&quot;19&quot; fill=&quot;#fff&quot; text-anchor=&quot;middle&quot; font-weight=&quot;bold&quot;&gt;Compile&lt;/text&gt;
+  &lt;line x1=&quot;372&quot; y1=&quot;90&quot; x2=&quot;408&quot; y2=&quot;90&quot; stroke=&quot;#334155&quot; stroke-width=&quot;4&quot; marker-end=&quot;url(#ar20)&quot;/&gt;
+  &lt;rect x=&quot;410&quot; y=&quot;50&quot; width=&quot;150&quot; height=&quot;80&quot; rx=&quot;14&quot; fill=&quot;#059669&quot;/&gt;&lt;text x=&quot;485&quot; y=&quot;97&quot; font-size=&quot;21&quot; fill=&quot;#fff&quot; text-anchor=&quot;middle&quot; font-weight=&quot;bold&quot;&gt;चलाओ, जाँचो&lt;/text&gt;
+  &lt;line x1=&quot;562&quot; y1=&quot;90&quot; x2=&quot;598&quot; y2=&quot;90&quot; stroke=&quot;#334155&quot; stroke-width=&quot;4&quot; marker-end=&quot;url(#ar20)&quot;/&gt;
+  &lt;rect x=&quot;600&quot; y=&quot;50&quot; width=&quot;130&quot; height=&quot;80&quot; rx=&quot;14&quot; fill=&quot;#7c3aed&quot;/&gt;&lt;text x=&quot;665&quot; y=&quot;85&quot; font-size=&quot;20&quot; fill=&quot;#fff&quot; text-anchor=&quot;middle&quot; font-weight=&quot;bold&quot;&gt;गड़बड़?&lt;/text&gt;&lt;text x=&quot;665&quot; y=&quot;110&quot; font-size=&quot;17&quot; fill=&quot;#fff&quot; text-anchor=&quot;middle&quot;&gt;सिकुड़ाओ&lt;/text&gt;
+  &lt;line x1=&quot;732&quot; y1=&quot;90&quot; x2=&quot;768&quot; y2=&quot;90&quot; stroke=&quot;#334155&quot; stroke-width=&quot;4&quot; marker-end=&quot;url(#ar20)&quot;/&gt;
+  &lt;rect x=&quot;770&quot; y=&quot;50&quot; width=&quot;100&quot; height=&quot;80&quot; rx=&quot;14&quot; fill=&quot;#dc2626&quot;/&gt;&lt;text x=&quot;820&quot; y=&quot;97&quot; font-size=&quot;20&quot; fill=&quot;#fff&quot; text-anchor=&quot;middle&quot; font-weight=&quot;bold&quot;&gt;सुधारो&lt;/text&gt;
+  &lt;path d=&quot;M820 132 Q 820 200 440 200 Q 85 200 85 134&quot; fill=&quot;none&quot; stroke=&quot;#334155&quot; stroke-width=&quot;4&quot; marker-end=&quot;url(#ar20)&quot;/&gt;
+  &lt;text x=&quot;440&quot; y=&quot;235&quot; font-size=&quot;20&quot; fill=&quot;#475569&quot; text-anchor=&quot;middle&quot;&gt;हर बार छोटे कदम: एक बदलाव, फिर जाँच&lt;/text&gt;
+&lt;/svg&gt;
+
+&lt;h3&gt;औज़ार 1: Compiler की चेतावनियाँ&lt;/h3&gt;
+&lt;p&gt;Compiler वे गलतियाँ भी बता सकता है जो Compile तो हो जाती हैं पर संदिग्ध हैं। आदत बना लीजिए कि हमेशा चेतावनियाँ चालू रखकर Compile करें:&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;gcc -std=c17 -Wall -Wextra -g prog.c -o prog&lt;/code&gt;&lt;/pre&gt;
+&lt;table&gt;
+&lt;tr&gt;&lt;th&gt;Flag&lt;/th&gt;&lt;th&gt;काम&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;code&gt;-std=c17&lt;/code&gt;&lt;/td&gt;&lt;td&gt;C17 मानक के नियम लागू (नया Compiler हो तो &lt;code&gt;-std=c2x&lt;/code&gt; या &lt;code&gt;-std=c23&lt;/code&gt; भी चलता है)&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;code&gt;-Wall&lt;/code&gt;&lt;/td&gt;&lt;td&gt;ज़्यादातर आम चेतावनियाँ चालू&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;code&gt;-Wextra&lt;/code&gt;&lt;/td&gt;&lt;td&gt;कुछ और चेतावनियाँ&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;code&gt;-g&lt;/code&gt;&lt;/td&gt;&lt;td&gt;Debugger के लिए पंक्तियों की जानकारी साथ रखो&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;code&gt;-Werror&lt;/code&gt;&lt;/td&gt;&lt;td&gt;चेतावनी को भी Error मानो (सख़्त मोड)&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;
+&lt;div class=&quot;tip&quot;&gt;✅ &lt;b&gt;नियम:&lt;/b&gt; चेतावनी को कभी अनदेखा मत कीजिए। &quot;Unused variable&quot;, &quot;format specifier mismatch&quot;, &quot;may be used uninitialized&quot; जैसी हर चेतावनी के पीछे अक्सर असली गलती छिपी होती है।&lt;/div&gt;
+
+&lt;h3&gt;औज़ार 2: printf से जाँच&lt;/h3&gt;
+&lt;p&gt;सबसे सरल और हर जगह चलने वाला तरीक़ा। संदिग्ध जगह के आसपास Variables छपवाइए।&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;fprintf(stderr, &quot;DEBUG: i=%d, sum=%d, n=%d\n&quot;, i, sum, n);&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;&lt;code&gt;stderr&lt;/code&gt; पर छापना अच्छा है, क्योंकि वह प्रोग्राम के असली Output से अलग रहता है। अध्याय 14 का &lt;code&gt;DEBUG&lt;/code&gt; Macro इसमें काम आता है, ताकि जाँच की पंक्तियाँ एक Flag से बंद हो सकें।&lt;/p&gt;
+
+&lt;h3&gt;औज़ार 3: assert&lt;/h3&gt;
+&lt;pre&gt;&lt;code&gt;#include &amp;lt;assert.h&amp;gt;
+
+assert(n &amp;gt; 0);
+assert(p != NULL);&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;जो बात हमेशा सच होनी चाहिए, उसे लिख दीजिए। झूठ निकली तो प्रोग्राम फ़ाइल और पंक्ति बताकर रुक जाएगा, यानी गलती पैदा होने की जगह पर ही पकड़ में आएगी, बहुत आगे जाकर Crash होने से पहले।&lt;/p&gt;
+
+&lt;h3&gt;औज़ार 4: Sanitizers: मेमोरी की गलतियों के लिए&lt;/h3&gt;
+&lt;p&gt;Array की सीमा के बाहर लिखना, &lt;code&gt;free&lt;/code&gt; के बाद पढ़ना, Overflow: ये गलतियाँ अक्सर चुपचाप चलती रहती हैं। GCC और Clang के Sanitizers इन्हें चलते समय पकड़कर साफ़ संदेश देते हैं।&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;gcc -std=c17 -Wall -Wextra -g -fsanitize=address,undefined prog.c -o prog&lt;/code&gt;&lt;/pre&gt;
+&lt;table&gt;
+&lt;tr&gt;&lt;th&gt;Sanitizer&lt;/th&gt;&lt;th&gt;क्या पकड़ता है&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;code&gt;address&lt;/code&gt; (ASan)&lt;/td&gt;&lt;td&gt;Array/Heap की सीमा के बाहर पहुँच, &lt;code&gt;free&lt;/code&gt; के बाद इस्तेमाल, दोहरा &lt;code&gt;free&lt;/code&gt;, Memory Leak (Linux पर)&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;code&gt;undefined&lt;/code&gt; (UBSan)&lt;/td&gt;&lt;td&gt;Signed संख्या का Overflow, शून्य से भाग, गलत Shift, &lt;code&gt;NULL&lt;/code&gt; Dereference&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;
+
+&lt;p&gt;इस छोटे प्रोग्राम पर इसे आज़माइए (इसमें जानबूझकर गलती है):&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;#include &amp;lt;stdio.h&amp;gt;
+#include &amp;lt;stdlib.h&amp;gt;
+
+int main(void)
+{
+    int *a = malloc(5 * sizeof *a);
+    if (a == NULL) return 1;
+
+    for (int i = 0; i &amp;lt;= 5; i++)      // i &amp;lt;= 5 : छठा खाना नहीं है!
+        a[i] = i * i;
+
+    printf(&quot;%d\n&quot;, a[2]);
+    free(a);
+    return 0;
+}&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;ASan चलने पर &quot;heap-buffer-overflow&quot; की रिपोर्ट देगा और पंक्ति संख्या भी बताएगा। बिना Sanitizer के यही प्रोग्राम शायद ठीक चलता दिखे, पर भीतर मेमोरी बिगड़ चुकी होगी।&lt;/p&gt;
+
+&lt;h3&gt;औज़ार 5: Valgrind (Linux)&lt;/h3&gt;
+&lt;pre&gt;&lt;code&gt;valgrind --leak-check=full ./prog&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Memory Leak और गलत मेमोरी पहुँच पकड़ता है। प्रोग्राम को &lt;code&gt;-g&lt;/code&gt; के साथ Compile कीजिए ताकि पंक्ति संख्याएँ दिखें। यह धीमा है, पर Sanitizer न चले तो अच्छा विकल्प है।&lt;/p&gt;
+
+&lt;h3&gt;औज़ार 6: gdb Debugger&lt;/h3&gt;
+&lt;p&gt;Debugger प्रोग्राम को पंक्ति-दर-पंक्ति चलाने देता है और हर रुकाव पर Variables दिखाता है।&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;gcc -g -std=c17 prog.c -o prog
+gdb ./prog&lt;/code&gt;&lt;/pre&gt;
+&lt;table&gt;
+&lt;tr&gt;&lt;th&gt;gdb का आदेश&lt;/th&gt;&lt;th&gt;काम&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;code&gt;break main&lt;/code&gt; या &lt;code&gt;break 25&lt;/code&gt;&lt;/td&gt;&lt;td&gt;Function या पंक्ति 25 पर रुकने का निशान (Breakpoint) लगाओ&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;code&gt;run&lt;/code&gt;&lt;/td&gt;&lt;td&gt;प्रोग्राम चलाओ&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;code&gt;next&lt;/code&gt; (या &lt;code&gt;n&lt;/code&gt;)&lt;/td&gt;&lt;td&gt;अगली ��ंक्ति चलाओ (Function के भीतर न जाओ)&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;code&gt;step&lt;/code&gt; (या &lt;code&gt;s&lt;/code&gt;)&lt;/td&gt;&lt;td&gt;अगली पंक्ति चलाओ (Function में घुसो)&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;code&gt;print x&lt;/code&gt; (या &lt;code&gt;p x&lt;/code&gt;)&lt;/td&gt;&lt;td&gt;Variable &lt;code&gt;x&lt;/code&gt; का मान दिखाओ&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;code&gt;print arr[2]&lt;/code&gt;, &lt;code&gt;print *p&lt;/code&gt;&lt;/td&gt;&lt;td&gt;Array का खाना, Pointer का मान&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;code&gt;backtrace&lt;/code&gt; (या &lt;code&gt;bt&lt;/code&gt;)&lt;/td&gt;&lt;td&gt;Function Calls का Stack दिखाओ (Crash कहाँ से आया)&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;code&gt;continue&lt;/code&gt; (या &lt;code&gt;c&lt;/code&gt;)&lt;/td&gt;&lt;td&gt;अगले Breakpoint तक चलाओ&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;code&gt;watch x&lt;/code&gt;&lt;/td&gt;&lt;td&gt;&lt;code&gt;x&lt;/code&gt; बदलते ही रुको&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;code&gt;quit&lt;/code&gt; (या &lt;code&gt;q&lt;/code&gt;)&lt;/td&gt;&lt;td&gt;बाहर निकलो&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;
+&lt;div class=&quot;box&quot;&gt;💡 &lt;b&gt;Segmentation Fault पर सबसे पहला कदम:&lt;/b&gt; &lt;code&gt;gdb ./prog&lt;/code&gt; में &lt;code&gt;run&lt;/code&gt; कीजिए। Crash होते ही gdb रुककर पंक्ति दिखा देगा। फिर &lt;code&gt;bt&lt;/code&gt; से देखिए कि वहाँ तक कौन-कौन से Functions से होकर पहुँचे।&lt;/div&gt;
+
+&lt;h3&gt;गलती ढूँढने का तरीक़ा: वैज्ञानिक की तरह&lt;/h3&gt;
+&lt;div class=&quot;cards&quot;&gt;
+  &lt;div class=&quot;card a&quot;&gt;&lt;b&gt;1. दोहराओ&lt;/b&gt;गलती को पक्का दोहराना सीखो&lt;/div&gt;
+  &lt;div class=&quot;card b&quot;&gt;&lt;b&gt;2. सिकुड़ाओ&lt;/b&gt;कोड घटाओ जब तक छोटा नमूना बचे&lt;/div&gt;
+  &lt;div class=&quot;card c&quot;&gt;&lt;b&gt;3. अनुमान&lt;/b&gt;&quot;मुझे लगता है कारण यह है&quot;&lt;/div&gt;
+  &lt;div class=&quot;card d&quot;&gt;&lt;b&gt;4. जाँचो&lt;/b&gt;printf या gdb से अनुमान परखो&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;tip&quot;&gt;✅ एक बार में &lt;b&gt;एक&lt;/b&gt; बदलाव कीजिए, फिर जाँचिए। एक साथ कई बदलाव करेंगे तो पता नहीं चलेगा कि किसने ठीक किया या किसने बिगाड़ा। और जब अटक जाएँ तो अपनी समस्या किसी को ज़ोर से समझाइए (या खिलौने को ही)। अक्सर समझाते-समझाते गलती खुद दिख जाती है।&lt;/div&gt;
+
+&lt;h2&gt;भाग 3: अच्छे कोड की आदतें&lt;/h2&gt;
+
+&lt;table&gt;
+&lt;tr&gt;&lt;th&gt;आदत&lt;/th&gt;&lt;th&gt;क्यों&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Variable और Function के अर्थपूर्ण नाम (&lt;code&gt;totalMarks&lt;/code&gt;, &lt;code&gt;findStudent&lt;/code&gt;)&lt;/td&gt;&lt;td&gt;कोड खुद अपना हाल बताता है। &lt;code&gt;x&lt;/code&gt;, &lt;code&gt;tmp2&lt;/code&gt; से बचिए&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;हर Variable को शुरुआती मान&lt;/td&gt;&lt;td&gt;कचरा मान की गलतियाँ ख़त्म&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Magic Number की जगह नाम (&lt;code&gt;#define MAX 100&lt;/code&gt; या &lt;code&gt;enum&lt;/code&gt;)&lt;/td&gt;&lt;td&gt;बदलना आसान, पढ़ना आसान&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;हर Function एक ही काम करे, छोटा रहे&lt;/td&gt;&lt;td&gt;जाँचना और दोबारा इस्तेमाल करना आसान&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;code&gt;if&lt;/code&gt;, &lt;code&gt;for&lt;/code&gt; में हमेशा &lt;code&gt;{ }&lt;/code&gt; लगाइए, एक पंक्ति हो तब भी&lt;/td&gt;&lt;td&gt;बाद में पंक्ति जोड़ने पर टूटता नहीं&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;code&gt;fopen&lt;/code&gt;, &lt;code&gt;malloc&lt;/code&gt;, &lt;code&gt;scanf&lt;/code&gt; के लौटे मान जाँचिए&lt;/td&gt;&lt;td&gt;असफलता चुपचाप आगे नहीं बढ़ती&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;बदलाव न करने वाले Parameter पर &lt;code&gt;const&lt;/code&gt;&lt;/td&gt;&lt;td&gt;गलती से बदलाव पर Compiler टोकेगा&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Array के आकार और खानों की संख्या के लिए &lt;code&gt;size_t&lt;/code&gt;&lt;/td&gt;&lt;td&gt;नाप के लिए सही Type&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Array/String पर काम से पहले सीमा की जाँच&lt;/td&gt;&lt;td&gt;Buffer Overflow से बचाव&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;code&gt;malloc&lt;/code&gt; / &lt;code&gt;free&lt;/code&gt; जोड़ी में सोचिए&lt;/td&gt;&lt;td&gt;Memory Leak नहीं&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Comment यह बताए कि &lt;b&gt;क्यों&lt;/b&gt;, यह नहीं कि &lt;b&gt;क्या&lt;/b&gt;&lt;/td&gt;&lt;td&gt;&lt;code&gt;i++; // i बढ़ाओ&lt;/code&gt; बेकार है&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Global Variables कम से कम&lt;/td&gt;&lt;td&gt;गलती ढूँढना आसान&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;असुरक्षित Functions से बचाव: &lt;code&gt;gets&lt;/code&gt;, बिना सीमा का &lt;code&gt;scanf(&quot;%s&quot;)&lt;/code&gt;, &lt;code&gt;strcpy&lt;/code&gt; बिना जगह की जाँच के&lt;/td&gt;&lt;td&gt;Security की सबसे आम कमज़ोरियाँ यहीं से आती हैं&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;
+
+&lt;h3&gt;कोड की बनावट&lt;/h3&gt;
+&lt;pre&gt;&lt;code&gt;/* अच्छा */
+for (int i = 0; i &amp;lt; n; i++)
+{
+    if (a[i] &amp;lt; 0)
+    {
+        count++;
+    }
+}
+
+/* ख़तरनाक: बाद में दूसरी पंक्ति जोड़ने पर खेल बिगड़ेगा */
+if (x &amp;gt; 0)
+    printf(&quot;dhanatmak\n&quot;);&lt;/code&gt;&lt;/pre&gt;
+
+&lt;h3&gt;नए मानक (C23) में क्या नया है, एक झलक&lt;/h3&gt;
+&lt;p&gt;C का मानक समय के साथ बदलता है। C23 (आधिकारिक नाम ISO/IEC 9899:2024) की कुछ बातें, जो आपके Compiler के संस्करण पर निर्भर करेंगी:&lt;/p&gt;
+&lt;table&gt;
+&lt;tr&gt;&lt;th&gt;सुविधा&lt;/th&gt;&lt;th&gt;क्या है&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;code&gt;bool&lt;/code&gt;, &lt;code&gt;true&lt;/code&gt;, &lt;code&gt;false&lt;/code&gt;&lt;/td&gt;&lt;td&gt;अब Keywords हैं (पहले &lt;code&gt;stdbool.h&lt;/code&gt; चाहिए था)&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;code&gt;nullptr&lt;/code&gt;&lt;/td&gt;&lt;td&gt;&lt;code&gt;NULL&lt;/code&gt; का सुरक्षित विकल्प&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Binary Literal &lt;code&gt;0b1010&lt;/code&gt;&lt;/td&gt;&lt;td&gt;सीधे बाइनरी संख्या लिखना&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Digit Separator &lt;code&gt;1&#x27;000&#x27;000&lt;/code&gt;&lt;/td&gt;&lt;td&gt;बड़ी संख्या पढ़ने में आसान&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;code&gt;#embed&lt;/code&gt;&lt;/td&gt;&lt;td&gt;फ़ाइल को सीधे Array में जोड़ना&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;code&gt;constexpr&lt;/code&gt;&lt;/td&gt;&lt;td&gt;Compile के समय तय होने वाले स्थिरांक&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;खाली &lt;code&gt;{}&lt;/code&gt; से Initialization&lt;/td&gt;&lt;td&gt;सबको शून्य करना&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;
+&lt;p&gt;अपने Compiler पर &lt;code&gt;-std=c2x&lt;/code&gt; (या नए संस्करण पर &lt;code&gt;-std=c23&lt;/code&gt;) से आज़माकर देखिए कि क्या चलता है। पुराने Compilers में ये नहीं होंगे, इसलिए कक्षा के कोड में सबको एक ही संस्करण पर रखना अच्छा है।&lt;/p&gt;
+
+&lt;h2&gt;भाग 4: अंतिम प्रोजेक्ट: संपर्क-पुस्तिका (Contact Book)&lt;/h2&gt;
+
+&lt;p&gt;इस प्रोजेक्ट में पिछले अध्यायों की लगभग हर बात आएगी:&lt;/p&gt;
+&lt;table&gt;
+&lt;tr&gt;&lt;th&gt;विषय&lt;/th&gt;&lt;th&gt;कहाँ आएगा&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Structures (अध्याय 13)&lt;/td&gt;&lt;td&gt;&lt;code&gt;Contact&lt;/code&gt; और &lt;code&gt;Book&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Dynamic Memory: &lt;code&gt;malloc&lt;/code&gt;/&lt;code&gt;realloc&lt;/code&gt;/&lt;code&gt;free&lt;/code&gt; (अध्याय 12)&lt;/td&gt;&lt;td&gt;बढ़ने वाली सूची&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Strings: &lt;code&gt;strcmp&lt;/code&gt;, &lt;code&gt;snprintf&lt;/code&gt; (अध्याय 10)&lt;/td&gt;&lt;td&gt;नाम और फ़ोन&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Pointers और Function में Structure का पता (अध्याय 11)&lt;/td&gt;&lt;td&gt;हर &lt;code&gt;book_*&lt;/code&gt; Function&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Sorting: &lt;code&gt;qsort&lt;/code&gt; और Callback (अध्याय 16, 19)&lt;/td&gt;&lt;td&gt;नाम के क्रम में लगाना&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;File Handling (अध्याय 15)&lt;/td&gt;&lt;td&gt;सहेजना और वापस पढ़ना&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Header और कई फ़ाइलें, Include Guard (अध्याय 14)&lt;/td&gt;&lt;td&gt;तीन फ़ाइलों का प्रोजेक्ट&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Loop, &lt;code&gt;switch&lt;/code&gt;, &lt;code&gt;if&lt;/code&gt; (अध्याय 5, 6)&lt;/td&gt;&lt;td&gt;मेन्यू&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;
+
+&lt;svg viewBox=&quot;0 0 880 250&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot; font-family=&quot;Arial,sans-serif&quot;&gt;
+  &lt;defs&gt;&lt;marker id=&quot;ar20b&quot; markerWidth=&quot;10&quot; markerHeight=&quot;10&quot; refX=&quot;8&quot; refY=&quot;5&quot; orient=&quot;auto&quot;&gt;&lt;path d=&quot;M0,0 L10,5 L0,10 z&quot; fill=&quot;#334155&quot;/&gt;&lt;/marker&gt;&lt;/defs&gt;
+  &lt;rect x=&quot;290&quot; y=&quot;15&quot; width=&quot;300&quot; height=&quot;70&quot; rx=&quot;14&quot; fill=&quot;#2563eb&quot;/&gt;
+  &lt;text x=&quot;440&quot; y=&quot;46&quot; font-size=&quot;24&quot; fill=&quot;#fff&quot; text-anchor=&quot;middle&quot; font-weight=&quot;bold&quot;&gt;main.c&lt;/text&gt;
+  &lt;text x=&quot;440&quot; y=&quot;72&quot; font-size=&quot;18&quot; fill=&quot;#fff&quot; text-anchor=&quot;middle&quot;&gt;मेन्यू और उपयोगकर्ता से बातचीत&lt;/text&gt;
+  &lt;line x1=&quot;380&quot; y1=&quot;87&quot; x2=&quot;230&quot; y2=&quot;138&quot; stroke=&quot;#334155&quot; stroke-width=&quot;4&quot; marker-end=&quot;url(#ar20b)&quot;/&gt;
+  &lt;line x1=&quot;500&quot; y1=&quot;87&quot; x2=&quot;650&quot; y2=&quot;138&quot; stroke=&quot;#334155&quot; stroke-width=&quot;4&quot; marker-end=&quot;url(#ar20b)&quot;/&gt;
+  &lt;rect x=&quot;60&quot; y=&quot;140&quot; width=&quot;320&quot; height=&quot;80&quot; rx=&quot;14&quot; fill=&quot;#d97706&quot;/&gt;
+  &lt;text x=&quot;220&quot; y=&quot;172&quot; font-size=&quot;22&quot; fill=&quot;#fff&quot; text-anchor=&quot;middle&quot; font-weight=&quot;bold&quot;&gt;contact.h&lt;/text&gt;
+  &lt;text x=&quot;220&quot; y=&quot;200&quot; font-size=&quot;18&quot; fill=&quot;#fff&quot; text-anchor=&quot;middle&quot;&gt;घोषणाएँ: Structures, Prototypes&lt;/text&gt;
+  &lt;rect x=&quot;500&quot; y=&quot;140&quot; width=&quot;320&quot; height=&quot;80&quot; rx=&quot;14&quot; fill=&quot;#059669&quot;/&gt;
+  &lt;text x=&quot;660&quot; y=&quot;172&quot; font-size=&quot;22&quot; fill=&quot;#fff&quot; text-anchor=&quot;middle&quot; font-weight=&quot;bold&quot;&gt;contact.c&lt;/text&gt;
+  &lt;text x=&quot;660&quot; y=&quot;200&quot; font-size=&quot;18&quot; fill=&quot;#fff&quot; text-anchor=&quot;middle&quot;&gt;असली काम: जोड़ना, हटाना, सहेजना&lt;/text&gt;
+  &lt;line x1=&quot;500&quot; y1=&quot;180&quot; x2=&quot;385&quot; y2=&quot;180&quot; stroke=&quot;#334155&quot; stroke-width=&quot;4&quot; marker-end=&quot;url(#ar20b)&quot;/&gt;
+  &lt;text x=&quot;440&quot; y=&quot;170&quot; font-size=&quot;15&quot; fill=&quot;#475569&quot; text-anchor=&quot;middle&quot;&gt;include&lt;/text&gt;
+&lt;/svg&gt;
+
+&lt;h3&gt;फ़ाइल 1: contact.h&lt;/h3&gt;
+&lt;pre&gt;&lt;code&gt;/* contact.h */
+#ifndef CONTACT_H
+#define CONTACT_H
+
+#include &amp;lt;stddef.h&amp;gt;
+
+#define NAME_LEN   40
+#define PHONE_LEN  16
+
+typedef struct
+{
+    char name[NAME_LEN];
+    char phone[PHONE_LEN];
+} Contact;
+
+typedef struct
+{
+    Contact *items;      // Heap में बढ़ने वाला Array
+    size_t   count;      // अभी कितने संपर्क
+    size_t   cap;        // कितनी जगह मिली हुई है
+} Book;
+
+void            book_init(Book *b);
+void            book_free(Book *b);
+int             book_add(Book *b, const char *name, const char *phone);
+int             book_remove(Book *b, const char *name);
+const Contact  *book_find(const Book *b, const char *name);
+void            book_sort(Book *b);
+void            book_print(const Book *b);
+int             book_save(const Book *b, const char *path);
+int             book_load(Book *b, const char *path);
+
+#endif&lt;/code&gt;&lt;/pre&gt;
+
+&lt;h3&gt;फ़ाइल 2: contact.c&lt;/h3&gt;
+&lt;pre&gt;&lt;code&gt;/* contact.c */
+#include &amp;lt;stdio.h&amp;gt;
+#include &amp;lt;stdlib.h&amp;gt;
+#include &amp;lt;string.h&amp;gt;
+#include &quot;contact.h&quot;
+
+#define MAX_CONTACTS 1000000      // फ़ाइल से पढ़ते समय सुरक्षा की सीमा
+
+void book_init(Book *b)
+{
+    b-&amp;gt;items = NULL;
+    b-&amp;gt;count = 0;
+    b-&amp;gt;cap   = 0;
+}
+
+void book_free(Book *b)
+{
+    free(b-&amp;gt;items);
+    book_init(b);
+}
+
+/* जगह कम हो तो दोगुनी करो */
+static int grow(Book *b)
+{
+    if (b-&amp;gt;count &amp;lt; b-&amp;gt;cap) return 1;
+
+    size_t newCap = (b-&amp;gt;cap == 0) ? 4 : b-&amp;gt;cap * 2;
+    Contact *tmp = realloc(b-&amp;gt;items, newCap * sizeof *tmp);
+    if (tmp == NULL) return 0;          // पुराना b-&amp;gt;items अभी भी सुरक्षित है
+
+    b-&amp;gt;items = tmp;
+    b-&amp;gt;cap   = newCap;
+    return 1;
+}
+
+int book_add(Book *b, const char *name, const char *phone)
+{
+    if (!grow(b)) return 0;
+
+    Contact *c = &amp;amp;b-&amp;gt;items[b-&amp;gt;count];
+    snprintf(c-&amp;gt;name,  sizeof c-&amp;gt;name,  &quot;%s&quot;, name);    // ज़्यादा लंबा हो तो कट जाएगा
+    snprintf(c-&amp;gt;phone, sizeof c-&amp;gt;phone, &quot;%s&quot;, phone);
+    b-&amp;gt;count++;
+    return 1;
+}
+
+int book_remove(Book *b, const char *name)
+{
+    for (size_t i = 0; i &amp;lt; b-&amp;gt;count; i++)
+    {
+        if (strcmp(b-&amp;gt;items[i].name, name) == 0)
+        {
+            /* आगे के सारे संपर्क एक जगह पीछे खिसकाओ */
+            memmove(&amp;amp;b-&amp;gt;items[i], &amp;amp;b-&amp;gt;items[i + 1],
+                    (b-&amp;gt;count - i - 1) * sizeof b-&amp;gt;items[0]);
+            b-&amp;gt;count--;
+            return 1;
+        }
+    }
+    return 0;
+}
+
+const Contact *book_find(const Book *b, const char *name)
+{
+    for (size_t i = 0; i &amp;lt; b-&amp;gt;count; i++)
+        if (strcmp(b-&amp;gt;items[i].name, name) == 0)
+            return &amp;amp;b-&amp;gt;items[i];
+    return NULL;
+}
+
+static int cmpContact(const void *p, const void *q)     // Callback (अध्याय 19)
+{
+    const Contact *a = p, *c = q;
+    return strcmp(a-&amp;gt;name, c-&amp;gt;name);
+}
+
+void book_sort(Book *b)
+{
+    if (b-&amp;gt;count &amp;gt; 1)
+        qsort(b-&amp;gt;items, b-&amp;gt;count, sizeof b-&amp;gt;items[0], cmpContact);
+}
+
+void book_print(const Book *b)
+{
+    if (b-&amp;gt;count == 0)
+    {
+        printf(&quot;(koi sampark nahi)\n&quot;);
+        return;
+    }
+    for (size_t i = 0; i &amp;lt; b-&amp;gt;count; i++)
+        printf(&quot;%2zu. %-20s %s\n&quot;, i + 1, b-&amp;gt;items[i].name, b-&amp;gt;items[i].phone);
+}
+
+int book_save(const Book *b, const char *path)
+{
+    FILE *fp = fopen(path, &quot;wb&quot;);
+    if (fp == NULL) return 0;
+
+    int ok = (fwrite(&amp;amp;b-&amp;gt;count, sizeof b-&amp;gt;count, 1, fp) == 1);
+    if (ok &amp;amp;&amp;amp; b-&amp;gt;count &amp;gt; 0)
+        ok = (fwrite(b-&amp;gt;items, sizeof b-&amp;gt;items[0], b-&amp;gt;count, fp) == b-&amp;gt;count);
+
+    if (fclose(fp) != 0) ok = 0;
+    return ok;
+}
+
+int book_load(Book *b, const char *path)
+{
+    FILE *fp = fopen(path, &quot;rb&quot;);
+    if (fp == NULL) return 0;                 // पहली बार फ़ाइल न हो तो यह सामान्य है
+
+    size_t n;
+    if (fread(&amp;amp;n, sizeof n, 1, fp) != 1 || n &amp;gt; MAX_CONTACTS)
+    {
+        fclose(fp);
+        return 0;
+    }
+
+    Contact *tmp = NULL;
+    if (n &amp;gt; 0)
+    {
+        tmp = malloc(n * sizeof *tmp);
+        if (tmp == NULL) { fclose(fp); return 0; }
+
+        if (fread(tmp, sizeof *tmp, n, fp) != n)
+        {
+            free(tmp);
+            fclose(fp);
+            return 0;
+        }
+    }
+    fclose(fp);
+
+    free(b-&amp;gt;items);                           // पुरानी सूची की जगह लौटाओ
+    b-&amp;gt;items = tmp;
+    b-&amp;gt;count = n;
+    b-&amp;gt;cap   = n;
+    return 1;
+}&lt;/code&gt;&lt;/pre&gt;
+
+&lt;h3&gt;फ़ाइल 3: main.c&lt;/h3&gt;
+&lt;pre&gt;&lt;code&gt;/* main.c */
+#include &amp;lt;stdio.h&amp;gt;
+#include &amp;lt;stdlib.h&amp;gt;
+#include &amp;lt;string.h&amp;gt;
+#include &quot;contact.h&quot;
+
+#define DATA_FILE &quot;contacts.dat&quot;
+
+/* पूरी पंक्ति पढ़ना, अंत का \n हटाना। EOF पर 0 लौटाता है */
+static int readLine(const char *prompt, char *buf, size_t n)
+{
+    printf(&quot;%s&quot;, prompt);
+    if (fgets(buf, (int)n, stdin) == NULL) return 0;
+    buf[strcspn(buf, &quot;\n&quot;)] = &#x27;\0&#x27;;
+    return 1;
+}
+
+static void showMenu(void)
+{
+    printf(&quot;\n=== Sampark Pustika ===\n&quot;);
+    printf(&quot;1. Sampark jodein\n&quot;);
+    printf(&quot;2. Sab dekhein\n&quot;);
+    printf(&quot;3. Naam se khojein\n&quot;);
+    printf(&quot;4. Sampark hatayein\n&quot;);
+    printf(&quot;5. Naam ke kram me lagayein\n&quot;);
+    printf(&quot;0. Save karke band karein\n&quot;);
+}
+
+int main(void)
+{
+    Book book;
+    book_init(&amp;amp;book);
+
+    if (book_load(&amp;amp;book, DATA_FILE))
+        printf(&quot;%zu sampark load hue\n&quot;, book.count);
+
+    char line[80], name[80], phone[80];
+
+    for (;;)
+    {
+        showMenu();
+        if (!readLine(&quot;Choice: &quot;, line, sizeof line)) break;
+
+        char *end;
+        long choice = strtol(line, &amp;amp;end, 10);
+        if (end == line)
+        {
+            printf(&quot;Kripya ek sankhya likhiye\n&quot;);
+            continue;
+        }
+        if (choice == 0) break;
+
+        switch (choice)
+        {
+            case 1:
+                if (!readLine(&quot;Naam: &quot;, name, sizeof name))   break;
+                if (!readLine(&quot;Phone: &quot;, phone, sizeof phone)) break;
+                if (name[0] == &#x27;\0&#x27;)
+                    printf(&quot;Naam khali nahi ho sakta\n&quot;);
+                else if (book_find(&amp;amp;book, name) != NULL)
+                    printf(&quot;Yeh naam pehle se hai\n&quot;);
+                else if (book_add(&amp;amp;book, name, phone))
+                    printf(&quot;Jod diya\n&quot;);
+                else
+                    printf(&quot;Memory nahi mili\n&quot;);
+                break;
+
+            case 2:
+                book_print(&amp;amp;book);
+                break;
+
+            case 3:
+            {
+                if (!readLine(&quot;Kaun sa naam? &quot;, name, sizeof name)) break;
+                const Contact *c = book_find(&amp;amp;book, name);
+                if (c != NULL) printf(&quot;%s : %s\n&quot;, c-&amp;gt;name, c-&amp;gt;phone);
+                else           printf(&quot;Nahi mila\n&quot;);
+                break;
+            }
+
+            case 4:
+                if (!readLine(&quot;Kise hatana hai? &quot;, name, sizeof name)) break;
+                if (book_remove(&amp;amp;book, name)) printf(&quot;Hata diya\n&quot;);
+                else                            printf(&quot;Nahi mila\n&quot;);
+                break;
+
+            case 5:
+                book_sort(&amp;amp;book);
+                printf(&quot;Kram me laga diya\n&quot;);
+                break;
+
+            default:
+                printf(&quot;Galat choice\n&quot;);
+        }
+    }
+
+    if (book_save(&amp;amp;book, DATA_FILE))
+        printf(&quot;Save ho gaya. Dhanyavaad!\n&quot;);
+    else
+        printf(&quot;Save nahi ho paya!\n&quot;);
+
+    book_free(&amp;amp;book);
+    return 0;
+}&lt;/code&gt;&lt;/pre&gt;
+
+&lt;h3&gt;Compile करना&lt;/h3&gt;
+&lt;p&gt;तीनों फ़ाइलों को एक ही फ़ोल्डर में रखिए और इस आदेश से Compile कीजिए:&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;gcc -std=c17 -Wall -Wextra -g main.c contact.c -o contacts&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;चलाने के लिए Linux/Mac पर &lt;code&gt;./contacts&lt;/code&gt;, Windows पर &lt;code&gt;contacts.exe&lt;/code&gt;। Sanitizer के साथ जाँचने के लिए:&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;gcc -std=c17 -Wall -Wextra -g -fsanitize=address,undefined main.c contact.c -o contacts&lt;/code&gt;&lt;/pre&gt;
+
+&lt;h3&gt;Makefile: बार-बार लंबी कमांड से मुक्ति&lt;/h3&gt;
+&lt;p&gt;प्रोजेक्ट बड़ा हो तो Compile की कमांड लंबी और दोहराव वाली हो जाती है। &lt;code&gt;make&lt;/code&gt; टूल केवल बदली हुई फ़ाइलें दोबारा Compile करता है। इस सामग्री को &lt;code&gt;Makefile&lt;/code&gt; नाम की फ़ाइल (बिना Extension) में रखिए:&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;CC     = gcc
+CFLAGS = -std=c17 -Wall -Wextra -g
+
+contacts: main.o contact.o
+	$(CC) $(CFLAGS) -o contacts main.o contact.o
+
+main.o: main.c contact.h
+	$(CC) $(CFLAGS) -c main.c
+
+contact.o: contact.c contact.h
+	$(CC) $(CFLAGS) -c contact.c
+
+clean:
+	rm -f contacts *.o&lt;/code&gt;&lt;/pre&gt;
+&lt;div class=&quot;box&quot;&gt;⚠️ &lt;b&gt;Tab ज़रूरी है:&lt;/b&gt; &lt;code&gt;$(CC)&lt;/code&gt; और &lt;code&gt;rm&lt;/code&gt; वाली पंक्तियों की शुरुआत में &lt;b&gt;Tab&lt;/b&gt; का अक्षर होना चाहिए, Space नहीं। वरना &lt;code&gt;make&lt;/code&gt; &quot;missing separator&quot; का Error देगा। चलाने के लिए Terminal में &lt;code&gt;make&lt;/code&gt; लिखिए, और सफ़ाई के लिए &lt;code&gt;make clean&lt;/code&gt;।&lt;/div&gt;
+
+&lt;h3&gt;इस प्रोजेक्ट में छिपी अच्छी आदतें&lt;/h3&gt;
+&lt;table&gt;
+&lt;tr&gt;&lt;th&gt;जगह&lt;/th&gt;&lt;th&gt;कौन-सी आदत&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;code&gt;grow()&lt;/code&gt; में &lt;code&gt;tmp&lt;/code&gt;&lt;/td&gt;&lt;td&gt;&lt;code&gt;realloc&lt;/code&gt; का नतीजा सीधे असली Pointer में नहीं रखा, असफलता पर पुराना डेटा सुरक्षित (अध्याय 12)&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;code&gt;snprintf(c-&amp;gt;name, sizeof c-&amp;gt;name, ...)&lt;/code&gt;&lt;/td&gt;&lt;td&gt;सीमा से बाहर लिखना असंभव&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;code&gt;book_load&lt;/code&gt; में &lt;code&gt;n &amp;gt; MAX_CONTACTS&lt;/code&gt;&lt;/td&gt;&lt;td&gt;फ़ाइल से आई संख्या पर भरोसा नहीं, पहले जाँच&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;हर &lt;code&gt;fopen&lt;/code&gt;, &lt;code&gt;fread&lt;/code&gt;, &lt;code&gt;fwrite&lt;/code&gt;, &lt;code&gt;malloc&lt;/code&gt; की जाँच&lt;/td&gt;&lt;td&gt;असफलता चुपचाप आगे नहीं बढ़ती&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;code&gt;const Book *&lt;/code&gt;, &lt;code&gt;const Contact *&lt;/code&gt;&lt;/td&gt;&lt;td&gt;सिर्फ़ पढ़ने वाले Functions बदलाव नहीं कर सकते&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;code&gt;static&lt;/code&gt; Functions (&lt;code&gt;grow&lt;/code&gt;, &lt;code&gt;cmpContact&lt;/code&gt;, &lt;code&gt;readLine&lt;/code&gt;)&lt;/td&gt;&lt;td&gt;फ़ाइल के बाहर छिपे हुए सहायक (अध्याय 8)&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Include Guard&lt;/td&gt;&lt;td&gt;Header दोहराने पर भी सुरक्षित (अध्याय 14)&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;हर &lt;code&gt;malloc&lt;/code&gt;/&lt;code&gt;realloc&lt;/code&gt; के बाद अंत में &lt;code&gt;book_free&lt;/code&gt;&lt;/td&gt;&lt;td&gt;Memory Leak नहीं&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;
+
+&lt;div class=&quot;box&quot;&gt;⚠️ &lt;b&gt;सीमा:&lt;/b&gt; &lt;code&gt;book_save&lt;/code&gt;/&lt;code&gt;book_load&lt;/code&gt; Binary फ़ाइल में Structures सीधे लिखते हैं (अध्याय 15)। यह फ़ाइल एक ही मशीन और एक ही Compiler पर भरोसेमंद है। दूसरी मशीनों के साथ साझा करनी हो तो CSV जैसा Text रूप बेहतर है। यह आपका एक अभ्यास भी है।&lt;/div&gt;
+
+&lt;h2&gt;आम गलतियाँ (अंतिम सूची)&lt;/h2&gt;
+&lt;table&gt;
+&lt;tr&gt;&lt;th&gt;गलती&lt;/th&gt;&lt;th&gt;सुधार&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;चेतावनियाँ बंद करके Compile&lt;/td&gt;&lt;td&gt;&lt;code&gt;-Wall -Wextra&lt;/code&gt; हमेशा&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;चेतावनी को &quot;कोई बात नहीं&quot; कहना&lt;/td&gt;&lt;td&gt;हर चेतावनी का कारण समझिए&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;गलती को अंदाज़े से सुधारते जाना&lt;/td&gt;&lt;td&gt;पहले अनुमान, फिर जाँच, फिर बदलाव&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;एक साथ कई बदलाव&lt;/td&gt;&lt;td&gt;एक बदलाव, एक जाँच&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Sanitizer का उपयोग न करना&lt;/td&gt;&lt;td&gt;Pointers/Memory वाले हर प्रोग्राम पर एक बार चलाइए&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;कोड बिना परखे आगे लिखते जाना&lt;/td&gt;&lt;td&gt;छोटे हिस्से लिखिए और तुरंत चलाइए&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Backup न रखना&lt;/td&gt;&lt;td&gt;बड़े बदलाव से पहले कोड की कॉपी (या &lt;code&gt;git&lt;/code&gt;) रखिए&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;
+
+&lt;h2&gt;पूरी यात्रा: 20 अध्याय एक नज़र में&lt;/h2&gt;
+&lt;table&gt;
+&lt;tr&gt;&lt;th&gt;अध्याय&lt;/th&gt;&lt;th&gt;विषय&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;1 से 4&lt;/td&gt;&lt;td&gt;परिचय, नंबर सिस्टम, Data Types और I/O, Operators&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;5 से 8&lt;/td&gt;&lt;td&gt;निर्णय, Loops, Functions, Recursion और Storage Classes&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;9 से 10&lt;/td&gt;&lt;td&gt;Arrays और Strings&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;11 से 12&lt;/td&gt;&lt;td&gt;Pointers और Dynamic Memory&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;13 से 15&lt;/td&gt;&lt;td&gt;Structures/Unions/Enum, Preprocessor और Header, File Handling&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;16 से 18&lt;/td&gt;&lt;td&gt;Searching/Sorting, Linked List, Stack और Queue&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;19 से 20&lt;/td&gt;&lt;td&gt;Function Pointers, Debugging और अंतिम प्रोजेक्ट&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;
+
+&lt;h2&gt;आगे क्या सीखें&lt;/h2&gt;
+&lt;div class=&quot;cards&quot;&gt;
+  &lt;div class=&quot;card a&quot;&gt;&lt;b&gt;Data Structures&lt;/b&gt;Trees, Hash Table, Graph&lt;/div&gt;
+  &lt;div class=&quot;card b&quot;&gt;&lt;b&gt;Systems&lt;/b&gt;Processes, Threads, Sockets (&lt;i&gt;Head First C&lt;/i&gt; जैसी पुस्तकों का दूसरा भाग)&lt;/div&gt;
+  &lt;div class=&quot;card c&quot;&gt;&lt;b&gt;Embedded&lt;/b&gt;Arduino, Microcontrollers&lt;/div&gt;
+  &lt;div class=&quot;card d&quot;&gt;&lt;b&gt;C++ / Rust&lt;/b&gt;C की बुनियाद पर आगे की भाषाएँ&lt;/div&gt;
+&lt;/div&gt;
+&lt;p&gt;सबसे बड़ा सुझाव: &lt;b&gt;रोज़ थोड़ा कोड लिखिए।&lt;/b&gt; पढ़ने से समझ आती है, पर लिखने से ही पकड़ बनती है। अपने छोटे-छोटे प्रोजेक्ट बनाइए: एक Quiz, एक Library, एक Bank Account, एक Tic-Tac-Toe। हर नई गलती आपकी सबसे अच्छी शिक्षिका है।&lt;/p&gt;
+
+&lt;h2&gt;अभ्यास&lt;/h2&gt;
+&lt;div class=&quot;box&quot;&gt;
+&lt;p&gt;1. संपर्क-पुस्तिका में &lt;code&gt;edit&lt;/code&gt; (फ़ोन नंबर बदलना) जोड़िए।&lt;/p&gt;
+&lt;p&gt;2. नाम के हिस्से से खोजने की सुविधा जोड़िए (जैसे &quot;Ro&quot; लिखने पर Rohan, Rohit दोनों दिखें)। संकेत: &lt;code&gt;strstr&lt;/code&gt;।&lt;/p&gt;
+&lt;p&gt;3. Case-insensitive खोज बनाइए (&quot;rohan&quot; और &quot;Rohan&quot; बराबर माने जाएँ)। संकेत: &lt;code&gt;tolower&lt;/code&gt; से तुलना का अपना Function।&lt;/p&gt;
+&lt;p&gt;4. Binary फ़ाइल की जगह &lt;b&gt;CSV&lt;/b&gt; (&lt;code&gt;naam,phone&lt;/code&gt;) में सहेजने और पढ़ने के Functions लिखिए।&lt;/p&gt;
+&lt;p&gt;5. &lt;code&gt;book_sort&lt;/code&gt; को फ़ोन नंबर के क्रम में लगाने वाला दूसरा Callback जोड़िए, और मेन्यू में &quot;किस क्रम से?&quot; पूछिए।&lt;/p&gt;
+&lt;p&gt;6. जानबूझकर एक Memory Leak डालिए (&lt;code&gt;book_free&lt;/code&gt; हटाकर) और Sanitizer या Valgrind की रिपोर्ट पढ़िए।&lt;/p&gt;
+&lt;p&gt;7. &lt;code&gt;book_find&lt;/code&gt; में &lt;code&gt;NULL&lt;/code&gt; जाँच हटाकर देखिए कि कौन-सी स्थिति में Crash होता है। gdb से &lt;code&gt;bt&lt;/code&gt; देखिए।&lt;/p&gt;
+&lt;p&gt;8. प्रोजेक्ट में &lt;code&gt;Makefile&lt;/code&gt; में &lt;code&gt;-fsanitize=address,undefined&lt;/code&gt; वाला दूसरा &lt;code&gt;make debug&lt;/code&gt; लक्ष्य बनाइए।&lt;/p&gt;
+&lt;p&gt;9. एक नया प्रोजेक्ट चुनिए (Quiz, Library, Bank, Inventory, Tic-Tac-Toe) और उसे तीन फ़ाइलों (&lt;code&gt;.h&lt;/code&gt;, &lt;code&gt;.c&lt;/code&gt;, &lt;code&gt;main.c&lt;/code&gt;) में बाँटकर बनाइए।&lt;/p&gt;
+&lt;p&gt;10. चुनौती: संपर्कों को Linked List में रखने वाला संस्करण बनाइए (अध्याय 17) और दोनों की गति की तुलना 1,00,000 संपर्कों पर कीजिए।&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;/div&gt;&lt;script&gt;(function(){function send(){parent.postMessage({type:&#x27;chapter-height&#x27;,height:document.documentElement.scrollHeight},&#x27;*&#x27;);}window.addEventListener(&#x27;load&#x27;,send);window.addEventListener(&#x27;resize&#x27;,send);if(window.ResizeObserver){new ResizeObserver(send).observe(document.body);}setInterval(send,500);})();&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox" style="width:100%;height:600px;border:0"></iframe><section class="mt-8 px-2"><h2 class="mb-3 text-lg font-bold">कमेंट</h2><ul class="mb-6 space-y-3"><li class="text-gray-500">अभी कोई कमेंट नहीं</li></ul><button class="rounded bg-blue-700 px-5 py-2 font-semibold text-white">कमेंट के लिए Google से लॉगिन करें</button></section></main><!--$--><!--/$--><footer class="mt-16 bg-gray-900 text-gray-300"><div class="mx-auto grid max-w-6xl gap-8 px-6 py-10 md:grid-cols-3"><div><h3 class="mb-3 text-lg font-bold text-white">निशांत सॉफ्टवेयर्स</h3><p class="text-sm leading-7">हिंदी में गणित, कंप्यूटर और एक्सेल सीखें।</p></div><div><h3 class="mb-3 text-lg font-bold text-white">संपर्क</h3><ul class="space-y-2 text-sm"><li><a href="tel:+919996865069" class="hover:text-white">9996865069</a></li><li><a href="https://wa.me/919996865069" target="_blank" rel="noopener noreferrer" class="hover:text-white">WhatsApp</a></li><li><a href="mailto:prasad.kamta@gmail.com" class="hover:text-white">prasad.kamta@gmail.com</a></li></ul></div><div><h3 class="mb-3 text-lg font-bold text-white">पता</h3><address class="text-sm not-italic leading-7">तिवारी भवन, ग्रामः गहरपुर,<br/>पोस्टः पुआरीकलां-221202,<br/>वाराणसी, उत्तर प्रदेश, भारत</address></div></div><div class="border-t border-gray-700 px-6 py-6 text-center text-sm"><p>© 2026 निशांत सॉफ्टवेयर्स। सर्वाधिकार सुरक्षित।</p></div></footer><script id="_R_">(globalThis["TURBOPACK"] || (globalThis["TURBOPACK"] = [])).push({"otherChunks":["static/chunks/0uk63h0tuavo5.js","static/chunks/3udjzrxbvyztg.js","static/chunks/3lbm-r_1xmrrq.js","static/chunks/2qqsz3buwhjsm.js"],"runtimeModuleIds":[94553]});</script><script src="/_next/static/chunks/0uk63h0tuavo5.js" async=""></script><script>(self.__next_f=self.__next_f||[]).push([0])</script><script>self.__next_f.push([1,"1:\"$Sreact.fragment\"\n2:\"/_next/static/chunks/2vv8g_cw36x22.js\"\n3:I[9489,[\"$2\"],\"default\"]\n4:I[39756,[\"$2\"],\"default\"]\n5:I[37457,[\"$2\"],\"default\"]\n6:I[21069,[\"$2\"],\"default\"]\n7:I[54576,[\"$2\"],\"GoogleAnalytics\"]\nd:I[97367,[\"$2\"],\"OutletBoundary\"]\ne:\"$Sreact.suspense\"\n10:\"ViewportBoundary\"\n11:I[97367,[\"$2\"],\"$10\"]\n13:\"MetadataBoundary\"\n14:I[97367,[\"$2\"],\"$13\"]\n16:I[68027,[\"$2\"],\"default\",1]\n:HL[\"/_next/static/chunks/18ol4zjto7ugx.css\",\"style\"]\n:HL[\"/_next/static/media/896f877212e69066-s.p.1rzgyqoc5r_1p.woff2\",\"font\",{\"crossOrigin\":\"\",\"type\":\"font/woff2\"}]\n:HL[\"/_next/static/media/a582cd8757547b1f-s.p.2oqonvbxcl6a7.woff2\",\"font\",{\"crossOrigin\":\"\",\"type\":\"font/woff2\"}]\n9:X\nb:[[\"children\",{\"s\":\"__PAGE__\",\"h\":512,\"d\":{\"r\":[\"$\",\"$1\",\"c\",{\"children\":[\"$Lc\",[[\"$\",\"script\",\"script-0\",{\"src\":\"/_next/static/chunks/2rj8j0b4m1rtv.js\",\"async\":true,\"nonce\":\"$undefined\"}],[\"$\",\"script\",\"script-1\",{\"src\":\"/_next/static/chunks/3-65535pun1c4.js\",\"async\":true,\"nonce\":\"$undefined\"}]],[\"$\",\"$Ld\",null,{\"children\":[\"$\",\"$e\",null,{\"name\":\"Next.MetadataOutlet\",\"children\":\"$@f\"}]}]]}],\"p\":false,\"v\":null}}]]\na:[[\"children\",{\"s\":{\"n\":\"slug\",\"t\":\"d\",\"k\":\"20-debugging-final-project-20261215142658\",\"s\":[]},\"h\":66048,\"d\":{\"r\":[\"$\",\"$1\",\"c\",{\"children\":[null,[\"$\",\"$L4\",null,{\"parallelRouterKey\":\"children\",\"error\":\"$undefined\",\"errorStyles\":\"$undefined\",\"errorScripts\":\"$undefined\",\"template\":[\"$\",\"$L5\",null,{}],\"templateStyles\":\"$undefined\",\"templateScripts\":\"$undefined\",\"notFound\":\"$undefined\",\"forbidden\":\"$undefined\",\"unauthorized\":\"$undefined\"}]]}],\"p\":false,\"v\":\"$9\"},\"c\":\"$Qb\"}]]\n8:[[\"children\",{\"s\":\"chapter\",\"h\":131584,\"d\":{\"r\":[\"$\",\"$1\",\"c\",{\"children\":[null,[\"$\",\"$L4\",null,{\"parallelRouterKey\":\"children\",\"error\":\"$undefined\",\"errorStyles\":\"$undefined\",\"errorScripts\":\"$undefined\",\"template\":[\"$\",\"$L5\",null,{}],\"templateStyles\":\"$undefined\",\"templateScripts\":\"$undefined\",\"notFound\":\"$undefined\",\"forbidden\":\"$undefined\",\"unauthorized\":\"$undefined\"}]]}],\"p\":false,\"v\":\"$9\"},\"c\":\"$Qa\"}]]\n0:{\"P\":null,\"c\":[\"\",\"chapter\",\"20-debugging-final-project-20261215142658\"],\"q\":\"\",\"i\":false,\"t\":{\"t\":{\"s\":\"\",\"h\":131600,\"d\":{\"r\":[\"$\",\"$1\",\"c\",{\"children\":[[[\"$\",\"link\",\"0\",{\"rel\":\"stylesheet\",\"href\":\"/_next/static/chunks/18ol4zjto7ugx.css\",\"precedence\":\"next\",\"crossOrigin\":\"$undefined\",\"nonce\":\"$undefined\"}],[\"$\",\"script\",\"script-0\",{\"src\":\"/_next/static/chunks/2vv8g_cw36x22.js\",\"async\":true,\"nonce\":\"$undefined\"}]],[\"$\",\"html\",null,{\"lang\":\"hi\",\"className\":\"x2d0LG_className\",\"children\":[[\"$\",\"body\",null,{\"className\":\"bg-white text-gray-900 min-h-screen\",\"children\":[[\"$\",\"$L3\",null,{}],[\"$\",\"$L4\",null,{\"parallelRouterKey\":\"children\",\"error\":\"$undefined\",\"errorStyles\":\"$undefined\",\"errorScripts\":\"$undefined\",\"template\":[\"$\",\"$L5\",null,{}],\"templateStyles\":\"$undefined\",\"templateScripts\":\"$undefined\",\"notFound\":[[[\"$\",\"title\",null,{\"children\":\"404: This page could not be found.\"}],[\"$\",\"div\",null,{\"style\":{\"fontFamily\":\"system-ui,\\\"Segoe UI\\\",Roboto,Helvetica,Arial,sans-serif,\\\"Apple Color Emoji\\\",\\\"Segoe UI Emoji\\\"\",\"height\":\"100vh\",\"textAlign\":\"center\",\"display\":\"flex\",\"flexDirection\":\"column\",\"alignItems\":\"center\",\"justifyContent\":\"center\"},\"children\":[\"$\",\"div\",null,{\"children\":[[\"$\",\"style\",null,{\"dangerouslySetInnerHTML\":{\"__html\":\"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}\"}}],[\"$\",\"h1\",null,{\"className\":\"next-error-h1\",\"style\":{\"display\":\"inline-block\",\"margin\":\"0 20px 0 0\",\"padding\":\"0 23px 0 0\",\"fontSize\":24,\"fontWeight\":500,\"verticalAlign\":\"top\",\"lineHeight\":\"49px\"},\"children\":404}],[\"$\",\"div\",null,{\"style\":{\"display\":\"inline-block\"},\"children\":[\"$\",\"h2\",null,{\"style\":{\"fontSize\":14,\"fontWeight\":400,\"lineHeight\":\"49px\",\"margin\":0},\"children\":\"This page could not be found.\"}]}]]}]}]],[]],\"forbidden\":\"$undefined\",\"unauthorized\":\"$undefined\"}],[\"$\",\"footer\",null,{\"className\":\"mt-16 bg-gray-900 text-gray-300\",\"children\":[[\"$\",\"div\",null,{\"className\":\"mx-auto grid max-w-6xl gap-8 px-6 py-10 md:grid-cols-3\",\"children\":[[\"$\",\"div\",null,{\"children\":[[\"$\",\"h3\",null,{\"className\":\"mb-3 text-lg font-bold text-white\",\"children\":\"निशांत सॉफ्टवेयर्स\"}],[\"$\",\"p\",null,{\"className\":\"text-sm leading-7\",\"children\":\"हिंदी में गणित, कंप्यूटर और एक्सेल सीखें।\"}]]}],[\"$\",\"div\",null,{\"children\":[[\"$\",\"h3\",null,{\"className\":\"mb-3 text-lg font-bold text-white\",\"children\":\"संपर्क\"}],[\"$\",\"ul\",null,{\"className\":\"space-y-2 text-sm\",\"children\":[[\"$\",\"li\",null,{\"children\":[\"$\",\"a\",null,{\"href\":\"tel:+919996865069\",\"className\":\"hover:text-white\",\"children\":\"9996865069\"}]}],[\"$\",\"li\",null,{\"children\":[\"$\",\"a\",null,{\"href\":\"https://wa.me/919996865069\",\"target\":\"_blank\",\"rel\":\"noopener noreferrer\",\"className\":\"hover:text-white\",\"children\":\"WhatsApp\"}]}],[\"$\",\"li\",null,{\"children\":[\"$\",\"a\",null,{\"href\":\"mailto:prasad.kamta@gmail.com\",\"className\":\"hover:text-white\",\"children\":\"prasad.kamta@gmail.com\"}]}]]}]]}],[\"$\",\"div\",null,{\"children\":[[\"$\",\"h3\",null,{\"className\":\"mb-3 text-lg font-bold text-white\",\"children\":\"पता\"}],[\"$\",\"address\",null,{\"className\":\"text-sm not-italic leading-7\",\"children\":[\"तिवारी भवन, ग्रामः गहरपुर,\",[\"$\",\"br\",null,{}],\"पोस्टः पुआरीकलां-221202,\",[\"$\",\"br\",null,{}],\"वाराणसी, उत्तर प्रदेश, भारत\"]}]]}]]}],[\"$\",\"div\",null,{\"className\":\"border-t border-gray-700 px-6 py-6 text-center text-sm\",\"children\":[[\"$\",\"$L6\",null,{}],[\"$\",\"p\",null,{\"children\":\"© 2026 निशांत सॉफ्टवेयर्स। सर्वाधिकार सुरक्षित।\"}]]}]]}]]}],[\"$\",\"$L7\",null,{\"gaId\":\"G-FKX0BH3EQ5\"}]]}]]}],\"p\":false,\"v\":null},\"c\":\"$Q8\"},\"h\":{\"r\":[\"$\",\"$1\",\"h\",{\"children\":[null,[\"$\",\"$L11\",null,{\"children\":\"$L12\"}],[\"$\",\"$L14\",null,{\"children\":[[\"$\",\"div\",null,{\"hidden\":true,\"children\":[\"$\",\"$e\",null,{\"name\":\"Next.Metadata\",\"children\":\"$L15\"}]}],null]}],[\"$\",\"meta\",null,{\"name\":\"next-size-adjust\",\"content\":\"\"}]]}],\"p\":false,\"v\":null}},\"m\":\"$undefined\",\"G\":[\"$16\",[[\"$\",\"link\",\"0\",{\"rel\":\"stylesheet\",\"href\":\"/_next/static/chunks/18ol4zjto7ugx.css\",\"precedence\":\"next\",\"crossOrigin\":\"$undefined\",\"nonce\":\"$undefined\"}]]],\"S\":true,\"r\":\"$undefined\",\"s\":\"$undefined\",\"a\":\"$undefined\",\"l\":\"$undefined\",\"p\":\"$undefined\",\"d\":\"$undefined\",\"b\":\"Flmbmg3OXvG_pCIpDefyA\"}\n17:\"/_next/static/chunks/2rj8j0b4m1rtv.js\"\n18:\"/_next/static/chunks/3-65535pun1c4.js\"\n19:I[23004,[\"$2\",\"$17\",\"$18\"],\"default\"]\n9:C\n1a:Ta433,\u003cstyle\u003e\n.c1{font-family:'Noto Sans Devanagari',Arial,sans-serif;font-size:21px;line-height:1.9;color:#1f2933;max-width:900px;margin:auto}\n.c1 h1{font-size:44px;text-align:center;color:#fff;background:linear-gradient(135deg,#1d4ed8,#7c3aed);padding:30px 16px;border-radius:18px;margin:10px 0 24px}\n.c1 h2{font-size:32px;color:#1d4ed8;border-left:10px solid #f59e0b;padding-left:14px;margin:40px 0 14px}\n.c1 h3{font-size:26px;color:#7c3aed;margin:28px 0 8px}\n.c1 .cards{display:flex;flex-wrap:wrap;gap:14px;margin:16px 0}\n.c1 .card{flex:1 1 200px;border-radius:16px;padding:16px;text-align:center;color:#fff;font-size:20px}\n.c1 .card b{display:block;font-size:34px}\n.c1 .a{background:#2563eb}.c1 .b{background:#059669}.c1 .c{background:#d97706}.c1 .d{background:#dc2626}\n.c1 .box{background:#fef3c7;border:3px dashed #f59e0b;border-radius:14px;padding:14px 18px;margin:18px 0}\n.c1 .tip{background:#dcfce7;border:3px solid #16a34a;border-radius:14px;padding:14px 18px;margin:18px 0}\n.c1 pre{background:#0f172a;color:#e2e8f0;font-size:22px;line-height:1.6;padding:18px;border-radius:14px;overflow-x:auto}\n.c1 code{background:#e0e7ff;color:#3730a3;padding:2px 8px;border-radius:6px;font-size:.95em}\n.c1 pre code{background:none;color:inherit;padding:0}\n.c1 table{width:100%;border-collapse:collapse;margin:16px 0;font-size:20px}\n.c1 th{background:#1d4ed8;color:#fff;padding:10px}\n.c1 td{border:2px solid #cbd5e1;padding:10px}\n.c1 tr:nth-child(even) td{background:#f1f5f9}\n.c1 svg{width:100%;height:auto;margin:10px 0}\n\u003c/style\u003e\n\n\u003cdiv class=\"c1\"\u003e\n\n\u003ch1\u003eअध्याय 20: Debugging, अच्छी आदतें और अंतिम प्रोजेक्ट\u003c/h1\u003e\n\n\u003cp\u003eप्रोग्रामर का आधा समय गलतियाँ ढूँढने में जाता है। यह शर्म की नहीं, काम की बात है। अच्छा प्रोग्रामर वह नहीं जो गलती नहीं करता, बल्कि वह है जो गलती \u003cb\u003eजल्दी, व्यवस्थित ढंग से\u003c/b\u003e पकड़ लेता है। इस अंतिम अध्याय में तीन चीज़ें हैं: गलतियाँ पकड़ने के औज़ार, अच्छे कोड की आदतें, और एक पूरा प्रोजेक्ट जिसमें पिछले 19 अध्यायों के विषय एक साथ आएँगे।\u003c/p\u003e\n\n\u003cdiv class=\"cards\"\u003e\n  \u003cdiv class=\"card a\"\u003e\u003cb\u003eभाग 1\u003c/b\u003eगलतियों के प्रकार\u003c/div\u003e\n  \u003cdiv class=\"card b\"\u003e\u003cb\u003eभाग 2\u003c/b\u003eऔज़ार: Warnings, Sanitizer, gdb\u003c/div\u003e\n  \u003cdiv class=\"card c\"\u003e\u003cb\u003eभाग 3\u003c/b\u003eअच्छी आदतें\u003c/div\u003e\n  \u003cdiv class=\"card d\"\u003e\u003cb\u003eभाग 4\u003c/b\u003eअंतिम प्रोजेक्ट\u003c/div\u003e\n\u003c/div\u003e\n\n\u003ch2\u003eभाग 1: गलतियाँ तीन तरह की होती हैं\u003c/h2\u003e\n\u003ctable\u003e\n\u003ctr\u003e\u003cth\u003eप्रकार\u003c/th\u003e\u003cth\u003eकब पकड़ी जाती है\u003c/th\u003e\u003cth\u003eउदाहरण\u003c/th\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003e\u003cb\u003eSyntax Error\u003c/b\u003e\u003c/td\u003e\u003ctd\u003eCompile के समय। Compiler खुद बता देता है\u003c/td\u003e\u003ctd\u003e\u003ccode\u003e;\u003c/code\u003e भूलना, \u003ccode\u003ePrintf\u003c/code\u003e लिखना\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003e\u003cb\u003eRuntime Error\u003c/b\u003e\u003c/td\u003e\u003ctd\u003eप्रोग्राम चलते समय। अक्सर Crash\u003c/td\u003e\u003ctd\u003eSegmentation Fault, शून्य से भाग, \u003ccode\u003eNULL\u003c/code\u003e Dereference\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003e\u003cb\u003eLogic Error\u003c/b\u003e\u003c/td\u003e\u003ctd\u003eपकड़ना सबसे कठिन: प्रोग्राम चलता है पर नतीजा गलत\u003c/td\u003e\u003ctd\u003e\u003ccode\u003e\u0026lt;\u003c/code\u003e की जगह \u003ccode\u003e\u0026lt;=\u003c/code\u003e, पूर्ण संख्या का भाग\u003c/td\u003e\u003c/tr\u003e\n\u003c/table\u003e\n\n\u003ch3\u003eलक्षण से कारण का अंदाज़ा\u003c/h3\u003e\n\u003ctable\u003e\n\u003ctr\u003e\u003cth\u003eलक्षण\u003c/th\u003e\u003cth\u003eसंभावित कारण\u003c/th\u003e\u003cth\u003eकौन-सा अध्याय दोहराएँ\u003c/th\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003e\u003cb\u003eSegmentation Fault\u003c/b\u003e\u003c/td\u003e\u003ctd\u003e\u003ccode\u003eNULL\u003c/code\u003e या कचरा Pointer, Array की सीमा के बाहर, बहुत गहरी Recursion\u003c/td\u003e\u003ctd\u003e9, 11, 12, 8\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003eकचरा या अजीब मान\u003c/td\u003e\u003ctd\u003eVariable को शुरुआती मान नहीं दिया\u003c/td\u003e\u003ctd\u003e3\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003eLoop कभी नहीं रुकता\u003c/td\u003e\u003ctd\u003eबदलाव (\u003ccode\u003ei++\u003c/code\u003e) भूलना, शर्त गलत\u003c/td\u003e\u003ctd\u003e6\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003eएक खाना कम या ज़्यादा\u003c/td\u003e\u003ctd\u003eOff-by-one: \u003ccode\u003e\u0026lt;\u003c/code\u003e बनाम \u003ccode\u003e\u0026lt;=\u003c/code\u003e\u003c/td\u003e\u003ctd\u003e6, 9\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003eभाग का नतीजा दशमलव के बिना\u003c/td\u003e\u003ctd\u003eदोनों संख्याएँ \u003ccode\u003eint\u003c/code\u003e\u003c/td\u003e\u003ctd\u003e4\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003eString का अंत में कचरा\u003c/td\u003e\u003ctd\u003e\u003ccode\u003e'\\0'\u003c/code\u003e के लिए जगह नहीं छोड़ी\u003c/td\u003e\u003ctd\u003e10\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003eप्रोग्राम बड़ा होता जाता है (Memory बढ़ती है)\u003c/td\u003e\u003ctd\u003e\u003ccode\u003efree\u003c/code\u003e भूलना\u003c/td\u003e\u003ctd\u003e12\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003eFunction में बदला मान बाहर नहीं दिखा\u003c/td\u003e\u003ctd\u003ePass by Value, Pointer नहीं भेजा\u003c/td\u003e\u003ctd\u003e7, 11\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003eif में सब कुछ सच दिखता है\u003c/td\u003e\u003ctd\u003e\u003ccode\u003e=\u003c/code\u003e और \u003ccode\u003e==\u003c/code\u003e का भ्रम\u003c/td\u003e\u003ctd\u003e4, 5\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003eफ़ाइल का पुराना डेटा ग़ायब\u003c/td\u003e\u003ctd\u003e\u003ccode\u003e\"w\"\u003c/code\u003e से खोला\u003c/td\u003e\u003ctd\u003e15\u003c/td\u003e\u003c/tr\u003e\n\u003c/table\u003e\n\n\u003ch2\u003eभाग 2: औज़ार\u003c/h2\u003e\n\n\u003csvg viewBox=\"0 0 880 250\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Arial,sans-serif\"\u003e\n  \u003cdefs\u003e\u003cmarker id=\"ar20\" markerWidth=\"10\" markerHeight=\"10\" refX=\"8\" refY=\"5\" orient=\"auto\"\u003e\u003cpath d=\"M0,0 L10,5 L0,10 z\" fill=\"#334155\"/\u003e\u003c/marker\u003e\u003c/defs\u003e\n  \u003crect x=\"10\" y=\"50\" width=\"150\" height=\"80\" rx=\"14\" fill=\"#2563eb\"/\u003e\u003ctext x=\"85\" y=\"97\" font-size=\"21\" fill=\"#fff\" text-anchor=\"middle\" font-weight=\"bold\"\u003eकोड लिखो\u003c/text\u003e\n  \u003cline x1=\"162\" y1=\"90\" x2=\"198\" y2=\"90\" stroke=\"#334155\" stroke-width=\"4\" marker-end=\"url(#ar20)\"/\u003e\n  \u003crect x=\"200\" y=\"50\" width=\"170\" height=\"80\" rx=\"14\" fill=\"#d97706\"/\u003e\u003ctext x=\"285\" y=\"82\" font-size=\"19\" fill=\"#fff\" text-anchor=\"middle\" font-weight=\"bold\"\u003eWarnings के साथ\u003c/text\u003e\u003ctext x=\"285\" y=\"108\" font-size=\"19\" fill=\"#fff\" text-anchor=\"middle\" font-weight=\"bold\"\u003eCompile\u003c/text\u003e\n  \u003cline x1=\"372\" y1=\"90\" x2=\"408\" y2=\"90\" stroke=\"#334155\" stroke-width=\"4\" marker-end=\"url(#ar20)\"/\u003e\n  \u003crect x=\"410\" y=\"50\" width=\"150\" height=\"80\" rx=\"14\" fill=\"#059669\"/\u003e\u003ctext x=\"485\" y=\"97\" font-size=\"21\" fill=\"#fff\" text-anchor=\"middle\" font-weight=\"bold\"\u003eचलाओ, जाँचो\u003c/text\u003e\n  \u003cline x1=\"562\" y1=\"90\" x2=\"598\" y2=\"90\" stroke=\"#334155\" stroke-width=\"4\" marker-end=\"url(#ar20)\"/\u003e\n  \u003crect x=\"600\" y=\"50\" width=\"130\" height=\"80\" rx=\"14\" fill=\"#7c3aed\"/\u003e\u003ctext x=\"665\" y=\"85\" font-size=\"20\" fill=\"#fff\" text-anchor=\"middle\" font-weight=\"bold\"\u003eगड़बड़?\u003c/text\u003e\u003ctext x=\"665\" y=\"110\" font-size=\"17\" fill=\"#fff\" text-anchor=\"middle\"\u003eसिकुड़ाओ\u003c/text\u003e\n  \u003cline x1=\"732\" y1=\"90\" x2=\"768\" y2=\"90\" stroke=\"#334155\" stroke-width=\"4\" marker-end=\"url(#ar20)\"/\u003e\n  \u003crect x=\"770\" y=\"50\" width=\"100\" height=\"80\" rx=\"14\" fill=\"#dc2626\"/\u003e\u003ctext x=\"820\" y=\"97\" font-size=\"20\" fill=\"#fff\" text-anchor=\"middle\" font-weight=\"bold\"\u003eसुधारो\u003c/text\u003e\n  \u003cpath d=\"M820 132 Q 820 200 440 200 Q 85 200 85 134\" fill=\"none\" stroke=\"#334155\" stroke-width=\"4\" marker-end=\"url(#ar20)\"/\u003e\n  \u003ctext x=\"440\" y=\"235\" font-size=\"20\" fill=\"#475569\" text-anchor=\"middle\"\u003eहर बार छोटे कदम: एक बदलाव, फिर जाँच\u003c/text\u003e\n\u003c/svg\u003e\n\n\u003ch3\u003eऔज़ार 1: Compiler की चेतावनियाँ\u003c/h3\u003e\n\u003cp\u003eCompiler वे गलतियाँ भी बता सकता है जो Compile तो हो जाती हैं पर संदिग्ध हैं। आदत बना लीजिए कि हमेशा चेतावनियाँ चालू रखकर Compile करें:\u003c/p\u003e\n\u003cpre\u003e\u003ccode\u003egcc -std=c17 -Wall -Wextra -g prog.c -o prog\u003c/code\u003e\u003c/pre\u003e\n\u003ctable\u003e\n\u003ctr\u003e\u003cth\u003eFlag\u003c/th\u003e\u003cth\u003eकाम\u003c/th\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003e\u003ccode\u003e-std=c17\u003c/code\u003e\u003c/td\u003e\u003ctd\u003eC17 मानक के नियम लागू (नया Compiler हो तो \u003ccode\u003e-std=c2x\u003c/code\u003e या \u003ccode\u003e-std=c23\u003c/code\u003e भी चलता है)\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003e\u003ccode\u003e-Wall\u003c/code\u003e\u003c/td\u003e\u003ctd\u003eज़्यादातर आम चेतावनियाँ चालू\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003e\u003ccode\u003e-Wextra\u003c/code\u003e\u003c/td\u003e\u003ctd\u003eकुछ और चेतावनियाँ\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003e\u003ccode\u003e-g\u003c/code\u003e\u003c/td\u003e\u003ctd\u003eDebugger के लिए पंक्तियों की जानकारी साथ रखो\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003e\u003ccode\u003e-Werror\u003c/code\u003e\u003c/td\u003e\u003ctd\u003eचेतावनी को भी Error मानो (सख़्त मोड)\u003c/td\u003e\u003c/tr\u003e\n\u003c/table\u003e\n\u003cdiv class=\"tip\"\u003e✅ \u003cb\u003eनियम:\u003c/b\u003e चेतावनी को कभी अनदेखा मत कीजिए। \"Unused variable\", \"format specifier mismatch\", \"may be used uninitialized\" जैसी हर चेतावनी के पीछे अक्सर असली गलती छिपी होती है।\u003c/div\u003e\n\n\u003ch3\u003eऔज़ार 2: printf से जाँच\u003c/h3\u003e\n\u003cp\u003eसबसे सरल और हर जगह चलने वाला तरीक़ा। संदिग्ध जगह के आसपास Variables छपवाइए।\u003c/p\u003e\n\u003cpre\u003e\u003ccode\u003efprintf(stderr, \"DEBUG: i=%d, sum=%d, n=%d\\n\", i, sum, n);\u003c/code\u003e\u003c/pre\u003e\n\u003cp\u003e\u003ccode\u003estderr\u003c/code\u003e पर छापना अच्छा है, क्योंकि वह प्रोग्राम के असली Output से अलग रहता है। अध्याय 14 का \u003ccode\u003eDEBUG\u003c/code\u003e Macro इसमें काम आता है, ताकि जाँच की पंक्तियाँ एक Flag से बंद हो सकें।\u003c/p\u003e\n\n\u003ch3\u003eऔज़ार 3: assert\u003c/h3\u003e\n\u003cpre\u003e\u003ccode\u003e#include \u0026lt;assert.h\u0026gt;\n\nassert(n \u0026gt; 0);\nassert(p != NULL);\u003c/code\u003e\u003c/pre\u003e\n\u003cp\u003eजो बात हमेशा सच होनी चाहिए, उसे लिख दीजिए। झूठ निकली तो प्रोग्राम फ़ाइल और पंक्ति बताकर रुक जाएगा, यानी गलती पैदा होने की जगह पर ही पकड़ में आएगी, बहुत आगे जाकर Crash होने से पहले।\u003c/p\u003e\n\n\u003ch3\u003eऔज़ार 4: Sanitizers: मेमोरी की गलतियों के लिए\u003c/h3\u003e\n\u003cp\u003eArray की सीमा के बाहर लिखना, \u003ccode\u003efree\u003c/code\u003e के बाद पढ़ना, Overflow: ये गलतियाँ अक्सर चुपचाप चलती रहती हैं। GCC और Clang के Sanitizers इन्हें चलते समय पकड़कर साफ़ संदेश देते हैं।\u003c/p\u003e\n\u003cpre\u003e\u003ccode\u003egcc -std=c17 -Wall -Wextra -g -fsanitize=address,undefined prog.c -o prog\u003c/code\u003e\u003c/pre\u003e\n\u003ctable\u003e\n\u003ctr\u003e\u003cth\u003eSanitizer\u003c/th\u003e\u003cth\u003eक्या पकड़ता है\u003c/th\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003e\u003ccode\u003eaddress\u003c/code\u003e (ASan)\u003c/td\u003e\u003ctd\u003eArray/Heap की सीमा के बाहर पहुँच, \u003ccode\u003efree\u003c/code\u003e के बाद इस्तेमाल, दोहरा \u003ccode\u003efree\u003c/code\u003e, Memory Leak (Linux पर)\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003e\u003ccode\u003eundefined\u003c/code\u003e (UBSan)\u003c/td\u003e\u003ctd\u003eSigned संख्या का Overflow, शून्य से भाग, गलत Shift, \u003ccode\u003eNULL\u003c/code\u003e Dereference\u003c/td\u003e\u003c/tr\u003e\n\u003c/table\u003e\n\n\u003cp\u003eइस छोटे प्रोग्राम पर इसे आज़माइए (इसमें जानबूझकर गलती है):\u003c/p\u003e\n\u003cpre\u003e\u003ccode\u003e#include \u0026lt;stdio.h\u0026gt;\n#include \u0026lt;stdlib.h\u0026gt;\n\nint main(void)\n{\n    int *a = malloc(5 * sizeof *a);\n    if (a == NULL) return 1;\n\n    for (int i = 0; i \u0026lt;= 5; i++)      // i \u0026lt;= 5 : छठा खाना नहीं है!\n        a[i] = i * i;\n\n    printf(\"%d\\n\", a[2]);\n    free(a);\n    return 0;\n}\u003c/code\u003e\u003c/pre\u003e\n\u003cp\u003eASan चलने पर \"heap-buffer-overflow\" की रिपोर्ट देगा और पंक्ति संख्या भी बताएगा। बिना Sanitizer के यही प्रोग्राम शायद ठीक चलता दिखे, पर भीतर मेमोरी बिगड़ चुकी होगी।\u003c/p\u003e\n\n\u003ch3\u003eऔज़ार 5: Valgrind (Linux)\u003c/h3\u003e\n\u003cpre\u003e\u003ccode\u003evalgrind --leak-check=full ./prog\u003c/code\u003e\u003c/pre\u003e\n\u003cp\u003eMemory Leak और गलत मेमोरी पहुँच पकड़ता है। प्रोग्राम को \u003ccode\u003e-g\u003c/code\u003e के साथ Compile कीजिए ताकि पंक्ति संख्याएँ दिखें। यह धीमा है, पर Sanitizer न चले तो अच्छा विकल्प है।\u003c/p\u003e\n\n\u003ch3\u003eऔज़ार 6: gdb Debugger\u003c/h3\u003e\n\u003cp\u003eDebugger प्रोग्राम को पंक्ति-दर-पंक्ति चलाने देता है और हर रुकाव पर Variables दिखाता है।\u003c/p\u003e\n\u003cpre\u003e\u003ccode\u003egcc -g -std=c17 prog.c -o prog\ngdb ./prog\u003c/code\u003e\u003c/pre\u003e\n\u003ctable\u003e\n\u003ctr\u003e\u003cth\u003egdb का आदेश\u003c/th\u003e\u003cth\u003eकाम\u003c/th\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003e\u003ccode\u003ebreak main\u003c/code\u003e या \u003ccode\u003ebreak 25\u003c/code\u003e\u003c/td\u003e\u003ctd\u003eFunction या पंक्ति 25 पर रुकने का निशान (Breakpoint) लगाओ\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003e\u003ccode\u003erun\u003c/code\u003e\u003c/td\u003e\u003ctd\u003eप्रोग्राम चलाओ\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003e\u003ccode\u003enext\u003c/code\u003e (या \u003ccode\u003en\u003c/code\u003e)\u003c/td\u003e\u003ctd\u003eअगली ��ंक्ति चलाओ (Function के भीतर न जाओ)\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003e\u003ccode\u003estep\u003c/code\u003e (या \u003ccode\u003es\u003c/code\u003e)\u003c/td\u003e\u003ctd\u003eअगली पंक्ति चलाओ (Function में घुसो)\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003e\u003ccode\u003eprint x\u003c/code\u003e (या \u003ccode\u003ep x\u003c/code\u003e)\u003c/td\u003e\u003ctd\u003eVariable \u003ccode\u003ex\u003c/code\u003e का मान दिखाओ\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003e\u003ccode\u003eprint arr[2]\u003c/code\u003e, \u003ccode\u003eprint *p\u003c/code\u003e\u003c/td\u003e\u003ctd\u003eArray का खाना, Pointer का मान\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003e\u003ccode\u003ebacktrace\u003c/code\u003e (या \u003ccode\u003ebt\u003c/code\u003e)\u003c/td\u003e\u003ctd\u003eFunction Calls का Stack दिखाओ (Crash कहाँ से आया)\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003e\u003ccode\u003econtinue\u003c/code\u003e (या \u003ccode\u003ec\u003c/code\u003e)\u003c/td\u003e\u003ctd\u003eअगले Breakpoint तक चलाओ\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003e\u003ccode\u003ewatch x\u003c/code\u003e\u003c/td\u003e\u003ctd\u003e\u003ccode\u003ex\u003c/code\u003e बदलते ही रुको\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003e\u003ccode\u003equit\u003c/code\u003e (या \u003ccode\u003eq\u003c/code\u003e)\u003c/td\u003e\u003ctd\u003eबाहर निकलो\u003c/td\u003e\u003c/tr\u003e\n\u003c/table\u003e\n\u003cdiv class=\"box\"\u003e💡 \u003cb\u003eSegmentation Fault पर सबसे पहला कदम:\u003c/b\u003e \u003ccode\u003egdb ./prog\u003c/code\u003e में \u003ccode\u003erun\u003c/code\u003e कीजिए। Crash होते ही gdb रुककर पंक्ति दिखा देगा। फिर \u003ccode\u003ebt\u003c/code\u003e से देखिए कि वहाँ तक कौन-कौन से Functions से होकर पहुँचे।\u003c/div\u003e\n\n\u003ch3\u003eगलती ढूँढने का तरीक़ा: वैज्ञानिक की तरह\u003c/h3\u003e\n\u003cdiv class=\"cards\"\u003e\n  \u003cdiv class=\"card a\"\u003e\u003cb\u003e1. दोहराओ\u003c/b\u003eगलती को पक्का दोहराना सीखो\u003c/div\u003e\n  \u003cdiv class=\"card b\"\u003e\u003cb\u003e2. सिकुड़ाओ\u003c/b\u003eकोड घटाओ जब तक छोटा नमूना बचे\u003c/div\u003e\n  \u003cdiv class=\"card c\"\u003e\u003cb\u003e3. अनुमान\u003c/b\u003e\"मुझे लगता है कारण यह है\"\u003c/div\u003e\n  \u003cdiv class=\"card d\"\u003e\u003cb\u003e4. जाँचो\u003c/b\u003eprintf या gdb से अनुमान परखो\u003c/div\u003e\n\u003c/div\u003e\n\u003cdiv class=\"tip\"\u003e✅ एक बार में \u003cb\u003eएक\u003c/b\u003e बदलाव कीजिए, फिर जाँचिए। एक साथ कई बदलाव करेंगे तो पता नहीं चलेगा कि किसने ठीक किया या किसने बिगाड़ा। और जब अटक जाएँ तो अपनी समस्या किसी को ज़ोर से समझाइए (या खिलौने को ही)। अक्सर समझाते-समझाते गलती खुद दिख जाती है।\u003c/div\u003e\n\n\u003ch2\u003eभाग 3: अच्छे कोड की आदतें\u003c/h2\u003e\n\n\u003ctable\u003e\n\u003ctr\u003e\u003cth\u003eआदत\u003c/th\u003e\u003cth\u003eक्यों\u003c/th\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003eVariable और Function के अर्थपूर्ण नाम (\u003ccode\u003etotalMarks\u003c/code\u003e, \u003ccode\u003efindStudent\u003c/code\u003e)\u003c/td\u003e\u003ctd\u003eकोड खुद अपना हाल बताता है। \u003ccode\u003ex\u003c/code\u003e, \u003ccode\u003etmp2\u003c/code\u003e से बचिए\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003eहर Variable को शुरुआती मान\u003c/td\u003e\u003ctd\u003eकचरा मान की गलतियाँ ख़त्म\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003eMagic Number की जगह नाम (\u003ccode\u003e#define MAX 100\u003c/code\u003e या \u003ccode\u003eenum\u003c/code\u003e)\u003c/td\u003e\u003ctd\u003eबदलना आसान, पढ़ना आसान\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003eहर Function एक ही काम करे, छोटा रहे\u003c/td\u003e\u003ctd\u003eजाँचना और दोबारा इस्तेमाल करना आसान\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003e\u003ccode\u003eif\u003c/code\u003e, \u003ccode\u003efor\u003c/code\u003e में हमेशा \u003ccode\u003e{ }\u003c/code\u003e लगाइए, एक पंक्ति हो तब भी\u003c/td\u003e\u003ctd\u003eबाद में पंक्ति जोड़ने पर टूटता नहीं\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003e\u003ccode\u003efopen\u003c/code\u003e, \u003ccode\u003emalloc\u003c/code\u003e, \u003ccode\u003escanf\u003c/code\u003e के लौटे मान जाँचिए\u003c/td\u003e\u003ctd\u003eअसफलता चुपचाप आगे नहीं बढ़ती\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003eबदलाव न करने वाले Parameter पर \u003ccode\u003econst\u003c/code\u003e\u003c/td\u003e\u003ctd\u003eगलती से बदलाव पर Compiler टोकेगा\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003eArray के आकार और खानों की संख्या के लिए \u003ccode\u003esize_t\u003c/code\u003e\u003c/td\u003e\u003ctd\u003eनाप के लिए सही Type\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003eArray/String पर काम से पहले सीमा की जाँच\u003c/td\u003e\u003ctd\u003eBuffer Overflow से बचाव\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003e\u003ccode\u003emalloc\u003c/code\u003e / \u003ccode\u003efree\u003c/code\u003e जोड़ी में सोचिए\u003c/td\u003e\u003ctd\u003eMemory Leak नहीं\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003eComment यह बताए कि \u003cb\u003eक्यों\u003c/b\u003e, यह नहीं कि \u003cb\u003eक्या\u003c/b\u003e\u003c/td\u003e\u003ctd\u003e\u003ccode\u003ei++; // i बढ़ाओ\u003c/code\u003e बेकार है\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003eGlobal Variables कम से कम\u003c/td\u003e\u003ctd\u003eगलती ढूँढना आसान\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003eअसुरक्षित Functions से बचाव: \u003ccode\u003egets\u003c/code\u003e, बिना सीमा का \u003ccode\u003escanf(\"%s\")\u003c/code\u003e, \u003ccode\u003estrcpy\u003c/code\u003e बिना जगह की जाँच के\u003c/td\u003e\u003ctd\u003eSecurity की सबसे आम कमज़ोरियाँ यहीं से आती हैं\u003c/td\u003e\u003c/tr\u003e\n\u003c/table\u003e\n\n\u003ch3\u003eकोड की बनावट\u003c/h3\u003e\n\u003cpre\u003e\u003ccode\u003e/* अच्छा */\nfor (int i = 0; i \u0026lt; n; i++)\n{\n    if (a[i] \u0026lt; 0)\n    {\n        count++;\n    }\n}\n\n/* ख़तरनाक: बाद में दूसरी पंक्ति जोड़ने पर खेल बिगड़ेगा */\nif (x \u0026gt; 0)\n    printf(\"dhanatmak\\n\");\u003c/code\u003e\u003c/pre\u003e\n\n\u003ch3\u003eनए मानक (C23) में क्या नया है, एक झलक\u003c/h3\u003e\n\u003cp\u003eC का मानक समय के साथ बदलता है। C23 (आधिकारिक नाम ISO/IEC 9899:2024) की कुछ बातें, जो आपके Compiler के संस्करण पर निर्भर करेंगी:\u003c/p\u003e\n\u003ctable\u003e\n\u003ctr\u003e\u003cth\u003eसुविधा\u003c/th\u003e\u003cth\u003eक्या है\u003c/th\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003e\u003ccode\u003ebool\u003c/code\u003e, \u003ccode\u003etrue\u003c/code\u003e, \u003ccode\u003efalse\u003c/code\u003e\u003c/td\u003e\u003ctd\u003eअब Keywords हैं (पहले \u003ccode\u003estdbool.h\u003c/code\u003e चाहिए था)\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003e\u003ccode\u003enullptr\u003c/code\u003e\u003c/td\u003e\u003ctd\u003e\u003ccode\u003eNULL\u003c/code\u003e का सुरक्षित विकल्प\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003eBinary Literal \u003ccode\u003e0b1010\u003c/code\u003e\u003c/td\u003e\u003ctd\u003eसीधे बाइनरी संख्या लिखना\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003eDigit Separator \u003ccode\u003e1'000'000\u003c/code\u003e\u003c/td\u003e\u003ctd\u003eबड़ी संख्या पढ़ने में आसान\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003e\u003ccode\u003e#embed\u003c/code\u003e\u003c/td\u003e\u003ctd\u003eफ़ाइल को सीधे Array में जोड़ना\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003e\u003ccode\u003econstexpr\u003c/code\u003e\u003c/td\u003e\u003ctd\u003eCompile के समय तय होने वाले स्थिरांक\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003eखाली \u003ccode\u003e{}\u003c/code\u003e से Initialization\u003c/td\u003e\u003ctd\u003eसबको शून्य करना\u003c/td\u003e\u003c/tr\u003e\n\u003c/table\u003e\n\u003cp\u003eअपने Compiler पर \u003ccode\u003e-std=c2x\u003c/code\u003e (या नए संस्करण पर \u003ccode\u003e-std=c23\u003c/code\u003e) से आज़माकर देखिए कि क्या चलता है। पुराने Compilers में ये नहीं होंगे, इसलिए कक्षा के कोड में सबको एक ही संस्करण पर रखना अच्छा है।\u003c/p\u003e\n\n\u003ch2\u003eभाग 4: अंतिम प्रोजेक्ट: संपर्क-पुस्तिका (Contact Book)\u003c/h2\u003e\n\n\u003cp\u003eइस प्रोजेक्ट में पिछले अध्यायों की लगभग हर बात आएगी:\u003c/p\u003e\n\u003ctable\u003e\n\u003ctr\u003e\u003cth\u003eविषय\u003c/th\u003e\u003cth\u003eकहाँ आएगा\u003c/th\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003eStructures (अध्याय 13)\u003c/td\u003e\u003ctd\u003e\u003ccode\u003eContact\u003c/code\u003e और \u003ccode\u003eBook\u003c/code\u003e\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003eDynamic Memory: \u003ccode\u003emalloc\u003c/code\u003e/\u003ccode\u003erealloc\u003c/code\u003e/\u003ccode\u003efree\u003c/code\u003e (अध्याय 12)\u003c/td\u003e\u003ctd\u003eबढ़ने वाली सूची\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003eStrings: \u003ccode\u003estrcmp\u003c/code\u003e, \u003ccode\u003esnprintf\u003c/code\u003e (अध्याय 10)\u003c/td\u003e\u003ctd\u003eनाम और फ़ोन\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003ePointers और Function में Structure का पता (अध्याय 11)\u003c/td\u003e\u003ctd\u003eहर \u003ccode\u003ebook_*\u003c/code\u003e Function\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003eSorting: \u003ccode\u003eqsort\u003c/code\u003e और Callback (अध्याय 16, 19)\u003c/td\u003e\u003ctd\u003eनाम के क्रम में लगाना\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003eFile Handling (अध्याय 15)\u003c/td\u003e\u003ctd\u003eसहेजना और वापस पढ़ना\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003eHeader और कई फ़ाइलें, Include Guard (अध्याय 14)\u003c/td\u003e\u003ctd\u003eतीन फ़ाइलों का प्रोजेक्ट\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003eLoop, \u003ccode\u003eswitch\u003c/code\u003e, \u003ccode\u003eif\u003c/code\u003e (अध्याय 5, 6)\u003c/td\u003e\u003ctd\u003eमेन्यू\u003c/td\u003e\u003c/tr\u003e\n\u003c/table\u003e\n\n\u003csvg viewBox=\"0 0 880 250\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Arial,sans-serif\"\u003e\n  \u003cdefs\u003e\u003cmarker id=\"ar20b\" markerWidth=\"10\" markerHeight=\"10\" refX=\"8\" refY=\"5\" orient=\"auto\"\u003e\u003cpath d=\"M0,0 L10,5 L0,10 z\" fill=\"#334155\"/\u003e\u003c/marker\u003e\u003c/defs\u003e\n  \u003crect x=\"290\" y=\"15\" width=\"300\" height=\"70\" rx=\"14\" fill=\"#2563eb\"/\u003e\n  \u003ctext x=\"440\" y=\"46\" font-size=\"24\" fill=\"#fff\" text-anchor=\"middle\" font-weight=\"bold\"\u003emain.c\u003c/text\u003e\n  \u003ctext x=\"440\" y=\"72\" font-size=\"18\" fill=\"#fff\" text-anchor=\"middle\"\u003eमेन्यू और उपयोगकर्ता से बातचीत\u003c/text\u003e\n  \u003cline x1=\"380\" y1=\"87\" x2=\"230\" y2=\"138\" stroke=\"#334155\" stroke-width=\"4\" marker-end=\"url(#ar20b)\"/\u003e\n  \u003cline x1=\"500\" y1=\"87\" x2=\"650\" y2=\"138\" stroke=\"#334155\" stroke-width=\"4\" marker-end=\"url(#ar20b)\"/\u003e\n  \u003crect x=\"60\" y=\"140\" width=\"320\" height=\"80\" rx=\"14\" fill=\"#d97706\"/\u003e\n  \u003ctext x=\"220\" y=\"172\" font-size=\"22\" fill=\"#fff\" text-anchor=\"middle\" font-weight=\"bold\"\u003econtact.h\u003c/text\u003e\n  \u003ctext x=\"220\" y=\"200\" font-size=\"18\" fill=\"#fff\" text-anchor=\"middle\"\u003eघोषणाएँ: Structures, Prototypes\u003c/text\u003e\n  \u003crect x=\"500\" y=\"140\" width=\"320\" height=\"80\" rx=\"14\" fill=\"#059669\"/\u003e\n  \u003ctext x=\"660\" y=\"172\" font-size=\"22\" fill=\"#fff\" text-anchor=\"middle\" font-weight=\"bold\"\u003econtact.c\u003c/text\u003e\n  \u003ctext x=\"660\" y=\"200\" font-size=\"18\" fill=\"#fff\" text-anchor=\"middle\"\u003eअसली काम: जोड़ना, हटाना, सहेजना\u003c/text\u003e\n  \u003cline x1=\"500\" y1=\"180\" x2=\"385\" y2=\"180\" stroke=\"#334155\" stroke-width=\"4\" marker-end=\"url(#ar20b)\"/\u003e\n  \u003ctext x=\"440\" y=\"170\" font-size=\"15\" fill=\"#475569\" text-anchor=\"middle\"\u003einclude\u003c/text\u003e\n\u003c/svg\u003e\n\n\u003ch3\u003eफ़ाइल 1: contact.h\u003c/h3\u003e\n\u003cpre\u003e\u003ccode\u003e/* contact.h */\n#ifndef CONTACT_H\n#define CONTACT_H\n\n#include \u0026lt;stddef.h\u0026gt;\n\n#define NAME_LEN   40\n#define PHONE_LEN  16\n\ntypedef struct\n{\n    char name[NAME_LEN];\n    char phone[PHONE_LEN];\n} Contact;\n\ntypedef struct\n{\n    Contact *items;      // Heap में बढ़ने वाला Array\n    size_t   count;      // अभी कितने संपर्क\n    size_t   cap;        // कितनी जगह मिली हुई है\n} Book;\n\nvoid            book_init(Book *b);\nvoid            book_free(Book *b);\nint             book_add(Book *b, const char *name, const char *phone);\nint             book_remove(Book *b, const char *name);\nconst Contact  *book_find(const Book *b, const char *name);\nvoid            book_sort(Book *b);\nvoid            book_print(const Book *b);\nint             book_save(const Book *b, const char *path);\nint             book_load(Book *b, const char *path);\n\n#endif\u003c/code\u003e\u003c/pre\u003e\n\n\u003ch3\u003eफ़ाइल 2: contact.c\u003c/h3\u003e\n\u003cpre\u003e\u003ccode\u003e/* contact.c */\n#include \u0026lt;stdio.h\u0026gt;\n#include \u0026lt;stdlib.h\u0026gt;\n#include \u0026lt;string.h\u0026gt;\n#include \"contact.h\"\n\n#define MAX_CONTACTS 1000000      // फ़ाइल से पढ़ते समय सुरक्षा की सीमा\n\nvoid book_init(Book *b)\n{\n    b-\u0026gt;items = NULL;\n    b-\u0026gt;count = 0;\n    b-\u0026gt;cap   = 0;\n}\n\nvoid book_free(Book *b)\n{\n    free(b-\u0026gt;items);\n    book_init(b);\n}\n\n/* जगह कम हो तो दोगुनी करो */\nstatic int grow(Book *b)\n{\n    if (b-\u0026gt;count \u0026lt; b-\u0026gt;cap) return 1;\n\n    size_t newCap = (b-\u0026gt;cap == 0) ? 4 : b-\u0026gt;cap * 2;\n    Contact *tmp = realloc(b-\u0026gt;items, newCap * sizeof *tmp);\n    if (tmp == NULL) return 0;          // पुराना b-\u0026gt;items अभी भी सुरक्षित है\n\n    b-\u0026gt;items = tmp;\n    b-\u0026gt;cap   = newCap;\n    return 1;\n}\n\nint book_add(Book *b, const char *name, const char *phone)\n{\n    if (!grow(b)) return 0;\n\n    Contact *c = \u0026amp;b-\u0026gt;items[b-\u0026gt;count];\n    snprintf(c-\u0026gt;name,  sizeof c-\u0026gt;name,  \"%s\", name);    // ज़्यादा लंबा हो तो कट जाएगा\n    snprintf(c-\u0026gt;phone, sizeof c-\u0026gt;phone, \"%s\", phone);\n    b-\u0026gt;count++;\n    return 1;\n}\n\nint book_remove(Book *b, const char *name)\n{\n    for (size_t i = 0; i \u0026lt; b-\u0026gt;count; i++)\n    {\n        if (strcmp(b-\u0026gt;items[i].name, name) == 0)\n        {\n            /* आगे के सारे संपर्क एक जगह पीछे खिसकाओ */\n            memmove(\u0026amp;b-\u0026gt;items[i], \u0026amp;b-\u0026gt;items[i + 1],\n                    (b-\u0026gt;count - i - 1) * sizeof b-\u0026gt;items[0]);\n            b-\u0026gt;count--;\n            return 1;\n        }\n    }\n    return 0;\n}\n\nconst Contact *book_find(const Book *b, const char *name)\n{\n    for (size_t i = 0; i \u0026lt; b-\u0026gt;count; i++)\n        if (strcmp(b-\u0026gt;items[i].name, name) == 0)\n            return \u0026amp;b-\u0026gt;items[i];\n    return NULL;\n}\n\nstatic int cmpContact(const void *p, const void *q)     // Callback (अध्याय 19)\n{\n    const Contact *a = p, *c = q;\n    return strcmp(a-\u0026gt;name, c-\u0026gt;name);\n}\n\nvoid book_sort(Book *b)\n{\n    if (b-\u0026gt;count \u0026gt; 1)\n        qsort(b-\u0026gt;items, b-\u0026gt;count, sizeof b-\u0026gt;items[0], cmpContact);\n}\n\nvoid book_print(const Book *b)\n{\n    if (b-\u0026gt;count == 0)\n    {\n        printf(\"(koi sampark nahi)\\n\");\n        return;\n    }\n    for (size_t i = 0; i \u0026lt; b-\u0026gt;count; i++)\n        printf(\"%2zu. %-20s %s\\n\", i + 1, b-\u0026gt;items[i].name, b-\u0026gt;items[i].phone);\n}\n\nint book_save(const Book *b, const char *path)\n{\n    FILE *fp = fopen(path, \"wb\");\n    if (fp == NULL) return 0;\n\n    int ok = (fwrite(\u0026amp;b-\u0026gt;count, sizeof b-\u0026gt;count, 1, fp) == 1);\n    if (ok \u0026amp;\u0026amp; b-\u0026gt;count \u0026gt; 0)\n        ok = (fwrite(b-\u0026gt;items, sizeof b-\u0026gt;items[0], b-\u0026gt;count, fp) == b-\u0026gt;count);\n\n    if (fclose(fp) != 0) ok = 0;\n    return ok;\n}\n\nint book_load(Book *b, const char *path)\n{\n    FILE *fp = fopen(path, \"rb\");\n    if (fp == NULL) return 0;                 // पहली बार फ़ाइल न हो तो यह सामान्य है\n\n    size_t n;\n    if (fread(\u0026amp;n, sizeof n, 1, fp) != 1 || n \u0026gt; MAX_CONTACTS)\n    {\n        fclose(fp);\n        return 0;\n    }\n\n    Contact *tmp = NULL;\n    if (n \u0026gt; 0)\n    {\n        tmp = malloc(n * sizeof *tmp);\n        if (tmp == NULL) { fclose(fp); return 0; }\n\n        if (fread(tmp, sizeof *tmp, n, fp) != n)\n        {\n            free(tmp);\n            fclose(fp);\n            return 0;\n        }\n    }\n    fclose(fp);\n\n    free(b-\u0026gt;items);                           // पुरानी सूची की जगह लौटाओ\n    b-\u0026gt;items = tmp;\n    b-\u0026gt;count = n;\n    b-\u0026gt;cap   = n;\n    return 1;\n}\u003c/code\u003e\u003c/pre\u003e\n\n\u003ch3\u003eफ़ाइल 3: main.c\u003c/h3\u003e\n\u003cpre\u003e\u003ccode\u003e/* main.c */\n#include \u0026lt;stdio.h\u0026gt;\n#include \u0026lt;stdlib.h\u0026gt;\n#include \u0026lt;string.h\u0026gt;\n#include \"contact.h\"\n\n#define DATA_FILE \"contacts.dat\"\n\n/* पूरी पंक्ति पढ़ना, अंत का \\n हटाना। EOF पर 0 लौटाता है */\nstatic int readLine(const char *prompt, char *buf, size_t n)\n{\n    printf(\"%s\", prompt);\n    if (fgets(buf, (int)n, stdin) == NULL) return 0;\n    buf[strcspn(buf, \"\\n\")] = '\\0';\n    return 1;\n}\n\nstatic void showMenu(void)\n{\n    printf(\"\\n=== Sampark Pustika ===\\n\");\n    printf(\"1. Sampark jodein\\n\");\n    printf(\"2. Sab dekhein\\n\");\n    printf(\"3. Naam se khojein\\n\");\n    printf(\"4. Sampark hatayein\\n\");\n    printf(\"5. Naam ke kram me lagayein\\n\");\n    printf(\"0. Save karke band karein\\n\");\n}\n\nint main(void)\n{\n    Book book;\n    book_init(\u0026amp;book);\n\n    if (book_load(\u0026amp;book, DATA_FILE))\n        printf(\"%zu sampark load hue\\n\", book.count);\n\n    char line[80], name[80], phone[80];\n\n    for (;;)\n    {\n        showMenu();\n        if (!readLine(\"Choice: \", line, sizeof line)) break;\n\n        char *end;\n        long choice = strtol(line, \u0026amp;end, 10);\n        if (end == line)\n        {\n            printf(\"Kripya ek sankhya likhiye\\n\");\n            continue;\n        }\n        if (choice == 0) break;\n\n        switch (choice)\n        {\n            case 1:\n                if (!readLine(\"Naam: \", name, sizeof name))   break;\n                if (!readLine(\"Phone: \", phone, sizeof phone)) break;\n                if (name[0] == '\\0')\n                    printf(\"Naam khali nahi ho sakta\\n\");\n                else if (book_find(\u0026amp;book, name) != NULL)\n                    printf(\"Yeh naam pehle se hai\\n\");\n                else if (book_add(\u0026amp;book, name, phone))\n                    printf(\"Jod diya\\n\");\n                else\n                    printf(\"Memory nahi mili\\n\");\n                break;\n\n            case 2:\n                book_print(\u0026amp;book);\n                break;\n\n            case 3:\n            {\n                if (!readLine(\"Kaun sa naam? \", name, sizeof name)) break;\n                const Contact *c = book_find(\u0026amp;book, name);\n                if (c != NULL) printf(\"%s : %s\\n\", c-\u0026gt;name, c-\u0026gt;phone);\n                else           printf(\"Nahi mila\\n\");\n                break;\n            }\n\n            case 4:\n                if (!readLine(\"Kise hatana hai? \", name, sizeof name)) break;\n                if (book_remove(\u0026amp;book, name)) printf(\"Hata diya\\n\");\n                else                            printf(\"Nahi mila\\n\");\n                break;\n\n            case 5:\n                book_sort(\u0026amp;book);\n                printf(\"Kram me laga diya\\n\");\n                break;\n\n            default:\n                printf(\"Galat choice\\n\");\n        }\n    }\n\n    if (book_save(\u0026amp;book, DATA_FILE))\n        printf(\"Save ho gaya. Dhanyavaad!\\n\");\n    else\n        printf(\"Save nahi ho paya!\\n\");\n\n    book_free(\u0026amp;book);\n    return 0;\n}\u003c/code\u003e\u003c/pre\u003e\n\n\u003ch3\u003eCompile करना\u003c/h3\u003e\n\u003cp\u003eतीनों फ़ाइलों को एक ही फ़ोल्डर में रखिए और इस आदेश से Compile कीजिए:\u003c/p\u003e\n\u003cpre\u003e\u003ccode\u003egcc -std=c17 -Wall -Wextra -g main.c contact.c -o contacts\u003c/code\u003e\u003c/pre\u003e\n\u003cp\u003eचलाने के लिए Linux/Mac पर \u003ccode\u003e./contacts\u003c/code\u003e, Windows पर \u003ccode\u003econtacts.exe\u003c/code\u003e। Sanitizer के साथ जाँचने के लिए:\u003c/p\u003e\n\u003cpre\u003e\u003ccode\u003egcc -std=c17 -Wall -Wextra -g -fsanitize=address,undefined main.c contact.c -o contacts\u003c/code\u003e\u003c/pre\u003e\n\n\u003ch3\u003eMakefile: बार-बार लंबी कमांड से मुक्ति\u003c/h3\u003e\n\u003cp\u003eप्रोजेक्ट बड़ा हो तो Compile की कमांड लंबी और दोहराव वाली हो जाती है। \u003ccode\u003emake\u003c/code\u003e टूल केवल बदली हुई फ़ाइलें दोबारा Compile करता है। इस सामग्री को \u003ccode\u003eMakefile\u003c/code\u003e नाम की फ़ाइल (बिना Extension) में रखिए:\u003c/p\u003e\n\u003cpre\u003e\u003ccode\u003eCC     = gcc\nCFLAGS = -std=c17 -Wall -Wextra -g\n\ncontacts: main.o contact.o\n\t$(CC) $(CFLAGS) -o contacts main.o contact.o\n\nmain.o: main.c contact.h\n\t$(CC) $(CFLAGS) -c main.c\n\ncontact.o: contact.c contact.h\n\t$(CC) $(CFLAGS) -c contact.c\n\nclean:\n\trm -f contacts *.o\u003c/code\u003e\u003c/pre\u003e\n\u003cdiv class=\"box\"\u003e⚠️ \u003cb\u003eTab ज़रूरी है:\u003c/b\u003e \u003ccode\u003e$(CC)\u003c/code\u003e और \u003ccode\u003erm\u003c/code\u003e वाली पंक्तियों की शुरुआत में \u003cb\u003eTab\u003c/b\u003e का अक्षर होना चाहिए, Space नहीं। वरना \u003ccode\u003emake\u003c/code\u003e \"missing separator\" का Error देगा। चलाने के लिए Terminal में \u003ccode\u003emake\u003c/code\u003e लिखिए, और सफ़ाई के लिए \u003ccode\u003emake clean\u003c/code\u003e।\u003c/div\u003e\n\n\u003ch3\u003eइस प्रोजेक्ट में छिपी अच्छी आदतें\u003c/h3\u003e\n\u003ctable\u003e\n\u003ctr\u003e\u003cth\u003eजगह\u003c/th\u003e\u003cth\u003eकौन-सी आदत\u003c/th\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003e\u003ccode\u003egrow()\u003c/code\u003e में \u003ccode\u003etmp\u003c/code\u003e\u003c/td\u003e\u003ctd\u003e\u003ccode\u003erealloc\u003c/code\u003e का नतीजा सीधे असली Pointer में नहीं रखा, असफलता पर पुराना डेटा सुरक्षित (अध्याय 12)\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003e\u003ccode\u003esnprintf(c-\u0026gt;name, sizeof c-\u0026gt;name, ...)\u003c/code\u003e\u003c/td\u003e\u003ctd\u003eसीमा से बाहर लिखना असंभव\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003e\u003ccode\u003ebook_load\u003c/code\u003e में \u003ccode\u003en \u0026gt; MAX_CONTACTS\u003c/code\u003e\u003c/td\u003e\u003ctd\u003eफ़ाइल से आई संख्या पर भरोसा नहीं, पहले जाँच\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003eहर \u003ccode\u003efopen\u003c/code\u003e, \u003ccode\u003efread\u003c/code\u003e, \u003ccode\u003efwrite\u003c/code\u003e, \u003ccode\u003emalloc\u003c/code\u003e की जाँच\u003c/td\u003e\u003ctd\u003eअसफलता चुपचाप आगे नहीं बढ़ती\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003e\u003ccode\u003econst Book *\u003c/code\u003e, \u003ccode\u003econst Contact *\u003c/code\u003e\u003c/td\u003e\u003ctd\u003eसिर्फ़ पढ़ने वाले Functions बदलाव नहीं कर सकते\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003e\u003ccode\u003estatic\u003c/code\u003e Functions (\u003ccode\u003egrow\u003c/code\u003e, \u003ccode\u003ecmpContact\u003c/code\u003e, \u003ccode\u003ereadLine\u003c/code\u003e)\u003c/td\u003e\u003ctd\u003eफ़ाइल के बाहर छिपे हुए सहायक (अध्याय 8)\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003eInclude Guard\u003c/td\u003e\u003ctd\u003eHeader दोहराने पर भी सुरक्षित (अध्याय 14)\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003eहर \u003ccode\u003emalloc\u003c/code\u003e/\u003ccode\u003erealloc\u003c/code\u003e के बाद अंत में \u003ccode\u003ebook_free\u003c/code\u003e\u003c/td\u003e\u003ctd\u003eMemory Leak नहीं\u003c/td\u003e\u003c/tr\u003e\n\u003c/table\u003e\n\n\u003cdiv class=\"box\"\u003e⚠️ \u003cb\u003eसीमा:\u003c/b\u003e \u003ccode\u003ebook_save\u003c/code\u003e/\u003ccode\u003ebook_load\u003c/code\u003e Binary फ़ाइल में Structures सीधे लिखते हैं (अध्याय 15)। यह फ़ाइल एक ही मशीन और एक ही Compiler पर भरोसेमंद है। दूसरी मशीनों के साथ साझा करनी हो तो CSV जैसा Text रूप बेहतर है। यह आपका एक अभ्यास भी है।\u003c/div\u003e\n\n\u003ch2\u003eआम गलतियाँ (अंतिम सूची)\u003c/h2\u003e\n\u003ctable\u003e\n\u003ctr\u003e\u003cth\u003eगलती\u003c/th\u003e\u003cth\u003eसुधार\u003c/th\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003eचेतावनियाँ बंद करके Compile\u003c/td\u003e\u003ctd\u003e\u003ccode\u003e-Wall -Wextra\u003c/code\u003e हमेशा\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003eचेतावनी को \"कोई बात नहीं\" कहना\u003c/td\u003e\u003ctd\u003eहर चेतावनी का कारण समझिए\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003eगलती को अंदाज़े से सुधारते जाना\u003c/td\u003e\u003ctd\u003eपहले अनुमान, फिर जाँच, फिर बदलाव\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003eएक साथ कई बदलाव\u003c/td\u003e\u003ctd\u003eएक बदलाव, एक जाँच\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003eSanitizer का उपयोग न करना\u003c/td\u003e\u003ctd\u003ePointers/Memory वाले हर प्रोग्राम पर एक बार चलाइए\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003eकोड बिना परखे आगे लिखते जाना\u003c/td\u003e\u003ctd\u003eछोटे हिस्से लिखिए और तुरंत चलाइए\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003eBackup न रखना\u003c/td\u003e\u003ctd\u003eबड़े बदलाव से पहले कोड की कॉपी (या \u003ccode\u003egit\u003c/code\u003e) रखिए\u003c/td\u003e\u003c/tr\u003e\n\u003c/table\u003e\n\n\u003ch2\u003eपूरी यात्रा: 20 अध्याय एक नज़र में\u003c/h2\u003e\n\u003ctable\u003e\n\u003ctr\u003e\u003cth\u003eअध्याय\u003c/th\u003e\u003cth\u003eविषय\u003c/th\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003e1 से 4\u003c/td\u003e\u003ctd\u003eपरिचय, नंबर सिस्टम, Data Types और I/O, Operators\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003e5 से 8\u003c/td\u003e\u003ctd\u003eनिर्णय, Loops, Functions, Recursion और Storage Classes\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003e9 से 10\u003c/td\u003e\u003ctd\u003eArrays और Strings\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003e11 से 12\u003c/td\u003e\u003ctd\u003ePointers और Dynamic Memory\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003e13 से 15\u003c/td\u003e\u003ctd\u003eStructures/Unions/Enum, Preprocessor और Header, File Handling\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003e16 से 18\u003c/td\u003e\u003ctd\u003eSearching/Sorting, Linked List, Stack और Queue\u003c/td\u003e\u003c/tr\u003e\n\u003ctr\u003e\u003ctd\u003e19 से 20\u003c/td\u003e\u003ctd\u003eFunction Pointers, Debugging और अंतिम प्रोजेक्ट\u003c/td\u003e\u003c/tr\u003e\n\u003c/table\u003e\n\n\u003ch2\u003eआगे क्या सीखें\u003c/h2\u003e\n\u003cdiv class=\"cards\"\u003e\n  \u003cdiv class=\"card a\"\u003e\u003cb\u003eData Structures\u003c/b\u003eTrees, Hash Table, Graph\u003c/div\u003e\n  \u003cdiv class=\"card b\"\u003e\u003cb\u003eSystems\u003c/b\u003eProcesses, Threads, Sockets (\u003ci\u003eHead First C\u003c/i\u003e जैसी पुस्तकों का दूसरा भाग)\u003c/div\u003e\n  \u003cdiv class=\"card c\"\u003e\u003cb\u003eEmbedded\u003c/b\u003eArduino, Microcontrollers\u003c/div\u003e\n  \u003cdiv class=\"card d\"\u003e\u003cb\u003eC++ / Rust\u003c/b\u003eC की बुनियाद पर आगे की भाषाएँ\u003c/div\u003e\n\u003c/div\u003e\n\u003cp\u003eसबसे बड़ा सुझाव: \u003cb\u003eरोज़ थोड़ा कोड लिखिए।\u003c/b\u003e पढ़ने से समझ आती है, पर लिखने से ही पकड़ बनती है। अपने छोटे-छोटे प्रोजेक्ट बनाइए: एक Quiz, एक Library, एक Bank Account, एक Tic-Tac-Toe। हर नई गलती आपकी सबसे अच्छी शिक्षिका है।\u003c/p\u003e\n\n\u003ch2\u003eअभ्यास\u003c/h2\u003e\n\u003cdiv class=\"box\"\u003e\n\u003cp\u003e1. संपर्क-पुस्तिका में \u003ccode\u003eedit\u003c/code\u003e (फ़ोन नंबर बदलना) जोड़िए।\u003c/p\u003e\n\u003cp\u003e2. नाम के हिस्से से खोजने की सुविधा जोड़िए (जैसे \"Ro\" लिखने पर Rohan, Rohit दोनों दिखें)। संकेत: \u003ccode\u003estrstr\u003c/code\u003e।\u003c/p\u003e\n\u003cp\u003e3. Case-insensitive खोज बनाइए (\"rohan\" और \"Rohan\" बराबर माने जाएँ)। संकेत: \u003ccode\u003etolower\u003c/code\u003e से तुलना का अपना Function।\u003c/p\u003e\n\u003cp\u003e4. Binary फ़ाइल की जगह \u003cb\u003eCSV\u003c/b\u003e (\u003ccode\u003enaam,phone\u003c/code\u003e) में सहेजने और पढ़ने के Functions लिखिए।\u003c/p\u003e\n\u003cp\u003e5. \u003ccode\u003ebook_sort\u003c/code\u003e को फ़ोन नंबर के क्रम में लगाने वाला दूसरा Callback जोड़िए, और मेन्यू में \"किस क्रम से?\" पूछिए।\u003c/p\u003e\n\u003cp\u003e6. जानबूझकर एक Memory Leak डालिए (\u003ccode\u003ebook_free\u003c/code\u003e हटाकर) और Sanitizer या Valgrind की रिपोर्ट पढ़िए।\u003c/p\u003e\n\u003cp\u003e7. \u003ccode\u003ebook_find\u003c/code\u003e में \u003ccode\u003eNULL\u003c/code\u003e जाँच हटाकर देखिए कि कौन-सी स्थिति में Crash होता है। gdb से \u003ccode\u003ebt\u003c/code\u003e देखिए।\u003c/p\u003e\n\u003cp\u003e8. प्रोजेक्ट में \u003ccode\u003eMakefile\u003c/code\u003e में \u003ccode\u003e-fsanitize=address,undefined\u003c/code\u003e वाला दूसरा \u003ccode\u003emake debug\u003c/code\u003e लक्ष्य बनाइए।\u003c/p\u003e\n\u003cp\u003e9. एक नया प्रोजेक्ट चुनिए (Quiz, Library, Bank, Inventory, Tic-Tac-Toe) और उसे तीन फ़ाइलों (\u003ccode\u003e.h\u003c/code\u003e, \u003ccode\u003e.c\u003c/code\u003e, \u003ccode\u003emain.c\u003c/code\u003e) में बाँटकर बनाइए।\u003c/p\u003e\n\u003cp\u003e10. चुनौती: संपर्कों को Linked List में रखने वाला संस्करण बनाइए (अध्याय 17) और दोनों की गति की तुलना 1,00,000 संपर्कों पर कीजिए।\u003c/p\u003e\n\u003c/div\u003e\n\n\u003c/div\u003ec:[\"$\",\"$L19\",null,{\"chapter\":{\"title\":\"20-debugging-final-project\",\"slug\":\"20-debugging-final-project-20261215142658\",\"subject\":\"lang-c\",\"content\":\"$1a\"}}]\n12:[[\"$\",\"meta\",\"0\",{\"charSet\":\"utf-8\"}],[\"$\",\"meta\",\"1\",{\"name\":\"viewport\",\"content\":\"width=device-width, initial-scale=1\"}]]\nf:null\n15:[[\"$\",\"title\",\"0\",{\"children\":\"20-debugging-final-project — निशांत सॉफ्टवेयर्स\"}],[\"$\",\"meta\",\"1\",{\"name\":\"description\",\"content\":\"कक्षा 10 तक का गणित, DSA और डेटा साइंस का गणित, और एक्सेल — सब कुछ हिंदी में।\"}]]\n"])</script></body></html>

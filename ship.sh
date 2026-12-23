@@ -9,9 +9,11 @@ if ! git check-ignore -q functions/nishant_api/catalyst-config.json; then
   echo "रुको: catalyst-config.json .gitignore में नहीं है।"
   exit 1
 fi
-
+bash backup.sh || echo "backup: कुछ नया नहीं, या push नहीं हुआ"
 npm run build
+find client -mindepth 1 ! -name client-package.json -delete
 cp -r out/. client/
+find client -name '*.txt' ! -name robots.txt ! -name ads.txt -delete
 
 # Bump the last number of the client version
 NEW_VERSION=$(node -e "
