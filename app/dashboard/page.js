@@ -3,8 +3,15 @@
 import { useEffect, useRef, useState } from "react";
 import Sanscript from "@indic-transliteration/sanscript";
 import { findCategory, getChapterOptions } from "../../lib/categories";
-
-const API = "/server/nishant_api";
+import { onAuthStateChanged, signInWithPopup, signOut } from "firebase/auth";
+import { auth, googleProvider, ADMIN_EMAIL } from "../../lib/firebase";
+import {
+  addChapter,
+  changeChapter,
+  getChapter,
+  listChapterMeta,
+  removeChapter,
+} from "../../lib/store";
 
 const CLOUD_NAME = "dwtvzrmz1";
 const UPLOAD_PRESET = "ayurveda";
@@ -66,7 +73,6 @@ function buildPreview(content) {
 }
 
 export default function DashboardPage() {
-  const [password, setPassword] = useState("");
   const [loggedIn, setLoggedIn] = useState(false);
   const [chapters, setChapters] = useState([]);
   const [form, setForm] = useState(emptyForm);
@@ -75,39 +81,30 @@ export default function DashboardPage() {
   const [busy, setBusy] = useState(false);
   const [uploading, setUploading] = useState(false);
   const [imageUrl, setImageUrl] = useState("");
-  const [pendingComments, setPendingComments] = useState([]);
   const imageInputRef = useRef(null);
 
   async function loadChapters() {
     try {
-      const res = await fetch(`${API}/chapters`);
-      const data = await res.json();
-      setChapters(data.chapters || []);
+      setChapters(await listChapterMeta());
     } catch (e) {
       setMessage("सूची लोड नहीं हुई");
     }
   }
 
-  async function checkPassword(pw) {
-    const res = await fetch(`${API}/admin/login`, {
-      method: "POST",
-      headers: { "x-admin-password": pw },
-    });
-    return res.ok;
-  }
-
-  useEffect(() => {
-    const saved = sessionStorage.getItem("adminPw");
-    if (saved) {
-      checkPassword(saved).then((ok) => {
+  useEffect(
+    () =>
+      onAuthStateChanged(auth, (user) => {
+        const ok = user?.email === ADMIN_EMAIL;
+        setLoggedIn(ok);
         if (ok) {
-          setPassword(saved);
-          setLoggedIn(true);
           loadChapters();
+        } else if (user) {
+          setMessage("इस खाते को अनुमति नहीं है");
+          signOut(auth);
         }
-      });
-    }
-  }, []);
+      }),
+    [],
+  );
 
   // Opens the chapter named in the URL once the admin is logged in
   useEffect(() => {
@@ -119,69 +116,17 @@ export default function DashboardPage() {
       handleEdit(slug);
     }
   }, [loggedIn]);
-  async function loadComments() {
-    try {
-      const res = await fetch(`${API}/admin/comments`, {
-        headers: { "x-admin-password": password },
-      });
-      const data = await res.json();
-      setPendingComments(data.comments || []);
-    } catch (e) {
-      setMessage("Comments did not load");
-    }
-  }
-
-  useEffect(() => {
-    if (loggedIn) {
-      loadComments();
-    }
-  }, [loggedIn]);
-
-  async function approveComment(id) {
-    const res = await fetch(
-      `${API}/admin/comments?id=${encodeURIComponent(id)}`,
-      {
-        method: "PUT",
-        headers: { "x-admin-password": password },
-      },
-    );
-    if (res.ok) {
-      loadComments();
-    }
-  }
-
-  async function deleteComment(id) {
-    if (!window.confirm("Delete this comment?")) {
-      return;
-    }
-    const res = await fetch(
-      `${API}/admin/comments?id=${encodeURIComponent(id)}`,
-      {
-        method: "DELETE",
-        headers: { "x-admin-password": password },
-      },
-    );
-    if (res.ok) {
-      loadComments();
-    }
-  }
-
   async function handleLogin() {
     setMessage("");
-    const ok = await checkPassword(password);
-    if (ok) {
-      sessionStorage.setItem("adminPw", password);
-      setLoggedIn(true);
-      loadChapters();
-    } else {
-      setMessage("पासवर्ड ग़लत है");
+    try {
+      await signInWithPopup(auth, googleProvider);
+    } catch (e) {
+      setMessage("लॉगिन नहीं हो सका: " + e.code);
     }
   }
 
   function handleLogout() {
-    sessionStorage.removeItem("adminPw");
-    setPassword("");
-    setLoggedIn(false);
+    signOut(auth);
   }
 
   function updateField(name, value) {
@@ -256,65 +201,35 @@ export default function DashboardPage() {
     }
   }
 
-  async function sendChapter(isEdit, slug) {
-    const url = isEdit
-      ? `${API}/chapters?slug=${encodeURIComponent(editingSlug)}`
-      : `${API}/chapters`;
-    return fetch(url, {
-      method: isEdit ? "PUT" : "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "x-admin-password": password,
-      },
-      body: JSON.stringify({
-        title: form.title,
-        slug: slug,
-        subject: form.subject,
-        content: form.content,
-      }),
-    });
-  }
-
   async function handleSave() {
     setMessage("");
-    const isEdit = editingSlug !== "";
-
     if (!form.title.trim() || !form.content.trim()) {
       setMessage("शीर्षक और पन्ना दोनों भरो");
       return;
     }
-
     setBusy(true);
     try {
-      let slug = isEdit ? editingSlug : makeSlug(form.title);
-      let res = await sendChapter(isEdit, slug);
-      if (!isEdit && res.status === 409) {
-        slug = slug + "-" + Math.random().toString(36).slice(2, 5);
-        res = await sendChapter(isEdit, slug);
-      }
-      const data = await res.json();
-      if (res.ok) {
-        setMessage(
-          isEdit
-            ? "चैप्टर बदल गया"
-            : `चैप्टर जुड़ गया: chapter.html?slug=${slug}`,
-        );
-        resetForm();
-        loadChapters();
+      const fields = { title: form.title, subject: form.subject, content: form.content };
+      if (editingSlug) {
+        await changeChapter(editingSlug, fields);
+        setMessage("चैप्टर बदल गया");
       } else {
-        setMessage(data.error || "कुछ गड़बड़ हुई");
+        const slug = makeSlug(form.title);
+        await addChapter({ ...fields, slug });
+        setMessage(`चैप्टर जुड़ गया: chapter.html?slug=${slug}`);
       }
+      resetForm();
+      loadChapters();
     } catch (e) {
-      setMessage("नेटवर्क की गड़बड़");
+      setMessage("सेव नहीं हुआ: " + (e.code || e.message));
     }
     setBusy(false);
   }
 
   async function handleEdit(slug) {
     setMessage("");
-    const res = await fetch(`${API}/chapter?slug=${encodeURIComponent(slug)}`);
-    const data = await res.json();
-    if (!res.ok) {
+    const data = await getChapter(slug).catch(() => null);
+    if (!data) {
       setMessage("चैप्टर लोड नहीं हुआ");
       return;
     }
@@ -331,20 +246,14 @@ export default function DashboardPage() {
     if (!window.confirm(`"${slug}" हटाना है?`)) {
       return;
     }
-    const res = await fetch(
-      `${API}/chapters?slug=${encodeURIComponent(slug)}`,
-      {
-        method: "DELETE",
-        headers: { "x-admin-password": password },
-      },
-    );
-    if (res.ok) {
+    try {
+      await removeChapter(slug);
       setMessage("चैप्टर हट गया");
       if (editingSlug === slug) {
         resetForm();
       }
       loadChapters();
-    } else {
+    } catch (e) {
       setMessage("हटाने में गड़बड़ हुई");
     }
   }
@@ -353,18 +262,11 @@ export default function DashboardPage() {
     return (
       <main className="mx-auto max-w-sm px-6 py-20">
         <h1 className="mb-6 text-2xl font-bold">डैशबोर्ड लॉगिन</h1>
-        <input
-          type="password"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          placeholder="पासवर्ड"
-          className="mb-4 w-full rounded border border-gray-300 px-3 py-2"
-        />
         <button
           onClick={handleLogin}
           className="w-full rounded bg-blue-700 px-4 py-2 font-semibold text-white"
         >
-          लॉगिन
+          Google से लॉगिन
         </button>
         {message && <p className="mt-4 text-red-600">{message}</p>}
       </main>
@@ -535,34 +437,6 @@ export default function DashboardPage() {
         )}
       </ul>
 
-      <h2 className="mb-3 mt-10 text-lg font-bold">Waiting comments</h2>
-      <ul className="space-y-2">
-        {pendingComments.map((c) => (
-          <li key={c.id} className="rounded border border-gray-200 px-4 py-2">
-            <p className="text-sm text-gray-500">
-              {c.name} on {c.slug}
-            </p>
-            <p className="mb-2 whitespace-pre-wrap">{c.text}</p>
-            <span className="flex gap-3 text-sm">
-              <button
-                onClick={() => approveComment(c.id)}
-                className="text-blue-700"
-              >
-                Approve
-              </button>
-              <button
-                onClick={() => deleteComment(c.id)}
-                className="text-red-600"
-              >
-                Delete
-              </button>
-            </span>
-          </li>
-        ))}
-        {pendingComments.length === 0 && (
-          <li className="text-gray-500">No waiting comments</li>
-        )}
-      </ul>
     </main>
   );
 }

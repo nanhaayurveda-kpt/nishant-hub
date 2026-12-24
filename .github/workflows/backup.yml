@@ -1,0 +1,21 @@
+name: Backup chapters
+on:
+  schedule:
+    - cron: "30 18 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node fetch-chapters.js
+      - run: |
+          mkdir -p backup
+          cp .chapters/*.json backup/
+          git config user.name "backup-bot"
+          git config user.email "backup-bot@users.noreply.github.com"
+          git add backup
+          git diff --cached --quiet || git commit -m "chapters backup"
+          git push

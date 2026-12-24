@@ -140,9 +140,8 @@ module.exports = async (req, res) => {
     if (path === "/views" && req.method === "POST") {
       const table = datastore.table("page_views");
       const row = await getCounterRow(table);
-      const next = Number(row.views) + 1;
-      await table.updateRow({ ROWID: String(row.ROWID), views: next });
-      return sendJson(res, 200, { count: next });
+      // Counting is paused: each count used one Datastore Update from the free tier
+      return sendJson(res, 200, { count: Number(row.views) });
     }
 
     const chaptersTable = datastore.table("chapters");
@@ -348,13 +347,16 @@ module.exports = async (req, res) => {
         return sendJson(res, 404, { error: "Chapter not found" });
       }
       const update = { ROWID: String(chapter.ROWID) };
-      if (body.title) {
+      if (body.title && body.title !== chapter.title) {
         update.title = body.title;
       }
-      if (body.subject) {
+      if (body.subject && body.subject !== chapter.subject) {
         update.subject = body.subject;
       }
-      await chaptersTable.updateRow(update);
+      // Skip the Update request when only the content has changed
+      if (Object.keys(update).length > 1) {
+        await chaptersTable.updateRow(update);
+      }
       if (body.content) {
         await deleteParts(partsTable, chapter.ROWID);
         await saveParts(partsTable, chapter.ROWID, body.content);

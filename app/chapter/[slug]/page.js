@@ -2,9 +2,9 @@ import fs from "node:fs";
 import path from "node:path";
 import ChapterReader from "../../../components/ChapterReader";
 
-const BACKUP_DIR = path.join(process.cwd(), "backup");
+const BACKUP_DIR = path.join(process.cwd(), ".chapters");
 
-// Only the slugs found in backup/ are built
+// Only the slugs found in .chapters/ are built
 export const dynamicParams = false;
 
 function readChapter(slug) {

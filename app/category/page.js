@@ -8,7 +8,7 @@ import {
   getLeafIds,
 } from "../../lib/categories";
 
-const API = "/server/nishant_api";
+import { listChapterMeta } from "../../lib/store";
 
 // Slugs end with a 14-digit date-time stamp; newest first
 function stampOf(slug) {
@@ -24,10 +24,9 @@ function CategoryView() {
   const [status, setStatus] = useState("loading");
 
   useEffect(() => {
-    fetch(`${API}/chapters`)
-      .then((res) => res.json())
-      .then((data) => {
-        setChapters(data.chapters || []);
+    listChapterMeta()
+      .then((list) => {
+        setChapters(list);
         setStatus("ready");
       })
       .catch(() => setStatus("error"));

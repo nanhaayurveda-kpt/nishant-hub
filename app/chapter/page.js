@@ -4,8 +4,8 @@ import { Suspense, useEffect, useRef, useState } from "react";
 import CommentBox from "../../components/CommentBox";
 import { useSearchParams } from "next/navigation";
 import { getCategoryPath } from "../../lib/categories";
+import { getChapter, REST } from "../../lib/store";
 
-const API = "/server/nishant_api";
 
 // Added inside every chapter page: mobile viewport, links open in a new tab
 const HEAD_EXTRA =
@@ -40,28 +40,6 @@ function buildDocument(content) {
   return doc;
 }
 
-// Tries up to 3 times; a 404 means the chapter really does not exist
-async function fetchChapter(slug) {
-  let lastError = new Error("failed");
-  for (let attempt = 0; attempt < 3; attempt++) {
-    try {
-      const res = await fetch(
-        `${API}/chapter?slug=${encodeURIComponent(slug)}`,
-      );
-      if (res.status === 404) {
-        return { missing: true };
-      }
-      if (res.ok) {
-        return { chapter: await res.json() };
-      }
-    } catch (e) {
-      lastError = e;
-    }
-    await new Promise((resolve) => setTimeout(resolve, 600));
-  }
-  throw lastError;
-}
-
 function ChapterView() {
   const params = useSearchParams();
   const slug = params.get("slug") || "";
@@ -77,15 +55,15 @@ function ChapterView() {
       return;
     }
     setStatus("loading");
-    fetchChapter(slug)
-      .then((result) => {
-        if (result.missing) {
+    getChapter(slug)
+      .then((found) => {
+        if (!found) {
           setStatus("missing");
           return;
         }
-        setChapter(result.chapter);
+        setChapter(found);
         setStatus("ready");
-        document.title = `${result.chapter.title} — निशांत सॉफ्टवेयर्स`;
+        document.title = `${found.title} — निशांत सॉफ्टवेयर्स`;
       })
       .catch(() => setStatus("error"));
   }, [slug, attempt]);
@@ -159,7 +137,7 @@ function ChapterView() {
       <button
         onClick={() => {
           navigator.clipboard.writeText(
-            `${window.location.origin}${API}/chapter?slug=${encodeURIComponent(slug)}`,
+            `${REST}/chapters/${encodeURIComponent(slug)}`,
           );
           alert("लिंक कॉपी हो गया");
         }}

@@ -3,8 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import CommentBox from "./CommentBox";
 import { getCategoryPath } from "../lib/categories";
+import { getChapter, REST } from "../lib/store";
 
-const API = "/server/nishant_api";
 
 // Added inside every chapter page: mobile viewport, links open in a new tab
 const HEAD_EXTRA =
@@ -39,10 +39,17 @@ function buildDocument(content) {
   return doc;
 }
 
-export default function ChapterReader({ chapter }) {
-  const slug = chapter.slug;
+export default function ChapterReader({ chapter: built }) {
+  const slug = built.slug;
+  const [chapter, setChapter] = useState(built);
   const [frameHeight, setFrameHeight] = useState(600);
   const frameRef = useRef(null);
+
+  useEffect(() => {
+    getChapter(slug)
+      .then((latest) => latest && setChapter(latest))
+      .catch(() => {});
+  }, [slug]);
 
   useEffect(() => {
     function onMessage(e) {
@@ -82,7 +89,7 @@ export default function ChapterReader({ chapter }) {
       <button
         onClick={() => {
           navigator.clipboard.writeText(
-            `${window.location.origin}${API}/chapter?slug=${encodeURIComponent(slug)}`,
+            `${REST}/chapters/${encodeURIComponent(slug)}`,
           );
           alert("लिंक कॉपी हो गया");
         }}
