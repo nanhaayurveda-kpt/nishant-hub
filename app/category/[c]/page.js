@@ -4,6 +4,7 @@ import {
   getCategoryPath,
   getLeafIds,
 } from "../../../lib/categories";
+import LiveList from "../../../components/LiveList";
 import { listChapters } from "../../../lib/chapters";
 
 export const dynamicParams = false;
@@ -56,30 +57,12 @@ export default async function Page({ params }) {
         </div>
       )}
 
-      {items.length === 0 && (
-        <p className="text-gray-600">इस श्रेणी में चैप्टर जल्द आ रहे हैं।</p>
-      )}
-
-      <ul className="space-y-3">
-        {items.map((ch) => (
-          <li
-            key={ch.slug}
-            className="rounded border border-gray-200 px-4 py-3"
-          >
-            <a
-              href={`/chapter/${ch.slug}.html`}
-              className="text-lg font-semibold text-blue-700 hover:underline"
-            >
-              {ch.title}
-            </a>
-            {category.children && (
-              <p className="text-sm text-gray-500">
-                {findCategory(ch.subject)?.label}
-              </p>
-            )}
-          </li>
-        ))}
-      </ul>
+      <LiveList
+        initial={items}
+        leafIds={leafIds}
+        showCategory={Boolean(category.children)}
+        emptyText="इस श्रेणी में चैप्टर जल्द आ रहे हैं।"
+      />
     </main>
   );
 }
