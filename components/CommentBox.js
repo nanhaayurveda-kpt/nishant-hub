@@ -15,6 +15,10 @@ import {
 } from "firebase/firestore";
 import { auth, db, googleProvider, ADMIN_EMAIL } from "../lib/firebase";
 
+// Apps Script web app that emails the admin about a new comment
+const NOTIFY_URL =
+  "https://script.google.com/macros/s/AKfycbzF-L0db76uyK4JnKzZSqOdRDDgE7XMAojlTG5yvyMUmUAu6RoqFXRlIt-2_iUWUo9p/exec";
+
 export default function CommentBox({ slug }) {
   const [comments, setComments] = useState([]);
   const [user, setUser] = useState(null);
@@ -70,6 +74,17 @@ export default function CommentBox({ slug }) {
         approved: false,
         createdAt: serverTimestamp(),
       });
+      // A failed email must not fail the comment
+      fetch(NOTIFY_URL, {
+        method: "POST",
+        mode: "no-cors",
+        keepalive: true,
+        body: JSON.stringify({
+          page: slug,
+          name: user.displayName || "Reader",
+          text: text.trim(),
+        }),
+      }).catch(() => {});
       setText("");
       setMessage("भेज दिया। एप्रूवल के बाद दिखेगा।");
     } catch (e) {
