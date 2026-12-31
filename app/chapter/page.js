@@ -9,7 +9,7 @@ import { getChapter, REST } from "../../lib/store";
 
 // Added inside every chapter page: mobile viewport, links open in a new tab
 const HEAD_EXTRA =
-  '<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><base target="_blank"><style>body{max-width:46rem!important;margin-left:auto!important;margin-right:auto!important;padding-left:1rem!important;padding-right:1rem!important}p,li{line-height:1.9!important}</style>';
+  '<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><base target="_blank"><style>body{max-width:46rem!important;margin-left:auto!important;margin-right:auto!important;padding-left:1rem!important;padding-right:1rem!important}p,li{line-height:1.9!important}body{overflow-wrap:break-word!important}table{display:block!important;max-width:100%!important;overflow-x:auto!important}a,:not(pre)>code{overflow-wrap:anywhere!important;white-space:normal!important}img,video,svg{max-width:100%!important;height:auto!important}pre{max-width:100%!important;overflow-x:auto!important}table,th,td{min-width:0!important}th,td{white-space:normal!important;padding:6px 8px!important}</style>';
 
 // Added at the end of every chapter page: tells the parent how tall the page is
 const HEIGHT_SCRIPT =
